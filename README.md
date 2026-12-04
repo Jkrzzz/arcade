@@ -236,11 +236,26 @@ FPM and Let's Encrypt.
    php artisan migrate --force && php artisan db:seed --force
    php artisan config:cache && php artisan route:cache && php artisan view:cache
    ```
-6. **PHP-FPM and nginx:** copy the files from `deploy/php-fpm/` and `deploy/nginx/`. The comments at the top of each file say where they go. Replace `example.com` with your domain.
-7. **HTTPS:** get one certificate for both names:
+6. **PHP-FPM and nginx:** copy the files from `deploy/php-fpm/` and `deploy/nginx/`. The comments at the top of each file say where they go. Replace `example.com` with your domain, the pool's `user = deploy` with your real Linux user, and `/var/www/game-arcade` if you cloned elsewhere. Check with `php-fpm8.4 -t` and `nginx -t` before restarting.
+   - **Other sites on the same server?** Keep PHP's default pool (`www.conf`), delete the catch-all `return 444` block from the nginx file, and make sure no other site already uses the arcade's `server_name`s.
+   - **nginx older than 1.25.1** (Ubuntu's own packages): the file already uses `listen 443 ssl http2;`, which works on every version.
+7. **HTTPS:** get one certificate for both names **before** enabling the arcade's nginx file. Use webroot, which keeps nginx and any other sites running. Never use `--standalone`: it needs nginx stopped, which takes every site down.
    ```bash
-   sudo certbot certonly --standalone -d example.com -d play.example.com \
-     --pre-hook "systemctl stop nginx" --post-hook "systemctl start nginx"
+   # temporary HTTP-only server so Let's Encrypt can check both names
+   sudo mkdir -p /var/www/certbot
+   printf 'server {\n  listen 80;\n  listen [::]:80;\n  server_name example.com play.example.com;\n  location ^~ /.well-known/acme-challenge/ { root /var/www/certbot; }\n  location / { return 404; }\n}\n' \
+     | sudo tee /etc/nginx/sites-available/arcade-acme.conf >/dev/null
+   sudo ln -s /etc/nginx/sites-available/arcade-acme.conf /etc/nginx/sites-enabled/
+   sudo nginx -t && sudo systemctl reload nginx
+
+   sudo certbot certonly --webroot -w /var/www/certbot -d example.com -d play.example.com
+
+   # reload nginx after each automatic renewal
+   printf '#!/bin/sh\nnginx -t && systemctl reload nginx\n' | sudo tee /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh >/dev/null
+   sudo chmod +x /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
+
+   # then: remove arcade-acme.conf, enable the arcade file, nginx -t && reload
+   sudo rm /etc/nginx/sites-enabled/arcade-acme.conf
    ```
 8. **Backups:** see [deploy/BACKUP.md](deploy/BACKUP.md).
 
