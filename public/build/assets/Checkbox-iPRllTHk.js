@@ -1,0 +1,1 @@
+import{t as e}from"./app-VP6zwjV-.js";var t=e();function n({className:e=``,...n}){return(0,t.jsx)(`input`,{...n,type:`checkbox`,className:`h-5 w-5 rounded-none border-2 border-nes-line bg-nes-bg text-nes-green focus:ring-nes-yellow focus:ring-offset-nes-bg `+e})}export{n as t};

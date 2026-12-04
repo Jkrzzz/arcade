@@ -1,0 +1,463 @@
+[
+  {
+    "slug": "bomb-maze",
+    "file": "bomb-maze.html",
+    "title": "Bomb Maze",
+    "description": "Drop bombs to blast crates and trap the blob monsters. Find power-ups for more bombs and bigger blasts, then take the exit.",
+    "categories": [
+      "Action",
+      "Strategy",
+      "Puzzle"
+    ],
+    "thumbnail": "bomb-maze.png"
+  },
+  {
+    "slug": "brick-blaster",
+    "file": "brick-blaster.html",
+    "title": "Brick Blaster",
+    "description": "Bounce the ball and break every brick. Six hand-made stages that loop harder, steel walls and power capsules.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Retro"
+    ],
+    "thumbnail": "brick-blaster.png"
+  },
+  {
+    "slug": "card-flip",
+    "file": "card-flip.html",
+    "title": "Card Flip",
+    "description": "Memory game. Flip two cards at a time and find all matching pairs before the clock runs out. More cards every level.",
+    "categories": [
+      "Puzzle",
+      "Brain Teaser",
+      "Casual"
+    ],
+    "thumbnail": "card-flip.png"
+  },
+  {
+    "slug": "catch-fruit",
+    "file": "catch-fruit.html",
+    "title": "Catch Fruit",
+    "description": "Slide the basket to catch falling fruit, but never the bombs! Golden fruit is worth extra. Fruit falls faster each level.",
+    "categories": [
+      "Casual",
+      "Arcade"
+    ],
+    "thumbnail": "catch-fruit.png"
+  },
+  {
+    "slug": "cave-flyer",
+    "file": "cave-flyer.html",
+    "title": "Cave Flyer",
+    "description": "Hold the button to climb, let go to drop. Steer your little copter through an endless twisting cave that keeps getting narrower.",
+    "categories": [
+      "Action",
+      "Casual",
+      "Arcade"
+    ],
+    "thumbnail": "cave-flyer.png"
+  },
+  {
+    "slug": "city-shield",
+    "file": "city-shield.html",
+    "title": "City Shield",
+    "description": "Missiles rain on your six cities. Aim the crosshair and fire interceptors to blow them up in the sky. Save cities for big bonuses.",
+    "categories": [
+      "Strategy",
+      "Action",
+      "Arcade"
+    ],
+    "thumbnail": "city-shield.png"
+  },
+  {
+    "slug": "color-echo",
+    "file": "color-echo.html",
+    "title": "Color Echo",
+    "description": "Watch the coloured pads light up, then repeat the pattern with the arrows. One more step every round, and faster every level.",
+    "categories": [
+      "Puzzle",
+      "Brain Teaser",
+      "Casual"
+    ],
+    "thumbnail": "color-echo.png"
+  },
+  {
+    "slug": "crate-pusher",
+    "file": "crate-pusher.html",
+    "title": "Crate Pusher",
+    "description": "Warehouse puzzle. Push every crate onto a target spot. You can only push, never pull, so think before you move! Eight stages.",
+    "categories": [
+      "Puzzle",
+      "Brain Teaser",
+      "Strategy"
+    ],
+    "thumbnail": "crate-pusher.png"
+  },
+  {
+    "slug": "deep-diver",
+    "file": "deep-diver.html",
+    "title": "Deep Diver",
+    "description": "Pilot a mini sub, collect pearls from the sea floor and fire torpedoes at sharks. Surface to refill your oxygen before it runs out.",
+    "categories": [
+      "Action",
+      "Arcade",
+      "Casual"
+    ],
+    "thumbnail": "deep-diver.png"
+  },
+  {
+    "slug": "desert-run",
+    "file": "desert-run.html",
+    "title": "Desert Run",
+    "description": "Endless runner. Jump over cactus, duck under birds and grab coins as the desert speeds up level after level.",
+    "categories": [
+      "Action",
+      "Casual",
+      "Platformer"
+    ],
+    "thumbnail": "desert-run.png"
+  },
+  {
+    "slug": "four-in-row",
+    "file": "four-in-row.html",
+    "title": "Four in Row",
+    "description": "Drop discs into the grid and connect four before the computer does. The computer thinks further ahead every level.",
+    "categories": [
+      "Strategy",
+      "Brain Teaser"
+    ],
+    "thumbnail": "four-in-row.png"
+  },
+  {
+    "slug": "hive-defense",
+    "file": "hive-defense.html",
+    "title": "Hive Defense",
+    "description": "A swarm of robo-bees marches down. Shoot them all before they land; watch out for divers that swoop at your cannon.",
+    "categories": [
+      "Shooter",
+      "Arcade",
+      "Retro"
+    ],
+    "thumbnail": "hive-defense.png"
+  },
+  {
+    "slug": "jewel-fall",
+    "file": "jewel-fall.html",
+    "title": "Jewel Fall",
+    "description": "Falling-pair puzzle. Turn and drop pairs of jewels; connect four or more of the same colour to clear them and set off chains.",
+    "categories": [
+      "Puzzle",
+      "Brain Teaser",
+      "Casual"
+    ],
+    "thumbnail": "jewel-fall.png"
+  },
+  {
+    "slug": "light-trails",
+    "file": "light-trails.html",
+    "title": "Light Trails",
+    "description": "Neon bike duel. You leave a glowing wall behind you; make the computer riders crash first. More and faster rivals every level.",
+    "categories": [
+      "Action",
+      "Strategy",
+      "Arcade"
+    ],
+    "thumbnail": "light-trails.png"
+  },
+  {
+    "slug": "maze-muncher",
+    "file": "maze-muncher.html",
+    "title": "Maze Muncher",
+    "description": "Munch every dot in a new random maze each level while robots hunt you. Grab a power cell to turn the tables.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Retro"
+    ],
+    "thumbnail": "maze-muncher.png"
+  },
+  {
+    "slug": "mine-field",
+    "file": "mine-field.html",
+    "title": "Mine Field",
+    "description": "Uncover every safe square without hitting a mine. Numbers tell how many mines touch a square. The fields grow each level.",
+    "categories": [
+      "Puzzle",
+      "Brain Teaser",
+      "Strategy"
+    ],
+    "thumbnail": "mine-field.png"
+  },
+  {
+    "slug": "mole-bonk",
+    "file": "mole-bonk.html",
+    "title": "Mole Bonk",
+    "description": "Moles pop out of nine holes. Move the hammer and bonk them before they hide. Gold moles score big; never hit the bombs!",
+    "categories": [
+      "Casual",
+      "Arcade"
+    ],
+    "thumbnail": "mole-bonk.png"
+  },
+  {
+    "slug": "moon-lander",
+    "file": "moon-lander.html",
+    "title": "Moon Lander",
+    "description": "Land softly on the flat pads before the fuel runs out. Small pads score more. Gravity grows every level.",
+    "categories": [
+      "Strategy",
+      "Casual",
+      "Retro"
+    ],
+    "thumbnail": "moon-lander.png"
+  },
+  {
+    "slug": "number-merge",
+    "file": "number-merge.html",
+    "title": "Number Merge",
+    "description": "Slide the tiles; two equal numbers merge into one. Reach 128 for level 2, then 256, 512 and beyond before the board fills up.",
+    "categories": [
+      "Puzzle",
+      "Brain Teaser",
+      "Casual"
+    ],
+    "thumbnail": "number-merge.png"
+  },
+  {
+    "slug": "paddle-duel",
+    "file": "paddle-duel.html",
+    "title": "Paddle Duel",
+    "description": "Table tennis against the computer. First to 5 points wins the match; every level the computer gets quicker.",
+    "categories": [
+      "Sports",
+      "Arcade",
+      "Retro"
+    ],
+    "thumbnail": "paddle-duel.png"
+  },
+  {
+    "slug": "pixel-chess",
+    "file": "pixel-chess.html",
+    "title": "Pixel Chess",
+    "description": "Full chess against the computer: castling, en passant, promotion, checkmate, stalemate and every draw rule. Five levels from Beginner to Expert, with undo.",
+    "categories": [
+      "Strategy",
+      "Brain Teaser"
+    ],
+    "kind": "board",
+    "thumbnail": "pixel-chess.png"
+  },
+  {
+    "slug": "pixel-drop-four",
+    "file": "pixel-drop-four.html",
+    "title": "Pixel Drop Four",
+    "description": "Drop red discs into the 7x6 grid and connect four in any direction before the computer does. Five levels, undo, and a computer that looks up to 8 moves ahead.",
+    "categories": [
+      "Strategy",
+      "Brain Teaser"
+    ],
+    "kind": "board",
+    "thumbnail": "pixel-drop-four.png"
+  },
+  {
+    "slug": "pixel-golf",
+    "file": "pixel-golf.html",
+    "title": "Pixel Golf",
+    "description": "Nine holes of mini golf with walls, sand traps and water. Aim, time the power meter and sink the ball in as few strokes as you can.",
+    "categories": [
+      "Sports",
+      "Casual",
+      "Strategy"
+    ],
+    "thumbnail": "pixel-golf.png"
+  },
+  {
+    "slug": "pixel-gomoku",
+    "file": "pixel-gomoku.html",
+    "title": "Pixel Gomoku",
+    "description": "Five in a row on a 15x15 wooden board against the computer. Play black (first) or white, get five or more in a line to win. Five levels, from a careless Beginner to a sharp Expert.",
+    "categories": [
+      "Strategy",
+      "Brain Teaser"
+    ],
+    "kind": "board",
+    "thumbnail": "pixel-gomoku.png"
+  },
+  {
+    "slug": "pixel-jumper",
+    "file": "pixel-jumper.html",
+    "title": "Pixel Jumper",
+    "description": "A classic platformer. Run, jump, stomp the beetles, dodge the spikes and reach the flag on six hand-made stages.",
+    "categories": [
+      "Platformer",
+      "Action",
+      "Retro"
+    ],
+    "thumbnail": "pixel-jumper.png"
+  },
+  {
+    "slug": "pixel-serpent",
+    "file": "pixel-serpent.html",
+    "title": "Pixel Serpent",
+    "description": "Classic snake with levels. Eat the apples to grow; each level adds new walls and more speed.",
+    "categories": [
+      "Arcade",
+      "Retro",
+      "Casual"
+    ],
+    "thumbnail": "pixel-serpent.png"
+  },
+  {
+    "slug": "pixel-shogi-mini",
+    "file": "pixel-shogi-mini.html",
+    "title": "Pixel Shogi Mini",
+    "description": "Minishogi (5x5 Japanese chess) against the computer. Capture pieces and drop them back as your own, promote on the last rank. Kanji or simple icons, five levels, undo.",
+    "categories": [
+      "Strategy",
+      "Brain Teaser"
+    ],
+    "kind": "board",
+    "thumbnail": "pixel-shogi-mini.png"
+  },
+  {
+    "slug": "reversi",
+    "file": "reversi.html",
+    "title": "Reversi",
+    "description": "Trap the computer's discs between yours to flip them. Own the most discs when the board is full. The computer gets smarter each level.",
+    "categories": [
+      "Strategy",
+      "Brain Teaser"
+    ],
+    "thumbnail": "reversi.png"
+  },
+  {
+    "slug": "road-hopper",
+    "file": "road-hopper.html",
+    "title": "Road Hopper",
+    "description": "Help the chick cross a busy road and a rushing river, then hop into all five nests. Every level gets faster.",
+    "categories": [
+      "Arcade",
+      "Casual",
+      "Retro"
+    ],
+    "thumbnail": "road-hopper.png"
+  },
+  {
+    "slug": "road-racer",
+    "file": "road-racer.html",
+    "title": "Road Racer",
+    "description": "Race against the clock on a busy highway. Weave through traffic and reach each checkpoint before time runs out.",
+    "categories": [
+      "Racing",
+      "Action",
+      "Arcade"
+    ],
+    "thumbnail": "road-racer.png"
+  },
+  {
+    "slug": "rock-blaster",
+    "file": "rock-blaster.html",
+    "title": "Rock Blaster",
+    "description": "Spin, thrust and shoot in deep space. Big rocks split into smaller ones; clear the field to warp to a harder level.",
+    "categories": [
+      "Shooter",
+      "Arcade",
+      "Retro"
+    ],
+    "thumbnail": "rock-blaster.png"
+  },
+  {
+    "slug": "sky-raider",
+    "file": "sky-raider.html",
+    "title": "Sky Raider",
+    "description": "Vertical shoot-em-up. Blast enemy waves, collect P to power up your guns and defeat a big boss at the end of every level.",
+    "categories": [
+      "Shooter",
+      "Action",
+      "Arcade"
+    ],
+    "thumbnail": "sky-raider.png"
+  },
+  {
+    "slug": "slide-puzzle",
+    "file": "slide-puzzle.html",
+    "title": "Slide Puzzle",
+    "description": "Slide the numbered tiles back into order. Starts with 3x3 and grows to a tough 5x5. Fewer moves means more points.",
+    "categories": [
+      "Puzzle",
+      "Brain Teaser"
+    ],
+    "thumbnail": "slide-puzzle.png"
+  },
+  {
+    "slug": "stacker",
+    "file": "stacker.html",
+    "title": "Stacker",
+    "description": "Stop the sliding blocks right on top of the tower. Anything that hangs over falls off. Reach the top to win the level.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "thumbnail": "stacker.png"
+  },
+  {
+    "slug": "star-dodger",
+    "file": "star-dodger.html",
+    "title": "Star Dodger",
+    "description": "Fly right through an asteroid belt. Steer up and down with W/S, grab blue orbs for a shield and survive 30 seconds per level.",
+    "categories": [
+      "Action",
+      "Arcade"
+    ],
+    "thumbnail": "star-dodger.png"
+  },
+  {
+    "slug": "tank-patrol",
+    "file": "tank-patrol.html",
+    "title": "Tank Patrol",
+    "description": "Top-down tank battle. Blast through brick walls, stop every enemy tank and protect your flag at the bottom of the map.",
+    "categories": [
+      "Action",
+      "Shooter",
+      "Strategy"
+    ],
+    "thumbnail": "tank-patrol.png"
+  },
+  {
+    "slug": "target-range",
+    "file": "target-range.html",
+    "title": "Target Range",
+    "description": "Clay disc shooting. Move the crosshair and hit the flying discs with only three shots per round. Hit enough of the ten to pass the level.",
+    "categories": [
+      "Shooter",
+      "Sports",
+      "Casual"
+    ],
+    "thumbnail": "target-range.png"
+  },
+  {
+    "slug": "tower-climb",
+    "file": "tower-climb.html",
+    "title": "Tower Climb",
+    "description": "Bounce higher and higher on floating platforms. Watch out for platforms that slide or crumble. Every 2000 metres is a new level.",
+    "categories": [
+      "Platformer",
+      "Casual",
+      "Arcade"
+    ],
+    "thumbnail": "tower-climb.png"
+  },
+  {
+    "slug": "x-o-duel",
+    "file": "x-o-duel.html",
+    "title": "X-O Duel",
+    "description": "Three in a row against the computer. Win a round to reach the next level, where the computer makes fewer mistakes.",
+    "categories": [
+      "Strategy",
+      "Brain Teaser",
+      "Casual"
+    ],
+    "thumbnail": "x-o-duel.png"
+  }
+]

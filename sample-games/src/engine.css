@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overscroll-behavior: none; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: max(6px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom));
+  font-family: monospace; color: #7c7c7c;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+#screen {
+  display: block; aspect-ratio: 16 / 15; height: auto; background: #000;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  width: min(96vw, calc((100vh - 40px) * 16 / 15), 768px);
+  width: min(96vw, calc((100dvh - 40px) * 16 / 15), 768px);
+}
+#hint { font-size: 11px; text-align: center; max-width: 768px; }
+
+/* ---- Touch gamepad (phones / tablets only) ---- */
+#pad { display: none; width: min(96vw, 520px); justify-content: space-between; align-items: center; gap: 8px; }
+#pad b, #pad i { display: block; font-style: normal; }
+.dpad { position: relative; width: 138px; height: 138px; flex: none; touch-action: none; }
+.dpad::before, .dpad::after { content: ''; position: absolute; background: #383838; border: 3px solid #000; border-radius: 6px; box-shadow: 0 4px 0 #1c1c1c; }
+.dpad::before { left: 46px; top: 4px; width: 46px; height: 130px; }
+.dpad::after { left: 4px; top: 46px; width: 130px; height: 46px; }
+.dpad-h::before, .dpad-v::after { display: none; }
+.dpad-space { width: 60px; }
+.arr { position: absolute; z-index: 1; width: 0; height: 0; border: 12px solid transparent; pointer-events: none; }
+.arr.up { left: 57px; top: 14px; border-top-width: 0; border-bottom-color: #7c7c7c; }
+.arr.down { left: 57px; top: 112px; border-bottom-width: 0; border-top-color: #7c7c7c; }
+.arr.left { left: 14px; top: 57px; border-left-width: 0; border-right-color: #7c7c7c; }
+.arr.right { left: 112px; top: 57px; border-right-width: 0; border-left-color: #7c7c7c; }
+.arr.up.on { border-bottom-color: #f8b800; }
+.arr.down.on { border-top-color: #f8b800; }
+.arr.left.on { border-right-color: #f8b800; }
+.arr.right.on { border-left-color: #f8b800; }
+.meta { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.small {
+  min-width: 58px; padding: 6px 8px; border-radius: 12px; background: #383838; border: 2px solid #000;
+  color: #bcbcbc; font: bold 10px monospace; text-align: center; touch-action: none;
+}
+.small.on { background: #7c7c7c; color: #000; }
+.btns { display: flex; gap: 12px; align-items: center; }
+.btn {
+  width: 66px; height: 66px; border-radius: 50%; background: #a81000; border: 4px solid #000;
+  box-shadow: 0 5px 0 #383838; color: #fcfcfc; font: bold 12px monospace;
+  display: flex !important; align-items: center; justify-content: center; touch-action: none;
+}
+.btn.on { transform: translateY(4px); box-shadow: 0 1px 0 #383838; background: #f83800; }
+
+@media (pointer: coarse) {
+  #pad { display: flex; }
+  #hint { display: none; }
+  #screen {
+    width: min(98vw, calc((100vh - 200px) * 16 / 15));
+    width: min(98vw, calc((100dvh - 200px) * 16 / 15));
+  }
+}
+/* Phone held sideways: D-pad left of the screen, buttons right */
+@media (pointer: coarse) and (orientation: landscape) {
+  #screen { width: auto; height: calc(100vh - 12px); height: calc(100dvh - 12px); }
+  #pad {
+    position: fixed; inset: 0; width: 100%; pointer-events: none;
+    padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  }
+  #pad > * { pointer-events: auto; }
+  .meta { position: fixed; top: 10px; right: max(12px, env(safe-area-inset-right)); flex-direction: row; }
+  .btns { flex-direction: column-reverse; }
+}

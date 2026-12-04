@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Retro NES / 8-bit building blocks, reused across pages. */
+@layer components {
+    /* A boxy panel with a thick border and hard shadow */
+    .pixel-box {
+        @apply border-4 border-nes-line bg-nes-panel shadow-pixel;
+    }
+
+    /* Base button: chunky, pixel font, "pressed" effect on click */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 border-4 border-black px-4 py-2
+            font-pixel text-[10px] uppercase leading-none tracking-wider shadow-pixel
+            transition-transform duration-75
+            hover:brightness-110
+            focus:outline-none focus-visible:ring-4 focus-visible:ring-nes-yellow
+            active:translate-x-1 active:translate-y-1 active:shadow-none
+            disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply btn bg-nes-green text-black;
+    }
+
+    .btn-blue {
+        @apply btn bg-nes-blue text-black;
+    }
+
+    .btn-danger {
+        @apply btn bg-nes-red text-white;
+    }
+
+    .btn-ghost {
+        @apply btn border-nes-line bg-nes-panel text-nes-text;
+    }
+
+    /* Form inputs */
+    .pixel-input {
+        @apply block w-full rounded-none border-4 border-nes-line bg-nes-bg text-nes-text
+            placeholder:text-nes-muted focus:border-nes-blue focus:ring-0;
+    }
+}

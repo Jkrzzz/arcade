@@ -1,0 +1,193 @@
+{
+  "_ArcadeLayout-D8rOedMQ.js": {
+    "file": "assets/ArcadeLayout-D8rOedMQ.js",
+    "name": "ArcadeLayout",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_CategoryForm-BE9d9Cdg.js": {
+    "file": "assets/CategoryForm-BE9d9Cdg.js",
+    "name": "CategoryForm",
+    "imports": [
+      "_TextInput-B2EYqEPB.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "_Checkbox-iPRllTHk.js": {
+    "file": "assets/Checkbox-iPRllTHk.js",
+    "name": "Checkbox",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_GameForm-Dn2UvInf.js": {
+    "file": "assets/GameForm-Dn2UvInf.js",
+    "name": "GameForm",
+    "imports": [
+      "_Checkbox-iPRllTHk.js",
+      "_GameThumbnail-kPlUBD5d.js",
+      "_TextInput-B2EYqEPB.js",
+      "_thumbnailCapture-_cC_d_B0.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "_GameThumbnail-kPlUBD5d.js": {
+    "file": "assets/GameThumbnail-kPlUBD5d.js",
+    "name": "GameThumbnail",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_PlayButton-Wago4FrK.js": {
+    "file": "assets/PlayButton-Wago4FrK.js",
+    "name": "PlayButton",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_TextInput-B2EYqEPB.js": {
+    "file": "assets/TextInput-B2EYqEPB.js",
+    "name": "TextInput",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_thumbnailCapture-_cC_d_B0.js": {
+    "file": "assets/thumbnailCapture-_cC_d_B0.js",
+    "name": "thumbnailCapture"
+  },
+  "resources/js/Pages/Admin/Categories/Create.tsx": {
+    "file": "assets/Create-DcJCpELl.js",
+    "name": "Create",
+    "src": "resources/js/Pages/Admin/Categories/Create.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_CategoryForm-BE9d9Cdg.js",
+      "_ArcadeLayout-D8rOedMQ.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Admin/Categories/Edit.tsx": {
+    "file": "assets/Edit-gwrjLQMf.js",
+    "name": "Edit",
+    "src": "resources/js/Pages/Admin/Categories/Edit.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_CategoryForm-BE9d9Cdg.js",
+      "_ArcadeLayout-D8rOedMQ.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Admin/Categories/Index.tsx": {
+    "file": "assets/Index-mHmB22Oy.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Admin/Categories/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ArcadeLayout-D8rOedMQ.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Admin/Games/Create.tsx": {
+    "file": "assets/Create-CrtzwmN8.js",
+    "name": "Create",
+    "src": "resources/js/Pages/Admin/Games/Create.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_GameForm-Dn2UvInf.js",
+      "_ArcadeLayout-D8rOedMQ.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Admin/Games/Edit.tsx": {
+    "file": "assets/Edit-BXq0DCxJ.js",
+    "name": "Edit",
+    "src": "resources/js/Pages/Admin/Games/Edit.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_GameForm-Dn2UvInf.js",
+      "_ArcadeLayout-D8rOedMQ.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Admin/Games/Index.tsx": {
+    "file": "assets/Index-Cl1rm4Nn.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Admin/Games/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_PlayButton-Wago4FrK.js",
+      "_GameThumbnail-kPlUBD5d.js",
+      "_ArcadeLayout-D8rOedMQ.js",
+      "resources/js/app.tsx",
+      "_thumbnailCapture-_cC_d_B0.js"
+    ]
+  },
+  "resources/js/Pages/Auth/Login.tsx": {
+    "file": "assets/Login-CP_D_8yo.js",
+    "name": "Login",
+    "src": "resources/js/Pages/Auth/Login.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_Checkbox-iPRllTHk.js",
+      "_TextInput-B2EYqEPB.js",
+      "_ArcadeLayout-D8rOedMQ.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Games/Index.tsx": {
+    "file": "assets/Index-BOAGBP-6.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Games/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_PlayButton-Wago4FrK.js",
+      "_GameThumbnail-kPlUBD5d.js",
+      "_ArcadeLayout-D8rOedMQ.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Games/Play.tsx": {
+    "file": "assets/Play-uurCGkG4.js",
+    "name": "Play",
+    "src": "resources/js/Pages/Games/Play.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Games/Show.tsx": {
+    "file": "assets/Show-BheesLpZ.js",
+    "name": "Show",
+    "src": "resources/js/Pages/Games/Show.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_PlayButton-Wago4FrK.js",
+      "_GameThumbnail-kPlUBD5d.js",
+      "_ArcadeLayout-D8rOedMQ.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/app.tsx": {
+    "file": "assets/app-VP6zwjV-.js",
+    "name": "app",
+    "src": "resources/js/app.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/Pages/Admin/Categories/Create.tsx",
+      "resources/js/Pages/Admin/Categories/Edit.tsx",
+      "resources/js/Pages/Admin/Categories/Index.tsx",
+      "resources/js/Pages/Admin/Games/Create.tsx",
+      "resources/js/Pages/Admin/Games/Edit.tsx",
+      "resources/js/Pages/Admin/Games/Index.tsx",
+      "resources/js/Pages/Auth/Login.tsx",
+      "resources/js/Pages/Games/Index.tsx",
+      "resources/js/Pages/Games/Play.tsx",
+      "resources/js/Pages/Games/Show.tsx"
+    ],
+    "css": [
+      "assets/app-BxwYRxsj.css"
+    ]
+  }
+}

@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Pixel Shogi Mini</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overscroll-behavior: none; }
+body {
+  font-family: monospace; color: #fcfcfc;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+#app {
+  height: 100vh; height: 100dvh; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: max(6px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+}
+.top { width: 100%; max-width: 640px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.top h1 { flex: 1; min-width: 0; margin: 0; font-size: 16px; letter-spacing: 1px; color: #f8b800; text-shadow: 2px 2px 0 #a81000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { font-size: 12px; padding: 3px 8px; border: 2px solid #383838; color: #bcbcbc; white-space: nowrap; }
+.stage { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+canvas.board { display: block; touch-action: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+.status { min-height: 20px; font-size: 14px; text-align: center; color: #fcfcfc; }
+.status.warn { color: #f87858; }
+.status.good { color: #b8f818; }
+.status.think { color: #3cbcfc; }
+.status.think::after { content: ''; display: inline-block; width: 3ch; text-align: left; animation: dots 1.2s steps(4) infinite; }
+@keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+.bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.btn {
+  font: bold 14px monospace; color: #fcfcfc; background: #383838; cursor: pointer;
+  border: 3px solid #000; border-radius: 0; padding: 8px 14px; min-height: 44px; min-width: 44px;
+  box-shadow: inset 0 0 0 2px #7c7c7c, 0 4px 0 #1c1c1c;
+}
+.btn:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px #7c7c7c, 0 1px 0 #1c1c1c; }
+.btn.primary { background: #a81000; box-shadow: inset 0 0 0 2px #f83800, 0 4px 0 #1c1c1c; }
+.btn:disabled { opacity: .35; cursor: default; transform: none; }
+.btn:focus-visible { outline: 3px solid #f8b800; outline-offset: 2px; }
+
+.layer {
+  position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0, 0, 0, .72);
+}
+.layer[hidden] { display: none; }
+.card {
+  width: 100%; max-width: 400px; max-height: 100%; overflow: auto; text-align: center;
+  background: #1c1c1c; border: 4px solid #fcfcfc; box-shadow: 0 0 0 4px #000, 8px 8px 0 #000; padding: 14px;
+}
+.card h2 { margin: 4px 0 6px; font-size: 20px; color: #f8b800; text-shadow: 2px 2px 0 #a81000; }
+.card p { margin: 6px 0; color: #bcbcbc; font-size: 13px; }
+.card .label { color: #fcfcfc; font-weight: bold; margin-top: 10px; }
+.levels { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.lvl { text-align: left; display: flex; flex-direction: column; gap: 2px; min-height: 0; padding: 7px 10px; }
+.lvl small { font-weight: normal; font-size: 11px; color: #bcbcbc; }
+.lvl.on, .seg .btn.on { background: #0058f8; box-shadow: inset 0 0 0 2px #3cbcfc, 0 4px 0 #1c1c1c; }
+.opt { margin: 10px 0; }
+.seg { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+.row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.choices { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.choices .btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 10px; }
+.choices canvas { image-rendering: pixelated; }
+.big { font-size: 26px !important; }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =====================================================================
+ * Board-game shell - shared by the turn-based "vs computer" games
+ * (inlined at build, so every game is still ONE self-contained file).
+ *
+ *  - page layout: title, level badge, crisp pixel canvas, status line, buttons
+ *  - level selector (+ extra options), New Game, Undo, game-over screen
+ *  - "Computer is thinking" while the AI runs inside setTimeout
+ *  - undo history (snapshots taken when a player turn starts)
+ *  - pixel drawing helpers (pixel disc, 3x5 font)
+ *
+ * A game calls BoardShell.create({ title, width, height, levels, options,
+ *   tools, start, draw, pointer, key, undo, canUndo, animating, thumbnail }).
+ * Drawing must stay on fillRect / fillStyle / globalAlpha / transforms
+ * (plus fillText) so the build can render a thumbnail without a browser.
+ * ===================================================================== */
+(function () {
+  'use strict';
+
+  const now = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
+
+  // 3 x 5 pixel font: 15 bits per glyph, row by row
+  const FONT = {
+    0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111',
+    4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001001010010',
+    8: '111101111101111', 9: '111101111001111',
+    A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110',
+    E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101',
+    I: '111010010010111', J: '001001001101010', K: '101101110101101', L: '100100100100111',
+    M: '101111111101101', N: '110101101101101', O: '010101101101010', P: '110101110100100',
+    Q: '010101101110011', R: '110101110101101', S: '011100010001110', T: '111010010010010',
+    U: '101101101101111', V: '101101101101010', W: '101101111111101', X: '101101010101101',
+    Y: '101101010010010', Z: '111001010100111',
+    '.': '000000000000010', ':': '000010000010000', '!': '010010010000010', '-': '000000111000000',
+    '+': '000010111010000', '/': '001001010100100', "'": '010010000000000', 'x': '000101010101000',
+  };
+
+  function textWidth(str, scale) {
+    return String(str).length * 4 * (scale || 1) - (scale || 1);
+  }
+
+  /** Pixel text with the 3x5 font. align: 'left' | 'center' | 'right'. */
+  function text(ctx, str, x, y, color, scale, align) {
+    str = String(str).toUpperCase();
+    scale = scale || 1;
+    const width = textWidth(str, scale);
+    if (align === 'center') { x -= Math.floor(width / 2); } else if (align === 'right') { x -= width; }
+    ctx.fillStyle = color;
+    for (let i = 0; i < str.length; i++) {
+      const glyph = FONT[str[i]] || (str[i] === 'X' ? FONT.X : null);
+      if (!glyph) { continue; }
+      for (let p = 0; p < 15; p++) {
+        if (glyph.charCodeAt(p) === 49) {
+          ctx.fillRect(x + i * 4 * scale + (p % 3) * scale, y + ((p / 3) | 0) * scale, scale, scale);
+        }
+      }
+    }
+  }
+
+  /** Text with a 1-step drop shadow. */
+  function textS(ctx, str, x, y, color, scale, align, shadow) {
+    text(ctx, str, x + (scale || 1), y + (scale || 1), shadow || '#000', scale, align);
+    text(ctx, str, x, y, color, scale, align);
+  }
+
+  /** Filled pixel circle with diameter 2r, centred on the pixel corner (cx, cy). */
+  function disc(ctx, cx, cy, r, color) {
+    ctx.fillStyle = color;
+    for (let dy = -r; dy < r; dy++) {
+      const y = dy + 0.5;
+      const half = Math.round(Math.sqrt(r * r - y * y));
+      if (half > 0) { ctx.fillRect(cx - half, cy + dy, half * 2, 1); }
+    }
+  }
+
+  /** One-pixel pixel-circle outline (same shape as disc). */
+  function ring(ctx, cx, cy, r, color) {
+    ctx.fillStyle = color;
+    let prev = 0;
+    for (let dy = -r; dy < 0; dy++) {
+      const y = dy + 0.5;
+      const half = Math.round(Math.sqrt(r * r - y * y));
+      const w = Math.max(1, half - prev);
+      ctx.fillRect(cx - half, cy + dy, w, 1);
+      ctx.fillRect(cx + half - w, cy + dy, w, 1);
+      ctx.fillRect(cx - half, cy - dy - 1, w, 1);
+      ctx.fillRect(cx + half - w, cy - dy - 1, w, 1);
+      prev = half;
+    }
+  }
+
+  /** Outline of a rectangle, `t` pixels thick. */
+  function frame(ctx, x, y, w, h, color, t) {
+    t = t || 1;
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, t);
+    ctx.fillRect(x, y + h - t, w, t);
+    ctx.fillRect(x, y, t, h);
+    ctx.fillRect(x + w - t, y, t, h);
+  }
+
+  /** Random item / random index helpers. */
+  const irnd = (n) => Math.floor(Math.random() * n);
+
+  /**
+   * Undo history. save() is called each time a PLAYER turn starts.
+   * "live" = it is the player's turn right now (the newest snapshot is the
+   * current position), so undo has to go one snapshot further back.
+   */
+  function history() {
+    let list = [];
+    return {
+      clear() { list = []; },
+      save(snapshot) { list.push(snapshot); },
+      canUndo(live) { return list.length >= (live ? 2 : 1); },
+      undo(live) {
+        if (live && list.length >= 2) { list.pop(); }
+        return list[list.length - 1];
+      },
+    };
+  }
+
+  function el(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) { node.className = className; }
+    if (content !== undefined && content !== null) { node.textContent = content; }
+    return node;
+  }
+
+  function button(label, className) {
+    const b = el('button', className || 'btn', label);
+    b.type = 'button';
+    return b;
+  }
+
+  let current = null;
+
+  function create(game) {
+    const W = game.width, H = game.height;
+    const app = document.getElementById('app');
+
+    const top = el('header', 'top');
+    const badge = el('span', 'badge', 'Choose a level');
+    top.append(el('h1', null, game.title), badge);
+    const stage = el('div', 'stage');
+    const canvas = el('canvas', 'board');
+    canvas.width = W;
+    canvas.height = H;
+    canvas.setAttribute('aria-label', game.title + ' board');
+    stage.append(canvas);
+
+    const statusEl = el('div', 'status', '');
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+
+    const bar = el('nav', 'bar');
+    const newBtn = button('New Game', 'btn primary');
+    const undoBtn = button('Undo');
+    bar.append(newBtn, undoBtn);
+    const toolButtons = {};
+    (game.tools || []).forEach((tool) => {
+      const b = button(tool.label);
+      b.addEventListener('click', () => { tool.onClick(b); invalidate(); });
+      bar.append(b);
+      toolButtons[tool.id] = b;
+    });
+
+    const layer = el('div', 'layer');
+    layer.hidden = true;
+    app.append(top, stage, statusEl, bar, layer);
+
+    const ctx = canvas.getContext('2d');
+    let scale = 1;
+    let dirty = true;
+    let thinking = false;
+    let token = 0; // bumped to cancel a pending AI move or game-over screen
+    let started = false;
+    let layerClosable = false;
+    let levelIndex = game.defaultLevel === undefined ? 2 : game.defaultLevel;
+    const options = {};
+    (game.options || []).forEach((o) => { options[o.id] = o.value; });
+
+    // ---------------- canvas size: whole device pixels per board pixel --
+    function fit() {
+      const dpr = window.devicePixelRatio || 1;
+      const availW = stage.clientWidth || (window.innerWidth || 360) - 16;
+      const availH = stage.clientHeight || (window.innerHeight || 640) - 160;
+      const cssFit = Math.max(0.5, Math.min(availW / W, availH / H));
+      scale = Math.max(1, Math.floor(cssFit * dpr));
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      canvas.style.width = (W * scale) / dpr + 'px';
+      canvas.style.height = (H * scale) / dpr + 'px';
+      dirty = true;
+    }
+
+    function paint() {
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      ctx.globalAlpha = 1;
+      if (started) { game.draw(ctx, now()); } else { game.thumbnail(ctx); }
+    }
+
+    function loop() {
+      requestAnimationFrame(loop);
+      const animating = started && game.animating && game.animating();
+      if (!dirty && !animating) { return; }
+      dirty = false;
+      paint();
+    }
+
+    function invalidate() {
+      dirty = true;
+      undoBtn.disabled = !started || !game.canUndo();
+    }
+
+    // ---------------- status line ---------------------------------------
+    function status(message, kind) {
+      statusEl.textContent = message || '';
+      statusEl.className = 'status' + (kind ? ' ' + kind : '');
+    }
+
+    // ---------------- AI turn --------------------------------------------
+    /**
+     * Show "Computer is thinking", then run compute() inside setTimeout so the
+     * message is painted first. apply(result) is skipped if the game was
+     * changed meanwhile (Undo / New Game).
+     */
+    function think(compute, apply) {
+      const mine = ++token;
+      thinking = true;
+      status('Computer is thinking', 'think');
+      invalidate();
+      setTimeout(() => {
+        if (mine !== token) { return; }
+        const result = compute();
+        if (mine !== token) { return; }
+        thinking = false;
+        apply(result);
+        invalidate();
+      }, 60);
+    }
+
+    function cancel() {
+      token++;
+      thinking = false;
+    }
+
+    // ---------------- layers (setup, game over, questions) ----------------
+    function showLayer(card, closable) {
+      layer.textContent = '';
+      layer.append(card);
+      layer.hidden = false;
+      layerClosable = !!closable;
+      const first = card.querySelector('.on') || card.querySelector('button');
+      if (first && first.focus) { try { first.focus({ preventScroll: true }); } catch (e) { /* old browsers */ } }
+    }
+
+    function hideLayer() {
+      layer.hidden = true;
+      layer.textContent = '';
+    }
+
+    function openSetup() {
+      const card = el('div', 'card');
+      card.append(el('h2', null, game.title));
+      if (game.tagline) { card.append(el('p', null, game.tagline)); }
+      card.append(el('p', 'label', 'Choose a level'));
+      const list = el('div', 'levels');
+      const levelButtons = game.levels.map((level, i) => {
+        const b = button('', 'btn lvl');
+        b.append(el('b', null, i + 1 + '. ' + level.name), el('small', null, level.info || ''));
+        b.addEventListener('click', () => { levelIndex = i; mark(); });
+        list.append(b);
+        return b;
+      });
+      const mark = () => levelButtons.forEach((b, i) => b.classList.toggle('on', i === levelIndex));
+      mark();
+      card.append(list);
+
+      (game.options || []).forEach((option) => {
+        const box = el('div', 'opt');
+        box.append(el('p', 'label', option.label));
+        const seg = el('div', 'seg');
+        const choiceButtons = option.choices.map((choice) => {
+          const b = button(choice.label);
+          b.addEventListener('click', () => {
+            options[option.id] = choice.value;
+            choiceButtons.forEach((x, j) => x.classList.toggle('on', option.choices[j].value === choice.value));
+          });
+          b.classList.toggle('on', options[option.id] === choice.value);
+          seg.append(b);
+          return b;
+        });
+        box.append(seg);
+        card.append(box);
+      });
+
+      const row = el('div', 'row');
+      const startBtn = button('Start', 'btn primary');
+      startBtn.addEventListener('click', startGame);
+      row.append(startBtn);
+      if (started) {
+        const back = button('Back to game');
+        back.addEventListener('click', hideLayer);
+        row.append(back);
+      }
+      card.append(row);
+      showLayer(card, started);
+    }
+
+    function startGame() {
+      hideLayer();
+      cancel();
+      started = true;
+      const level = game.levels[levelIndex];
+      badge.textContent = 'LV' + (levelIndex + 1) + ' ' + level.name;
+      game.start(levelIndex, Object.assign({}, options));
+      invalidate();
+    }
+
+    /** Game-over screen, shown after `delay` ms (so the final move is seen). */
+    function gameOver(title, detail, delay) {
+      const mine = token;
+      setTimeout(() => {
+        if (mine !== token) { return; }
+        const card = el('div', 'card');
+        card.append(el('h2', 'big', title));
+        if (detail) { card.append(el('p', null, detail)); }
+        const row = el('div', 'row');
+        const again = button('New Game', 'btn primary');
+        again.addEventListener('click', openSetup);
+        row.append(again);
+        if (game.canUndo()) {
+          const undo = button('Undo');
+          undo.addEventListener('click', doUndo);
+          row.append(undo);
+        }
+        const view = button('View board');
+        view.addEventListener('click', hideLayer);
+        row.append(view);
+        card.append(row);
+        showLayer(card, true);
+      }, delay === undefined ? 700 : delay);
+    }
+
+    /**
+     * Ask a question with picture buttons, e.g. a promotion piece.
+     * choices: [{ label, value, icon(ctx) on a 16x16 grid }]. done(value | null).
+     */
+    function ask(title, choices, done, cancellable) {
+      const card = el('div', 'card');
+      card.append(el('h2', null, title));
+      const box = el('div', 'choices');
+      choices.forEach((choice) => {
+        const b = button('');
+        if (choice.icon) {
+          const c = el('canvas');
+          c.width = 48;
+          c.height = 48;
+          c.style.width = '48px';
+          c.style.height = '48px';
+          const cx = c.getContext('2d');
+          cx.setTransform(3, 0, 0, 3, 0, 0);
+          cx.imageSmoothingEnabled = false;
+          choice.icon(cx);
+          b.append(c);
+        }
+        b.append(el('span', null, choice.label));
+        b.addEventListener('click', () => { hideLayer(); done(choice.value); invalidate(); });
+        box.append(b);
+      });
+      card.append(box);
+      if (cancellable) {
+        const row = el('div', 'row');
+        const no = button('Cancel');
+        no.addEventListener('click', () => { hideLayer(); done(null); invalidate(); });
+        row.append(no);
+        card.append(row);
+      }
+      showLayer(card, false);
+    }
+
+    function doUndo() {
+      if (!started || !game.canUndo()) { return; }
+      cancel();
+      hideLayer();
+      game.undo();
+      invalidate();
+    }
+
+    // ---------------- input -------------------------------------------------
+    function toBoard(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) * W) / (r.width || 1), y: ((e.clientY - r.top) * H) / (r.height || 1) };
+    }
+
+    function pointer(kind) {
+      return (e) => {
+        if (!started || !layer.hidden || !game.pointer) { return; }
+        if (kind === 'down' && e.preventDefault) { e.preventDefault(); }
+        const p = kind === 'leave' ? { x: -1, y: -1 } : toBoard(e);
+        game.pointer(kind, p.x, p.y, e.pointerType || 'mouse', e.buttons || 0);
+        invalidate();
+      };
+    }
+
+    canvas.addEventListener('pointerdown', pointer('down'));
+    canvas.addEventListener('pointermove', pointer('move'));
+    canvas.addEventListener('pointerup', pointer('up'));
+    canvas.addEventListener('pointerleave', pointer('leave'));
+    canvas.addEventListener('pointercancel', pointer('leave'));
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    newBtn.addEventListener('click', openSetup);
+    undoBtn.addEventListener('click', doUndo);
+
+    window.addEventListener('keydown', (e) => {
+      if (!layer.hidden) {
+        if (e.key === 'Escape' && layerClosable) { hideLayer(); }
+        return;
+      }
+      if (!started) { return; }
+      if (e.key === 'u' || e.key === 'U' || e.key === 'Backspace') { e.preventDefault(); doUndo(); return; }
+      if (e.key === 'n' || e.key === 'N') { openSetup(); return; }
+      if (game.key && game.key(e.key)) { e.preventDefault(); invalidate(); }
+    });
+
+    window.addEventListener('resize', fit);
+
+    const api = {
+      status,
+      think,
+      cancel,
+      gameOver,
+      ask,
+      invalidate,
+      openSetup,
+      isThinking: () => thinking,
+      isStarted: () => started,
+      tool: (id) => toolButtons[id],
+      // used by the build (thumbnail) and the node tests
+      renderThumbnail: (target) => game.thumbnail(target),
+      drawAt: (target, t) => game.draw(target, t),
+      size: { width: W, height: H },
+      startLevel: (i, opts) => { levelIndex = i; Object.assign(options, opts || {}); startGame(); },
+      undo: doUndo,
+    };
+    current = api;
+
+    fit();
+    openSetup();
+    requestAnimationFrame(loop);
+    return api;
+  }
+
+  window.BoardShell = {
+    create, history, text, textS, textWidth, disc, ring, frame, irnd, now,
+    current: () => current,
+  };
+})();
+
+</script>
+<script>
+/* @title Pixel Shogi Mini
+ * @description Minishogi (5x5 Japanese chess) against the computer. Capture pieces and drop them back as your own, promote on the last rank. Kanji or simple icons, five levels, undo.
+ * @categories Strategy, Brain Teaser
+ */
+(function () {
+  'use strict';
+  const { create, history, text, textS, frame, irnd, now } = BoardShell;
+
+  // ==================================================================
+  // RULES. Square = row * 5 + col, row 0 = computer's back rank (top).
+  // Pieces: + = player (sente, moves first, bottom), - = computer (gote).
+  // ==================================================================
+  const P = 1, S = 2, G = 3, Bi = 4, Ro = 5, K = 6, TO = 7, NS = 8, HO = 9, DR = 10;
+  const SENTE = 1, GOTE = -1;
+  const PROMOTE = [0, TO, NS, 0, HO, DR, 0, 0, 0, 0, 0];
+  const DEMOTE = [0, P, S, G, Bi, Ro, K, P, S, Bi, Ro];
+  const KANJI = ['', '歩', '銀', '金', '角', '飛', '玉', 'と', '全', '馬', '龍'];
+  const NAMES = ['', 'Pawn', 'Silver', 'Gold', 'Bishop', 'Rook', 'King', 'Tokin', 'Pro. silver', 'Horse', 'Dragon'];
+  const HAND_TYPES = [Ro, Bi, G, S, P]; // display order
+
+  // Moves in the PLAYER's frame (dy = -1 is forward)
+  const GOLD = [[0, -1], [-1, -1], [1, -1], [-1, 0], [1, 0], [0, 1]];
+  const KING8 = [[0, -1], [-1, -1], [1, -1], [-1, 0], [1, 0], [0, 1], [-1, 1], [1, 1]];
+  const DIAGS = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  const ORTHOS = [[0, -1], [-1, 0], [1, 0], [0, 1]];
+  const STEP_DIRS = { [P]: [[0, -1]], [S]: [[0, -1], [-1, -1], [1, -1], [-1, 1], [1, 1]], [G]: GOLD, [K]: KING8, [TO]: GOLD, [NS]: GOLD, [HO]: ORTHOS, [DR]: DIAGS, [Bi]: [], [Ro]: [] };
+  const SLIDE_DIRS = { [Bi]: DIAGS, [Ro]: ORTHOS, [HO]: DIAGS, [DR]: ORTHOS };
+
+  const sideIndex = (side) => (side > 0 ? 0 : 1);
+  const inBoard = (c, r) => c >= 0 && c < 5 && r >= 0 && r < 5;
+
+  // Precomputed targets: STEPS[sideIndex][type][sq] (array) and STEP_MASK (bitmask),
+  // RAYS[type][sq] = list of rays (each a list of squares)
+  const STEPS = [[], []], STEP_MASK = [[], []], RAYS = [];
+  for (let t = 1; t <= 10; t++) {
+    RAYS[t] = [];
+    for (let si = 0; si < 2; si++) { STEPS[si][t] = []; STEP_MASK[si][t] = new Int32Array(25); }
+    for (let sq = 0; sq < 25; sq++) {
+      const c = sq % 5, r = (sq / 5) | 0;
+      for (let si = 0; si < 2; si++) {
+        const flip = si === 0 ? 1 : -1;
+        STEPS[si][t][sq] = [];
+        for (const [dx, dy] of STEP_DIRS[t]) {
+          const nc = c + dx * flip, nr = r + dy * flip;
+          if (inBoard(nc, nr)) { STEPS[si][t][sq].push(nr * 5 + nc); STEP_MASK[si][t][sq] |= 1 << (nr * 5 + nc); }
+        }
+      }
+      RAYS[t][sq] = (SLIDE_DIRS[t] || []).map(([dx, dy]) => {
+        const ray = [];
+        for (let nc = c + dx, nr = r + dy; inBoard(nc, nr); nc += dx, nr += dy) { ray.push(nr * 5 + nc); }
+        return ray;
+      }).filter((ray) => ray.length);
+    }
+  }
+
+  const inZone = (side, sq) => (side > 0 ? sq < 5 : sq >= 20); // promotion zone = last rank only
+  const canPromote = (t) => t === P || t === S || t === Bi || t === Ro;
+
+  // Move = from | to << 5 | promote << 10 | dropType << 11   (from = 31 for a drop)
+  const encode = (from, to, promo, drop) => from | (to << 5) | (promo << 10) | (drop << 11);
+  const mFrom = (m) => m & 31;
+  const mTo = (m) => (m >> 5) & 31;
+  const mPromo = (m) => (m >> 10) & 1;
+  const mDrop = (m) => m >> 11;
+
+  // Zobrist hashing
+  let seed = 0x51f15e3d;
+  const rand32 = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return seed | 0; };
+  const Z_PIECE = Int32Array.from({ length: 21 * 25 }, rand32);
+  const Z_HAND = Int32Array.from({ length: 12 * 4 }, rand32);
+  const Z_SIDE = rand32();
+  const zp = (pc, sq) => Z_PIECE[(pc + 10) * 25 + sq];
+  const zh = (i, count) => Z_HAND[i * 4 + Math.min(3, count)];
+
+  function newPosition() {
+    const p = { b: new Int8Array(25), side: SENTE, hand: new Int8Array(12), k: [24, 0], hash: 0, stack: [], hist: [] };
+    // player (bottom) from the left: R B S G K, pawn in front of the king
+    [Ro, Bi, S, G, K].forEach((t, c) => { p.b[20 + c] = t; p.b[4 - c] = -t; });
+    p.b[19] = P;
+    p.b[5] = -P;
+    p.hash = computeHash(p);
+    p.hist.push(p.hash);
+    return p;
+  }
+
+  function computeHash(p) {
+    let h = p.side === GOTE ? Z_SIDE : 0;
+    for (let sq = 0; sq < 25; sq++) { if (p.b[sq]) { h ^= zp(p.b[sq], sq); } }
+    for (let i = 0; i < 12; i++) { h ^= zh(i, p.hand[i]); }
+    return h;
+  }
+
+  function clonePos(p) {
+    return { b: Int8Array.from(p.b), side: p.side, hand: Int8Array.from(p.hand), k: p.k.slice(), hash: p.hash, stack: [], hist: p.hist.slice() };
+  }
+
+  /** Is square `sq` attacked by side `by`? */
+  function attacked(p, sq, by) {
+    const b = p.b, bi = sideIndex(by), bit = 1 << sq;
+    for (let s = 0; s < 25; s++) {
+      const pc = b[s];
+      if (pc * by <= 0) { continue; }
+      const t = pc > 0 ? pc : -pc;
+      if (STEP_MASK[bi][t][s] & bit) { return true; }
+      const rays = RAYS[t][s];
+      for (let i = 0; i < rays.length; i++) {
+        const ray = rays[i];
+        for (let j = 0; j < ray.length; j++) {
+          if (ray[j] === sq) { return true; }
+          if (b[ray[j]]) { break; }
+        }
+      }
+    }
+    return false;
+  }
+
+  const inCheck = (p) => attacked(p, p.k[sideIndex(p.side)], -p.side);
+
+  /**
+   * MOVE GENERATOR: pseudo-legal moves (self-check and pawn-drop mate are
+   * filtered by the legality check). `forSearch` skips never-useful moves
+   * (not promoting a bishop or rook) to keep the AI fast.
+   */
+  function genMoves(p, list, forSearch) {
+    const b = p.b, side = p.side, si = sideIndex(side);
+    for (let sq = 0; sq < 25; sq++) {
+      const pc = b[sq];
+      if (pc * side <= 0) { continue; }
+      const t = pc > 0 ? pc : -pc;
+      const promotable = canPromote(t);
+      const add = (to) => {
+        if (promotable && (inZone(side, sq) || inZone(side, to))) {
+          list.push(encode(sq, to, 1, 0));
+          // a pawn on the last rank could never move again: promotion is forced
+          if (t !== P && !(forSearch && (t === Bi || t === Ro))) { list.push(encode(sq, to, 0, 0)); }
+        } else {
+          list.push(encode(sq, to, 0, 0));
+        }
+      };
+      const steps = STEPS[si][t][sq];
+      for (let i = 0; i < steps.length; i++) { if (b[steps[i]] * side <= 0) { add(steps[i]); } }
+      const rays = RAYS[t][sq];
+      for (let i = 0; i < rays.length; i++) {
+        const ray = rays[i];
+        for (let j = 0; j < ray.length; j++) {
+          const target = b[ray[j]];
+          if (target * side > 0) { break; }
+          add(ray[j]);
+          if (target) { break; }
+        }
+      }
+    }
+    // Drops
+    let pawnFiles = 0;
+    for (let sq = 0; sq < 25; sq++) { if (b[sq] === P * side) { pawnFiles |= 1 << (sq % 5); } }
+    for (let t = 1; t <= 5; t++) {
+      if (!p.hand[si * 6 + t]) { continue; }
+      for (let to = 0; to < 25; to++) {
+        if (b[to]) { continue; }
+        if (t === P && (inZone(side, to) || (pawnFiles & (1 << (to % 5))))) { continue; } // last rank / nifu
+        list.push(encode(31, to, 0, t));
+      }
+    }
+    return list;
+  }
+
+  function makeMove(p, m) {
+    const b = p.b, side = p.side, si = sideIndex(side), to = mTo(m), drop = mDrop(m);
+    let h = p.hash ^ Z_SIDE;
+    if (drop) {
+      const i = si * 6 + drop;
+      h ^= zh(i, p.hand[i]) ^ zh(i, p.hand[i] - 1);
+      p.hand[i]--;
+      b[to] = drop * side;
+      h ^= zp(b[to], to);
+      p.stack.push(m, 0, p.hash);
+    } else {
+      const from = mFrom(m), pc = b[from], captured = b[to];
+      if (captured) {
+        h ^= zp(captured, to);
+        const i = si * 6 + DEMOTE[captured > 0 ? captured : -captured];
+        h ^= zh(i, p.hand[i]) ^ zh(i, p.hand[i] + 1);
+        p.hand[i]++;
+      }
+      const placed = mPromo(m) ? PROMOTE[pc > 0 ? pc : -pc] * side : pc;
+      b[from] = 0;
+      b[to] = placed;
+      h ^= zp(pc, from) ^ zp(placed, to);
+      if (pc === K * side) { p.k[si] = to; }
+      p.stack.push(m, captured, p.hash);
+    }
+    p.side = -side;
+    p.hash = h;
+    p.hist.push(h);
+  }
+
+  function unmakeMove(p) {
+    const hash = p.stack.pop(), captured = p.stack.pop(), m = p.stack.pop();
+    const side = -p.side, si = sideIndex(side), b = p.b, to = mTo(m), drop = mDrop(m);
+    if (drop) {
+      b[to] = 0;
+      p.hand[si * 6 + drop]++;
+    } else {
+      const from = mFrom(m);
+      const placed = b[to];
+      const original = mPromo(m) ? DEMOTE[placed > 0 ? placed : -placed] * side : placed;
+      b[from] = original;
+      b[to] = captured;
+      if (captured) { p.hand[si * 6 + DEMOTE[captured > 0 ? captured : -captured]]--; }
+      if (original === K * side) { p.k[si] = from; }
+    }
+    p.side = side;
+    p.hash = hash;
+    p.hist.pop();
+  }
+
+  /**
+   * LEGALITY CHECK (call right after makeMove):
+   *  - the mover's king must not be attacked
+   *  - a pawn drop must not give checkmate (uchifuzume)
+   */
+  function isLegalAfterMake(p, m, depth) {
+    const mover = -p.side;
+    if (attacked(p, p.k[sideIndex(mover)], p.side)) { return false; }
+    if (mDrop(m) === P) {
+      const kingSq = p.k[sideIndex(p.side)];
+      if (mTo(m) - 5 * mover === kingSq && !hasLegalMove(p, (depth || 0) + 1)) { return false; }
+    }
+    return true;
+  }
+
+  function hasLegalMove(p, depth) {
+    if (depth > 3) { return true; }
+    for (const m of genMoves(p, [], true)) {
+      makeMove(p, m);
+      const ok = isLegalAfterMake(p, m, depth);
+      unmakeMove(p);
+      if (ok) { return true; }
+    }
+    return false;
+  }
+
+  function legalMoves(p, forSearch) {
+    const out = [];
+    for (const m of genMoves(p, [], !!forSearch)) {
+      makeMove(p, m);
+      if (isLegalAfterMake(p, m, 0)) { out.push(m); }
+      unmakeMove(p);
+    }
+    return out;
+  }
+
+  function perft(p, depth) {
+    if (depth === 0) { return 1; }
+    let n = 0;
+    for (const m of genMoves(p, [], false)) {
+      makeMove(p, m);
+      if (isLegalAfterMake(p, m, 0)) { n += perft(p, depth - 1); }
+      unmakeMove(p);
+    }
+    return n;
+  }
+
+  const positionKey = (p) => Array.from(p.b).join(',') + '|' + Array.from(p.hand).join('') + '|' + p.side;
+
+  // ==================================================================
+  // EVALUATION: piece values + hand bonus + mobility (side to move's view)
+  // ==================================================================
+  const VALUE = [0, 100, 420, 480, 560, 660, 0, 470, 470, 800, 900];
+  const HAND_VALUE = [0, 130, 470, 530, 620, 730]; // a piece in hand is worth a bit more (it can drop anywhere)
+  const MOBILITY = 4;
+
+  function mobility(p, side) {
+    const b = p.b, si = sideIndex(side);
+    let n = 0;
+    for (let sq = 0; sq < 25; sq++) {
+      const pc = b[sq];
+      if (pc * side <= 0) { continue; }
+      const t = pc > 0 ? pc : -pc;
+      const steps = STEPS[si][t][sq];
+      for (let i = 0; i < steps.length; i++) { if (b[steps[i]] * side <= 0) { n++; } }
+      const rays = RAYS[t][sq];
+      for (let i = 0; i < rays.length; i++) {
+        const ray = rays[i];
+        for (let j = 0; j < ray.length; j++) {
+          const target = b[ray[j]];
+          if (target * side > 0) { break; }
+          n++;
+          if (target) { break; }
+        }
+      }
+    }
+    return n;
+  }
+
+  function evaluate(p) {
+    let score = 0;
+    for (let sq = 0; sq < 25; sq++) {
+      const pc = p.b[sq];
+      if (pc > 0) { score += VALUE[pc]; } else if (pc < 0) { score -= VALUE[-pc]; }
+    }
+    for (let t = 1; t <= 5; t++) { score += (p.hand[t] - p.hand[6 + t]) * HAND_VALUE[t]; }
+    score += (mobility(p, SENTE) - mobility(p, GOTE)) * MOBILITY;
+    return score * p.side;
+  }
+
+  // ==================================================================
+  // AI: minimax (negamax) + alpha-beta, iterative deepening, move ordering
+  // (captures first by MVV-LVA, then promotions, killer, quiet, drops).
+  // ==================================================================
+  const MATE = 100000, INF = 1e9;
+  const SAFETY_MS = 1500;
+
+  const LEVELS = [
+    { name: 'Beginner', info: 'Looks 1 move ahead, often careless', settings: { mistakeChance: 0.4, topN: 1, depth: 1, timeLimit: null } },
+    { name: 'Easy', info: 'Looks 2 moves ahead', settings: { mistakeChance: 0.2, topN: 1, depth: 2, timeLimit: null } },
+    { name: 'Normal', info: 'Looks 3 moves ahead', settings: { mistakeChance: 0.05, topN: 1, depth: 3, timeLimit: null } },
+    { name: 'Hard', info: 'Looks 4 moves ahead, no mistakes', settings: { mistakeChance: 0, topN: 1, depth: 4, timeLimit: null } },
+    { name: 'Expert', info: 'Up to 5 moves ahead, 1.5 s per move', settings: { mistakeChance: 0, topN: 1, depth: 5, timeLimit: 1500 } },
+  ];
+
+  function isRepeat(p) {
+    const hist = p.hist, last = hist.length - 1;
+    for (let i = last - 4; i >= 0 && i >= last - 40; i -= 2) { if (hist[i] === p.hash) { return true; } }
+    return false;
+  }
+
+  function scoreMoves(p, moves, killer) {
+    const scores = new Int32Array(moves.length);
+    for (let i = 0; i < moves.length; i++) {
+      const m = moves[i];
+      if (mDrop(m)) { scores[i] = m === killer ? 8e5 : -1000; continue; }
+      const victim = Math.abs(p.b[mTo(m)]);
+      if (victim) { scores[i] = 1e6 + VALUE[victim] * 10 - VALUE[Math.abs(p.b[mFrom(m)])] / 10; } else if (mPromo(m)) { scores[i] = 9e5; } else if (m === killer) { scores[i] = 8e5; }
+    }
+    return scores;
+  }
+
+  function pickNext(moves, scores, i) {
+    let best = i;
+    for (let j = i + 1; j < moves.length; j++) { if (scores[j] > scores[best]) { best = j; } }
+    if (best !== i) {
+      const m = moves[i]; moves[i] = moves[best]; moves[best] = m;
+      const s = scores[i]; scores[i] = scores[best]; scores[best] = s;
+    }
+    return moves[i];
+  }
+
+  function negamax(p, depth, alpha, beta, ply, ctx) {
+    if ((++ctx.nodes & 511) === 0 && now() > ctx.deadline) { ctx.stopped = true; }
+    if (ctx.stopped) { return 0; }
+    if (isRepeat(p)) { return 0; }
+    if (depth <= 0) { return evaluate(p); }
+    const moves = genMoves(p, [], true);
+    const scores = scoreMoves(p, moves, ctx.killers[ply]);
+    let legal = 0, best = -INF;
+    for (let i = 0; i < moves.length; i++) {
+      const m = pickNext(moves, scores, i);
+      makeMove(p, m);
+      if (!isLegalAfterMake(p, m, 0)) { unmakeMove(p); continue; }
+      legal++;
+      const score = -negamax(p, depth - 1, -beta, -alpha, ply + 1, ctx);
+      unmakeMove(p);
+      if (ctx.stopped) { return 0; }
+      if (score > best) { best = score; }
+      if (best > alpha) { alpha = best; }
+      if (alpha >= beta) {
+        if (mDrop(m) || !p.b[mTo(m)]) { ctx.killers[ply] = m; }
+        break;
+      }
+    }
+    // no legal move = lost (checkmate, or no move at all - also a loss in shogi)
+    if (!legal) { return -MATE + ply; }
+    return best;
+  }
+
+  /** The one AI: returns the move the computer plays. */
+  function chooseMove(pos, settings) {
+    const p = clonePos(pos);
+    const legal = legalMoves(p, true);
+    if (legal.length <= 1) { return legal[0] || legalMoves(p, false)[0] || 0; }
+    if (Math.random() < settings.mistakeChance) { return legal[irnd(legal.length)]; }
+
+    const ctx = { nodes: 0, deadline: now() + (settings.timeLimit || SAFETY_MS), stopped: false, killers: [] };
+    const topN = Math.max(1, settings.topN || 1);
+    const first = scoreMoves(p, legal, 0);
+    let order = legal.map((m, i) => [m, first[i]]).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    let best = null;
+    for (let depth = 1; depth <= settings.depth; depth++) {
+      const results = [];
+      let alpha = -INF;
+      for (const m of order) {
+        makeMove(p, m);
+        const score = -negamax(p, depth - 1, -INF, topN > 1 ? INF : -(alpha - 1), 1, ctx);
+        unmakeMove(p);
+        if (ctx.stopped) { break; }
+        results.push({ m, score });
+        if (score > alpha) { alpha = score; }
+      }
+      results.sort((a, b) => b.score - a.score);
+      if (results.length) { best = results; } // stopped early: still the best move found
+      if (ctx.stopped) { break; }
+      order = results.map((x) => x.m);
+      if (Math.abs(results[0].score) > MATE - 200) { break; }
+    }
+    const pool = topN > 1 ? best.slice(0, topN) : best.filter((x) => x.score === best[0].score);
+    return pool[irnd(pool.length)].m;
+  }
+
+  // ==================================================================
+  // GAME FLOW
+  // ==================================================================
+  const CELL = 30, BX = 8, BY = 36, W = 166, H = 228;
+  const HAND_TOP_Y = 2, HAND_BOTTOM_Y = BY + 5 * CELL + 6;
+  const PLAYER = SENTE;
+  let shell;
+  let level = LEVELS[2];
+  let pos = newPosition();
+  let legal = [];
+  let selected = -1; // board square
+  let selectedHand = 0; // piece type in the player's hand
+  let lastMove = 0;
+  let reps = new Map();
+  let over = null;
+  let busy = false;
+  let icons = false;
+  const hist = history();
+
+  function snapshot() {
+    return { pos: clonePos(pos), lastMove, reps: new Map(reps) };
+  }
+
+  function restore(s) {
+    pos = clonePos(s.pos);
+    lastMove = s.lastMove;
+    reps = new Map(s.reps);
+    over = null;
+    busy = false;
+    playerTurn(false);
+  }
+
+  function start(levelIndex) {
+    level = LEVELS[levelIndex];
+    pos = newPosition();
+    reps = new Map([[positionKey(pos), 1]]);
+    lastMove = 0;
+    over = null;
+    busy = false;
+    hist.clear();
+    playerTurn(true);
+  }
+
+  function playerTurn(save) {
+    selected = -1;
+    selectedHand = 0;
+    legal = legalMoves(pos, false);
+    if (save) { hist.save(snapshot()); }
+    shell.status(inCheck(pos) ? 'Check! Your move' : 'Your move', inCheck(pos) ? 'warn' : '');
+  }
+
+  function doMove(m) {
+    const mover = pos.side;
+    makeMove(pos, m);
+    pos.stack.length = 0;
+    lastMove = m;
+    const key = positionKey(pos);
+    reps.set(key, (reps.get(key) || 0) + 1);
+    selected = -1;
+    selectedHand = 0;
+    if (!legalMoves(pos, false).length) {
+      over = { result: mover === PLAYER ? 'win' : 'loss', reason: inCheck(pos) ? 'Checkmate' : 'No legal moves left' };
+    } else if (reps.get(key) >= 4) {
+      over = { result: 'draw', reason: 'Fourfold repetition (sennichite)' };
+    }
+    if (over) {
+      const title = over.result === 'win' ? 'YOU WIN!' : over.result === 'loss' ? 'YOU LOSE' : 'DRAW';
+      shell.status(over.reason + (over.result === 'draw' ? ': draw' : over.result === 'win' ? ': you win!' : ': computer wins'), over.result === 'win' ? 'good' : 'warn');
+      shell.gameOver(title, over.reason + '.');
+    }
+  }
+
+  function aiTurn() {
+    busy = true;
+    shell.think(() => chooseMove(pos, level.settings), (m) => {
+      busy = false;
+      doMove(m);
+      if (!over) { playerTurn(true); }
+    });
+  }
+
+  function playerMove(m) {
+    doMove(m);
+    if (!over) { aiTurn(); }
+  }
+
+  const live = () => !over && !busy && pos.side === PLAYER;
+  const canUndo = () => hist.canUndo(live());
+
+  function undo() {
+    const s = hist.undo(live());
+    if (s) { restore(s); }
+  }
+
+  const selectedMoves = () => legal.filter((m) => (selectedHand ? mDrop(m) === selectedHand : selected >= 0 && !mDrop(m) && mFrom(m) === selected));
+
+  function tapSquare(sq) {
+    if (!live()) { return; }
+    const options = selectedMoves().filter((m) => mTo(m) === sq);
+    if (options.length === 1) { playerMove(options[0]); return; }
+    if (options.length === 2) {
+      const t = Math.abs(pos.b[selected]);
+      const yes = options.find((m) => mPromo(m)), no = options.find((m) => !mPromo(m));
+      shell.ask('Promote?', [
+        { label: 'Promote ' + KANJI[PROMOTE[t]], value: yes, icon: (c) => iconPiece(c, PROMOTE[t]) },
+        { label: 'Keep ' + KANJI[t], value: no, icon: (c) => iconPiece(c, t) },
+      ], (m) => { if (m && live()) { playerMove(m); } }, true);
+      return;
+    }
+    selectedHand = 0;
+    if (pos.b[sq] * PLAYER > 0 && sq !== selected) { selected = sq; } else { selected = -1; }
+  }
+
+  function tapHand(t) {
+    if (!live()) { return; }
+    selected = -1;
+    selectedHand = t && pos.hand[t] && selectedHand !== t ? t : 0;
+  }
+
+  function pointer(kind, x, y) {
+    if (kind !== 'up') { return; }
+    if (x >= BX && x < BX + 5 * CELL && y >= BY && y < BY + 5 * CELL) {
+      tapSquare(Math.floor((y - BY) / CELL) * 5 + Math.floor((x - BX) / CELL));
+    } else if (y >= HAND_BOTTOM_Y && y < HAND_BOTTOM_Y + CELL && x >= BX && x < BX + 5 * CELL) {
+      tapHand(HAND_TYPES[Math.floor((x - BX) / CELL)]);
+    } else {
+      selected = -1;
+      selectedHand = 0;
+    }
+  }
+
+  // ==================================================================
+  // DRAWING
+  // ==================================================================
+  const WOOD = '#e8b868', LINE = '#503000';
+
+  /** Pentagon piece shape, 26 wide x 28 high, pointing up (player) or down (computer). */
+  function pieceShape(ctx, x, y, owner, fill, edge) {
+    for (let row = 0; row < 28; row++) {
+      const yy = owner > 0 ? row : 27 - row;
+      const half = row < 8 ? 4 + row : 12 + Math.min(1, Math.floor((row - 8) / 10));
+      ctx.fillStyle = edge;
+      ctx.fillRect(x + 15 - half - 1, y + yy, half * 2 + 2, 1);
+    }
+    for (let row = 1; row < 27; row++) {
+      const yy = owner > 0 ? row : 27 - row;
+      const half = row < 8 ? 3 + row : 11 + Math.min(1, Math.floor((row - 8) / 10));
+      ctx.fillStyle = fill;
+      ctx.fillRect(x + 15 - half, y + yy, half * 2, 1);
+    }
+  }
+
+  /** Simple icon: dots for one-step moves, lines for sliding moves. */
+  function drawMoveIcon(ctx, t, cx, cy, owner, color) {
+    const flip = owner > 0 ? 1 : -1;
+    ctx.fillStyle = color;
+    ctx.fillRect(cx - 2, cy - 2, 4, 4);
+    for (const [dx, dy] of STEP_DIRS[t]) { ctx.fillRect(cx + dx * 7 - 2, cy + dy * 7 * flip - 2, 4, 4); }
+    for (const [dx, dy] of SLIDE_DIRS[t] || []) {
+      for (let k = 1; k <= 4; k++) { ctx.fillRect(cx + dx * (2 + k * 2) - 1, cy + dy * (2 + k * 2) * flip - 1, 2, 2); }
+    }
+    if (t === K) { ctx.fillRect(cx - 4, cy - 1, 8, 2); ctx.fillRect(cx - 1, cy - 4, 2, 8); }
+  }
+
+  function drawPiece(ctx, piece, x, y, useIcons) {
+    const owner = piece > 0 ? 1 : -1, t = Math.abs(piece);
+    const promoted = t >= TO;
+    pieceShape(ctx, x, y, owner, '#f8d890', LINE);
+    const color = promoted ? '#c80000' : '#181818';
+    const cx = x + 15, cy = y + (owner > 0 ? 16 : 12);
+    if (useIcons) {
+      drawMoveIcon(ctx, t, cx, cy, owner, color);
+      return;
+    }
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (owner < 0) { ctx.rotate(Math.PI); }
+    ctx.fillStyle = color;
+    ctx.font = 'bold 17px "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", "Noto Serif CJK JP", "Noto Sans CJK JP", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(KANJI[t], 0, 1);
+    ctx.restore();
+  }
+
+  function iconPiece(ctx, t) {
+    ctx.save();
+    ctx.scale(0.5, 0.5);
+    drawPiece(ctx, t, 1, 2, icons);
+    ctx.restore();
+  }
+
+  function tint(ctx, sq, color, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.fillRect(BX + (sq % 5) * CELL, BY + ((sq / 5) | 0) * CELL, CELL, CELL);
+    ctx.globalAlpha = 1;
+  }
+
+  function drawHand(ctx, p, side, y, selectedType, useIcons) {
+    const si = sideIndex(side);
+    ctx.fillStyle = side > 0 ? '#3a2410' : '#2a1a0c';
+    ctx.fillRect(BX, y, 5 * CELL, CELL);
+    HAND_TYPES.forEach((t, i) => {
+      const count = p.hand[si * 6 + t];
+      const x = BX + i * CELL;
+      if (selectedType === t) { ctx.fillStyle = '#3cbcfc'; ctx.fillRect(x, y, CELL, CELL); }
+      if (!count) { return; }
+      drawPiece(ctx, t * side, x, y + 1, useIcons);
+      if (count > 1) { textS(ctx, 'x' + count, x + CELL - 2, y + (side > 0 ? 22 : 2), '#fcfcfc', 1, 'right'); }
+    });
+    frame(ctx, BX - 1, y - 1, 5 * CELL + 2, CELL + 2, LINE);
+  }
+
+  function drawBoard(ctx, p, opts) {
+    ctx.fillStyle = '#1c1008';
+    ctx.fillRect(0, 0, W, H);
+    drawHand(ctx, p, GOTE, HAND_TOP_Y, 0, opts.icons);
+    drawHand(ctx, p, SENTE, HAND_BOTTOM_Y, opts.selectedHand, opts.icons);
+    ctx.fillStyle = WOOD;
+    ctx.fillRect(BX, BY, 5 * CELL, 5 * CELL);
+    if (opts.lastMove) {
+      if (!mDrop(opts.lastMove)) { tint(ctx, mFrom(opts.lastMove), '#f8f858', 0.45); }
+      tint(ctx, mTo(opts.lastMove), '#f8f858', 0.6);
+    }
+    if (opts.selected >= 0) { tint(ctx, opts.selected, '#3cbcfc', 0.6); }
+    if (opts.check >= 0) { tint(ctx, opts.check, '#f83800', 0.7); }
+    ctx.fillStyle = LINE;
+    for (let i = 0; i <= 5; i++) {
+      ctx.fillRect(BX + i * CELL - (i === 5 ? 1 : 0), BY, 1, 5 * CELL);
+      ctx.fillRect(BX, BY + i * CELL - (i === 5 ? 1 : 0), 5 * CELL, 1);
+    }
+    frame(ctx, BX - 2, BY - 2, 5 * CELL + 4, 5 * CELL + 4, LINE, 2);
+    for (let sq = 0; sq < 25; sq++) {
+      if (p.b[sq]) { drawPiece(ctx, p.b[sq], BX + (sq % 5) * CELL, BY + ((sq / 5) | 0) * CELL + 1, opts.icons); }
+    }
+    (opts.targets || []).forEach((sq) => {
+      const x = BX + (sq % 5) * CELL, y = BY + ((sq / 5) | 0) * CELL;
+      ctx.fillStyle = '#005800';
+      if (p.b[sq]) {
+        ctx.fillRect(x + 1, y + 1, 5, 2); ctx.fillRect(x + 1, y + 1, 2, 5);
+        ctx.fillRect(x + 24, y + 1, 5, 2); ctx.fillRect(x + 27, y + 1, 2, 5);
+        ctx.fillRect(x + 1, y + 27, 5, 2); ctx.fillRect(x + 1, y + 24, 2, 5);
+        ctx.fillRect(x + 24, y + 27, 5, 2); ctx.fillRect(x + 27, y + 24, 2, 5);
+      } else {
+        ctx.fillRect(x + 12, y + 12, 6, 6);
+      }
+    });
+  }
+
+  function draw(ctx) {
+    const targets = [...new Set(selectedMoves().map(mTo))];
+    drawBoard(ctx, pos, {
+      icons,
+      lastMove,
+      selected,
+      selectedHand,
+      check: inCheck(pos) ? pos.k[sideIndex(pos.side)] : -1,
+      targets,
+    });
+  }
+
+  function thumbnail(ctx) {
+    const p = newPosition();
+    // a little opening: both sides have traded a pawn
+    p.b[19] = 0; p.b[5] = 0; p.b[14] = 0; p.b[23] = 0; p.b[13] = S; p.b[2] = 0; p.b[7] = -S;
+    p.hand[P] = 1; p.hand[6 + P] = 1;
+    drawBoard(ctx, p, { icons: true, lastMove: encode(23, 13, 0, 0), selected: -1, selectedHand: P, check: -1, targets: [10, 11, 12, 15, 16, 17, 18, 20, 23] });
+    ctx.fillStyle = '#1c1008';
+    ctx.fillRect(0, HAND_TOP_Y - 2, W, CELL + 4);
+    textS(ctx, 'PIXEL SHOGI', W / 2, 8, '#f8b800', 2, 'center', '#a81000');
+    textS(ctx, 'MINI 5X5', W / 2, 22, '#fcfcfc', 1, 'center', '#a81000');
+  }
+
+  shell = create({
+    title: 'Pixel Shogi Mini',
+    tagline: 'You are at the bottom and move first. Captured pieces join your hand: tap one, then an empty square, to drop it.',
+    width: W,
+    height: H,
+    levels: LEVELS,
+    tools: [{ id: 'icons', label: 'Icons', onClick: (b) => { icons = !icons; b.textContent = icons ? 'Kanji' : 'Icons'; } }],
+    start,
+    draw,
+    thumbnail,
+    pointer,
+    undo,
+    canUndo,
+  });
+
+  // Hooks for the node tests (no effect in the browser)
+  window.PixelGame = {
+    LEVELS, newPosition, legalMoves, perft, chooseMove, evaluate, inCheck, makeMove, positionKey, clonePos,
+    mFrom, mTo, mPromo, mDrop, encode,
+    state: () => ({ pos, over, busy, legal, reps }),
+    tapSquare, tapHand, playerMove,
+    fromRows(rows, side, hand) {
+      // rows: 5 strings of 5 chars; upper = player, lower = computer; '.' empty
+      const types = { p: P, s: S, g: G, b: Bi, r: Ro, k: K, t: TO, n: NS, h: HO, d: DR };
+      const p = newPosition();
+      p.b.fill(0);
+      rows.forEach((row, r) => [...row].forEach((ch, c) => {
+        if (ch === '.') { return; }
+        const v = types[ch.toLowerCase()] * (ch === ch.toUpperCase() ? 1 : -1);
+        p.b[r * 5 + c] = v;
+        if (Math.abs(v) === K) { p.k[v > 0 ? 0 : 1] = r * 5 + c; }
+      }));
+      p.side = side;
+      p.hand.fill(0);
+      Object.entries(hand || {}).forEach(([k, n]) => { p.hand[(k === k.toUpperCase() ? 0 : 6) + types[k.toLowerCase()]] = n; });
+      p.hash = computeHash(p);
+      p.hist = [p.hash];
+      return p;
+    },
+  };
+})();
+
+</script>
+</body>
+</html>
