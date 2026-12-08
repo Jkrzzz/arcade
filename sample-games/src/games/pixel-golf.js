@@ -1,5 +1,7 @@
 /* @title Pixel Golf
+ * @title_ja ピクセルゴルフ
  * @description Nine holes of mini golf with walls, sand traps and water. Aim, time the power meter and sink the ball in as few strokes as you can.
+ * @description_ja かべ、バンカー、池のある9ホールのミニゴルフ。ねらいを決めて、パワーメーターのタイミングを合わせ、少ない打数でカップインしよう。
  * @categories Sports, Casual, Strategy
  */
 (function () {
@@ -45,6 +47,21 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'LEFT/RIGHT: AIM': '左右: ねらう',
+      'A: START POWER, A AGAIN: HIT': 'A: パワー開始 もう一度A: 打つ',
+      '{n} STROKES': '{n}打',
+      '{name}  HOLE {h} PAR {p}': '{name}  ホール{h} パー{p}',
+      'HOLE IN ONE!': 'ホールインワン!',
+      'BIRDIE!': 'バーディー!',
+      'PAR': 'パー',
+      'BOGEY': 'ボギー',
+      'SPLASH!': 'ポチャン!',
+      '+1 STROKE': '+1打',
+      'PICKED UP': 'ギブアップ',
+      'TOO MANY STROKES': '打ちすぎ',
+    },
     title: 'Pixel Golf',
     pad: { dpad: 'h', a: 'SWING' },
     help: ['LEFT/RIGHT: AIM', 'A: START POWER, A AGAIN: HIT'],

@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import Checkbox from '@/Components/Checkbox';
 import GameThumbnail from '@/Components/GameThumbnail';
 import InputError from '@/Components/InputError';
@@ -11,7 +12,11 @@ import { FormEventHandler, useEffect, useMemo, useState } from 'react';
 
 export interface GameFormData {
     title: string;
+    /** Japanese title (optional: the English one is shown when empty) */
+    title_ja: string;
     description: string;
+    /** Japanese description (optional) */
+    description_ja: string;
     file: File | null;
     thumbnail: File | null;
     remove_thumbnail: boolean;
@@ -62,6 +67,7 @@ export default function GameForm({
     maxUploadKb: number;
     maxThumbnailKb: number;
 }) {
+    const { t } = useTrans();
     // HTML of the game shown in the auto-capture preview (null = no preview)
     const [captureHtml, setCaptureHtml] = useState<string | null>(null);
     // True once the admin picked a screenshot by hand: auto-capture then
@@ -91,7 +97,7 @@ export default function GameForm({
             }
             setCaptureHtml(await response.text());
         } catch {
-            setSourceError('Could not load the current game.');
+            setSourceError(t('Could not load the current game.'));
         }
     };
 
@@ -124,7 +130,7 @@ export default function GameForm({
         <form onSubmit={onSubmit} className="pixel-box space-y-6 p-6">
             {/* Title */}
             <div>
-                <InputLabel htmlFor="title" value="Title" />
+                <InputLabel htmlFor="title" value={t('Title')} />
                 <TextInput
                     id="title"
                     value={data.title}
@@ -139,9 +145,25 @@ export default function GameForm({
                 <InputError message={errors.title} />
             </div>
 
+            {/* Japanese title */}
+            <div>
+                <InputLabel htmlFor="title_ja" value={t('Japanese title (optional)')} />
+                <TextInput
+                    id="title_ja"
+                    lang="ja"
+                    value={data.title_ja}
+                    maxLength={80}
+                    onChange={(e) => setData('title_ja', e.target.value)}
+                />
+                <p className="mt-1 text-right text-xs text-nes-muted">
+                    {data.title_ja.length}/80
+                </p>
+                <InputError message={errors.title_ja} />
+            </div>
+
             {/* Description */}
             <div>
-                <InputLabel htmlFor="description" value="Description" />
+                <InputLabel htmlFor="description" value={t('Description')} />
                 <textarea
                     id="description"
                     value={data.description}
@@ -156,19 +178,37 @@ export default function GameForm({
                 <InputError message={errors.description} />
             </div>
 
+            {/* Japanese description */}
+            <div>
+                <InputLabel htmlFor="description_ja" value={t('Japanese description (optional)')} />
+                <textarea
+                    id="description_ja"
+                    lang="ja"
+                    value={data.description_ja}
+                    maxLength={300}
+                    rows={4}
+                    className="pixel-input"
+                    onChange={(e) => setData('description_ja', e.target.value)}
+                />
+                <p className="mt-1 text-right text-xs text-nes-muted">
+                    {data.description_ja.length}/300 · {t('Shown on the Japanese site. When empty, the English text is used.')}
+                </p>
+                <InputError message={errors.description_ja} />
+            </div>
+
             {/* Categories (checkboxes) */}
             <fieldset>
                 <legend className="mb-2 block font-pixel text-[10px] uppercase text-nes-yellow">
-                    Categories
+                    {t('Categories')}
                 </legend>
                 {categoryOptions.length === 0 ? (
                     <p className="text-xs text-nes-muted">
-                        No categories yet.{' '}
+                        {t('No categories yet.')}{' '}
                         <Link
                             href={route('admin.categories.create')}
                             className="text-nes-blue underline"
                         >
-                            Create one
+                            {t('Create one')}
                         </Link>
                         .
                     </p>
@@ -199,7 +239,7 @@ export default function GameForm({
                                             )
                                         }
                                     />
-                                    {category.name}
+                                    {t(category.name)}
                                 </label>
                             );
                         })}
@@ -220,7 +260,7 @@ export default function GameForm({
             <div>
                 <InputLabel
                     htmlFor="file"
-                    value={isEdit ? 'Replace game file (optional)' : 'Game file'}
+                    value={isEdit ? t('Replace game file (optional)') : t('Game file')}
                 />
                 <input
                     id="file"
@@ -231,9 +271,7 @@ export default function GameForm({
                     onChange={(e) => chooseGameFile(e.target.files?.[0] ?? null)}
                 />
                 <p className="mt-2 text-xs text-nes-muted">
-                    Single .html or .htm file, max {maxUploadKb} KB. No
-                    iframe/object/embed and no external http(s) links in
-                    src/href. Everything must be inline.
+                    {t('Single .html or .htm file, max :kb KB. No iframe/object/embed and no external http(s) links in src/href. Everything must be inline.', { kb: maxUploadKb })}
                 </p>
                 <InputError message={errors.file} className="mt-1" />
             </div>
@@ -242,7 +280,7 @@ export default function GameForm({
             <div>
                 <InputLabel
                     htmlFor="thumbnail"
-                    value="Screenshot thumbnail (optional)"
+                    value={t('Screenshot thumbnail (optional)')}
                 />
 
                 {/* Auto-capture: the game runs here and a snapshot is taken */}
@@ -257,8 +295,8 @@ export default function GameForm({
                 ) : (
                     <p className="mb-4 text-xs text-nes-muted">
                         {isEdit
-                            ? 'Load the game to take a snapshot automatically, or upload one below.'
-                            : 'Choose a game file above: a snapshot is taken automatically.'}
+                            ? t('Load the game to take a snapshot automatically, or upload one below.')
+                            : t('Choose a game file above: a snapshot is taken automatically.')}
                     </p>
                 )}
 
@@ -269,7 +307,7 @@ export default function GameForm({
                             onClick={loadCurrentGame}
                             className="btn-blue"
                         >
-                            ⚙ Auto-generate from current game
+                            ⚙ {t('Auto-generate from current game')}
                         </button>
                         <InputError message={sourceError ?? undefined} className="mt-2" />
                     </div>
@@ -282,7 +320,7 @@ export default function GameForm({
                             src={previewUrl}
                         />
                         <p className="mt-1 text-center text-xs text-nes-muted">
-                            Preview
+                            {t('Preview')}
                         </p>
                     </div>
 
@@ -299,9 +337,7 @@ export default function GameForm({
                             }}
                         />
                         <p className="text-xs text-nes-muted">
-                            Or upload your own: PNG, JPG or WebP, max{' '}
-                            {maxThumbnailKb} KB. Without any thumbnail, a pixel
-                            sprite is drawn from the title.
+                            {t('Or upload your own: PNG, JPG or WebP, max :kb KB. Without any thumbnail, a pixel sprite is drawn from the title.', { kb: maxThumbnailKb })}
                         </p>
 
                         {isEdit && currentThumbnailUrl && !data.thumbnail && (
@@ -316,7 +352,7 @@ export default function GameForm({
                                     }
                                 />
                                 <span className="text-sm text-nes-muted">
-                                    Remove current screenshot
+                                    {t('Remove current screenshot')}
                                 </span>
                             </label>
                         )}
@@ -339,7 +375,7 @@ export default function GameForm({
             <div className="flex items-center gap-3">
                 <PrimaryButton disabled={processing}>{submitLabel}</PrimaryButton>
                 <Link href={route('admin.games.index')} className="btn-ghost">
-                    Cancel
+                    {t('Cancel')}
                 </Link>
             </div>
         </form>

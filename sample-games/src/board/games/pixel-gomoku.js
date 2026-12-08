@@ -1,5 +1,7 @@
 /* @title Pixel Gomoku
+ * @title_ja ピクセル五目ならべ
  * @description Five in a row on a 15x15 wooden board against the computer. Play black (first) or white, get five or more in a line to win. Five levels, from a careless Beginner to a sharp Expert.
+ * @description_ja 15x15の木の盤でコンピューターと五目ならべ。黒（先手）か白をえらび、5つ以上ならべたら勝ち。うっかり者の入門から、するどい達人まで5レベル。
  * @categories Strategy, Brain Teaser
  */
 (function () {
@@ -556,6 +558,24 @@
   }
 
   shell = create({
+    // Japanese texts (see shell.js tr())
+    ja: {
+      'Plays loosely and ignores open threes': 'ゆるく打ち、三を気にしない',
+      'Always finishes or stops a four': '四は必ず決めるか止める',
+      'Also stops your open threes': 'あなたの三も止める',
+      'Looks 3 moves ahead at the 12 best moves': '良い12手を3手先まで読む',
+      'Your turn ({color})': 'あなたの番です（{color}）',
+      'black': '黒',
+      'white': '白',
+      'Five in a row - you win!': '5つならびました。あなたの勝ち！',
+      'The computer made five in a row.': 'コンピューターが5つならべました。',
+      'Five in a row!': '5つならんだ！',
+      'Tap again to place your stone': 'もう一度タップで石をおきます',
+      'Get five or more stones in a row - across, down or diagonal.': '石を5つ以上、たて・よこ・ななめにならべよう。',
+      'You play': 'あなたの色',
+      'Black (first)': '黒（先手）',
+      'White': '白',
+    },
     title: 'Pixel Gomoku',
     tagline: 'Get five or more stones in a row - across, down or diagonal.',
     width: W,

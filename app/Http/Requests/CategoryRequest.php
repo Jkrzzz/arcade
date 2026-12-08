@@ -59,7 +59,7 @@ class CategoryRequest extends FormRequest
                 $slug = Str::slug((string) $this->input('name'));
 
                 if ($slug === '') {
-                    $validator->errors()->add('name', 'The name must contain letters or numbers (A-Z, 0-9).');
+                    $validator->errors()->add('name', __('The name must contain letters or numbers (A-Z, 0-9).'));
 
                     return;
                 }
@@ -70,7 +70,7 @@ class CategoryRequest extends FormRequest
                     ->exists();
 
                 if ($taken) {
-                    $validator->errors()->add('name', 'A category with a very similar name already exists.');
+                    $validator->errors()->add('name', __('A category with a very similar name already exists.'));
                 }
             },
         ];

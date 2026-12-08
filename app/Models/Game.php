@@ -17,16 +17,35 @@ use Illuminate\Support\Str;
  *
  * @property int $id
  * @property string $title
+ * @property string|null $title_ja Japanese title (optional)
  * @property string|null $description
+ * @property string|null $description_ja Japanese description (optional)
  * @property string $file_path Path inside the private "local" disk, e.g. games/01J....html
  * @property string|null $thumbnail_path Optional screenshot, e.g. thumbnails/01J....png
  */
-#[Fillable(['title', 'description', 'file_path', 'thumbnail_path'])]
+#[Fillable(['title', 'title_ja', 'description', 'description_ja', 'file_path', 'thumbnail_path'])]
 #[Hidden(['file_path', 'thumbnail_path'])]
 class Game extends Model
 {
     /** @use HasFactory<GameFactory> */
     use HasFactory;
+
+    /**
+     * Title in the current language: the Japanese one on the Japanese
+     * site when it is set, otherwise the English one.
+     */
+    public function localizedTitle(): string
+    {
+        return app()->getLocale() === 'ja' && filled($this->title_ja) ? $this->title_ja : $this->title;
+    }
+
+    /**
+     * Description in the current language (same rule as the title).
+     */
+    public function localizedDescription(): ?string
+    {
+        return app()->getLocale() === 'ja' && filled($this->description_ja) ? $this->description_ja : $this->description;
+    }
 
     /**
      * @return BelongsToMany<Category, $this>

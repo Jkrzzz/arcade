@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import CategoryBadges from '@/Components/CategoryBadges';
 import GameThumbnail from '@/Components/GameThumbnail';
 import PlayButton from '@/Components/PlayButton';
@@ -12,10 +13,11 @@ import BulkThumbnails from '@/Components/BulkThumbnails';
  */
 export default function Index({ games }: { games: Game[] }) {
     const [bulkOpen, setBulkOpen] = useState(false);
+    const { t } = useTrans();
 
     // Ask first, then send DELETE /admin/games/{id}
     const destroy = (game: Game) => {
-        if (confirm(`Delete "${game.title}"? This also deletes the file.`)) {
+        if (confirm(t('Delete ":title"? This also deletes the file.', { title: game.title }))) {
             router.delete(route('admin.games.destroy', game.id), {
                 preserveScroll: true,
             });
@@ -24,10 +26,10 @@ export default function Index({ games }: { games: Game[] }) {
 
     return (
         <ArcadeLayout>
-            <Head title="Admin - Games" />
+            <Head title={t('Admin - Games')} />
 
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-                <h1 className="font-pixel text-lg">ADMIN: GAMES</h1>
+                <h1 className="font-pixel text-lg">{t('ADMIN: GAMES')}</h1>
                 <div className="flex flex-wrap gap-3">
                     {games.length > 0 && (
                         <button
@@ -35,11 +37,11 @@ export default function Index({ games }: { games: Game[] }) {
                             className="btn-blue"
                             onClick={() => setBulkOpen(true)}
                         >
-                            ⚙ Auto thumbnails
+                            ⚙ {t('Auto thumbnails')}
                         </button>
                     )}
                     <Link href={route('admin.games.create')} className="btn-primary">
-                        + Upload game
+                        + {t('Upload game')}
                     </Link>
                 </div>
             </div>
@@ -51,7 +53,7 @@ export default function Index({ games }: { games: Game[] }) {
             {games.length === 0 ? (
                 <div className="pixel-box p-10 text-center">
                     <p className="font-pixel text-sm text-nes-muted">
-                        No games yet
+                        {t('No games yet')}
                     </p>
                 </div>
             ) : (
@@ -72,7 +74,7 @@ export default function Index({ games }: { games: Game[] }) {
                                     #{game.id} {game.title}
                                 </p>
                                 <p className="mt-1 truncate text-sm text-nes-muted">
-                                    {game.description || 'No description.'}
+                                    {game.description || t('No description.')}
                                 </p>
                                 <CategoryBadges
                                     categories={game.categories}
@@ -86,14 +88,14 @@ export default function Index({ games }: { games: Game[] }) {
                                     href={route('admin.games.edit', game.id)}
                                     className="btn-blue"
                                 >
-                                    Edit
+                                    {t('Edit')}
                                 </Link>
                                 <button
                                     type="button"
                                     onClick={() => destroy(game)}
                                     className="btn-danger"
                                 >
-                                    Delete
+                                    {t('Delete')}
                                 </button>
                             </div>
                         </li>

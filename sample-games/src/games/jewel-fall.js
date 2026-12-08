@@ -1,5 +1,7 @@
 /* @title Jewel Fall
+ * @title_ja ジュエルフォール
  * @description Falling-pair puzzle. Turn and drop pairs of jewels; connect four or more of the same colour to clear them and set off chains.
+ * @description_ja 落ちものパズル。2つセットの宝石を回して落とそう。同じ色を4つ以上つなげると消えて、連鎖もおこるよ。
  * @categories Puzzle, Brain Teaser, Casual
  */
 (function () {
@@ -120,6 +122,14 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'LEFT/RIGHT MOVE  DOWN DROP': '左右: いどう  下: 落とす',
+      'A/B: TURN THE PAIR': 'A/B: 回す',
+      'MATCH 4 OF A COLOUR': '同じ色を4つつなげよう',
+      'FIVE COLOURS NOW': '5色になったぞ',
+      'FASTER DROPS': '落ちるのが速くなるぞ',
+    },
     title: 'Jewel Fall',
     pad: { dpad: 'all', a: 'TURN', b: 'TURN' },
     help: ['LEFT/RIGHT MOVE  DOWN DROP', 'A/B: TURN THE PAIR', 'MATCH 4 OF A COLOUR'],

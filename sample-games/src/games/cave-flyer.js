@@ -1,5 +1,7 @@
 /* @title Cave Flyer
+ * @title_ja どうくつフライヤー
  * @description Hold the button to climb, let go to drop. Steer your little copter through an endless twisting cave that keeps getting narrower.
+ * @description_ja ボタンを押すと上昇、はなすと下降。どんどんせまくなる、くねくねの洞窟を小さなヘリで進もう。
  * @categories Action, Casual, Arcade
  */
 (function () {
@@ -53,6 +55,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'HOLD A (OR UP) TO CLIMB': 'A(または上)を押して上昇',
+      'LET GO TO DROP': 'はなすと下降',
+      'TIGHTER CAVE AHEAD': '洞窟がせまくなるぞ',
+    },
     title: 'Cave Flyer',
     pad: { dpad: false, a: 'UP' },
     help: ['HOLD A (OR UP) TO CLIMB', 'LET GO TO DROP'],

@@ -1,5 +1,7 @@
 /* @title Pixel Serpent
+ * @title_ja ピクセルスネーク
  * @description Classic snake with levels. Eat the apples to grow; each level adds new walls and more speed.
+ * @description_ja レベルつきのヘビゲーム。リンゴを食べて長くなろう。レベルごとに新しいかべが増えて、スピードも上がるよ。
  * @categories Arcade, Retro, Casual
  */
 (function () {
@@ -77,6 +79,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'EAT APPLES, AVOID WALLS': 'リンゴを食べて かべをよけよう',
+      'STAR = BONUS': '星はボーナス',
+      'EAT {n} APPLES': 'リンゴを{n}こ食べよう',
+    },
     title: 'Pixel Serpent',
     pad: { dpad: 'all', a: false },
     help: ['EAT APPLES, AVOID WALLS', 'STAR = BONUS'],

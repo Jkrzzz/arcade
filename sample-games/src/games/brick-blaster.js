@@ -1,5 +1,7 @@
 /* @title Brick Blaster
+ * @title_ja ブロックくずし
  * @description Bounce the ball and break every brick. Six hand-made stages that loop harder, steel walls and power capsules.
+ * @description_ja ボールをはね返して、ブロックをぜんぶこわそう。手作りの6ステージがだんだん難しくなってくり返し。鉄のかべとパワーカプセルもあるよ。
  * @categories Arcade, Action, Retro
  */
 (function () {
@@ -92,6 +94,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'A: LAUNCH THE BALL': 'A: ボールを発射',
+      'W=WIDE S=SLOW L=LIFE': 'W=ワイド S=スロー L=ライフ',
+      'HARDER BRICKS!': 'かたいブロック登場!',
+    },
     title: 'Brick Blaster',
     pad: { dpad: 'h', a: 'GO' },
     help: ['A: LAUNCH THE BALL', 'W=WIDE S=SLOW L=LIFE'],

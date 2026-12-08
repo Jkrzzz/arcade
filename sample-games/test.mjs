@@ -3,8 +3,9 @@
 //   node sample-games/test.mjs [slug]
 //
 // Runs every dist/<slug>.html in a fake browser for ~6 minutes of game
-// time with random input (desktop and touch mode), forcing level-ups along
-// the way. Fails on any exception, NaN score, or if the game never starts.
+// time with random input (desktop in Japanese, touch in English), forcing
+// level-ups along the way. Fails on any exception, NaN score, if the game
+// never starts, or if a text it showed in Japanese has no translation.
 // Also proves that every Crate Pusher level can be solved.
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -34,7 +35,7 @@ function fakeElement() {
   };
 }
 
-function runGame(html, { touch, frames }) {
+function runGame(html, { touch, frames, lang }) {
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   const listeners = {};
   const on = (type, fn) => { (listeners[type] ||= []).push(fn); };
@@ -48,6 +49,7 @@ function runGame(html, { touch, frames }) {
     requestAnimationFrame: (fn) => { rafCallback = fn; },
     AudioContext: function () { return ANY; },
     navigator: { vibrate() {} },
+    location: { hash: '#lang=' + lang },
     document: {
       hidden: false,
       getElementById: (id) => (elements[id] ||= fakeElement()),
@@ -80,6 +82,8 @@ function runGame(html, { touch, frames }) {
     lastState = sandbox.Arcade.debug().state;
     if (state === 'title' || state === 'over') {
       if (f % 50 === 0) { tap('Enter'); }
+      // B on the title screen: games with a language switch get played in both languages
+      if (f % 50 === 25 && state === 'title') { tap('KeyX'); }
     } else if (state === 'pause') {
       tap('Enter');
     } else {
@@ -100,7 +104,7 @@ function runGame(html, { touch, frames }) {
       stats.maxScore = Math.max(stats.maxScore, now.score);
     }
   }
-  return { stats, config: sandbox.Arcade.debug().config };
+  return { stats, config: sandbox.Arcade.debug().config, missing: sandbox.Arcade.debug().missing };
 }
 
 // ---------------------------------------------------------------------
@@ -169,9 +173,11 @@ for (const file of files) {
   try {
     let config = null;
     for (const touch of [false, true]) {
-      const { stats, config: c } = runGame(html, { touch, frames: 22000 });
+      const lang = touch ? 'en' : 'ja';
+      const { stats, config: c, missing } = runGame(html, { touch, frames: 22000, lang });
       config = c;
       if (!stats.played) { throw new Error('game never started'); }
+      if (missing.length) { throw new Error('no Japanese for: ' + JSON.stringify(missing)); }
       if (!touch) {
         console.log(`ok   ${file.padEnd(22)} games:${String(stats.games).padStart(3)}  max level:${String(stats.maxLevel).padStart(3)}  max score:${stats.maxScore}`);
       }

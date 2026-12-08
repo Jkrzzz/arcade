@@ -1,5 +1,7 @@
 /* @title Pixel Shogi Mini
+ * @title_ja ピクセル5五将棋
  * @description Minishogi (5x5 Japanese chess) against the computer. Capture pieces and drop them back as your own, promote on the last rank. Kanji or simple icons, five levels, undo.
+ * @description_ja コンピューターと5五将棋（5x5の将棋）。取った駒は自分の駒として打てて、最後の段で成れます。漢字かかんたんなアイコンで表示、5レベル、待ったあり。
  * @categories Strategy, Brain Teaser
  */
 (function () {
@@ -682,12 +684,24 @@
   }
 
   shell = create({
+    // Japanese texts (see shell.js tr())
+    ja: {
+      'You are at the bottom and move first. Captured pieces join your hand: tap one, then an empty square, to drop it.': 'あなたは下側で先手です。取った駒は持ち駒になります。持ち駒をタップしてから空いたマスをタップすると打てます。',
+      'Up to 5 moves ahead, 1.5 s per move': '最大5手先まで読む。1手1.5秒',
+      'No legal moves left': '指せる手がない',
+      'Fourfold repetition (sennichite)': '千日手',
+      'Promote?': '成りますか？',
+      'Promote {k}': '成る（{k}）',
+      'Keep {k}': '成らない（{k}）',
+      'Icons': 'アイコン',
+      'Kanji': '漢字',
+    },
     title: 'Pixel Shogi Mini',
     tagline: 'You are at the bottom and move first. Captured pieces join your hand: tap one, then an empty square, to drop it.',
     width: W,
     height: H,
     levels: LEVELS,
-    tools: [{ id: 'icons', label: 'Icons', onClick: (b) => { icons = !icons; b.textContent = icons ? 'Kanji' : 'Icons'; } }],
+    tools: [{ id: 'icons', label: () => (icons ? 'Kanji' : 'Icons'), onClick: () => { icons = !icons; } }],
     start,
     draw,
     thumbnail,

@@ -26,7 +26,9 @@ class StoreGameRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:80'],
+            'title_ja' => ['nullable', 'string', 'max:80'],
             'description' => ['nullable', 'string', 'max:300'],
+            'description_ja' => ['nullable', 'string', 'max:300'],
             'file' => ['required', ...self::fileRules()],
             'thumbnail' => ['nullable', ...self::thumbnailRules()],
             ...self::categoryRules(),
@@ -86,13 +88,13 @@ class StoreGameRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'file.extensions' => 'Only .html or .htm files are allowed.',
-            'file.mimetypes' => 'The file must be an HTML text file.',
-            'file.max' => 'The file may not be larger than :max KB.',
-            'thumbnail.extensions' => 'The thumbnail must be a PNG, JPG or WebP image.',
-            'thumbnail.mimetypes' => 'The thumbnail must be a PNG, JPG or WebP image.',
-            'thumbnail.max' => 'The thumbnail may not be larger than :max KB.',
-            'thumbnail.dimensions' => 'The thumbnail may be at most 2000 x 2000 pixels.',
+            'file.extensions' => __('Only .html or .htm files are allowed.'),
+            'file.mimetypes' => __('The file must be an HTML text file.'),
+            'file.max' => __('The file may not be larger than :max KB.'),
+            'thumbnail.extensions' => __('The thumbnail must be a PNG, JPG or WebP image.'),
+            'thumbnail.mimetypes' => __('The thumbnail must be a PNG, JPG or WebP image.'),
+            'thumbnail.max' => __('The thumbnail may not be larger than :max KB.'),
+            'thumbnail.dimensions' => __('The thumbnail may be at most 2000 x 2000 pixels.'),
         ];
     }
 }

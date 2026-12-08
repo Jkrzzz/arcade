@@ -1,5 +1,7 @@
 /* @title Paddle Duel
+ * @title_ja パドルデュエル
  * @description Table tennis against the computer. First to 5 points wins the match; every level the computer gets quicker.
+ * @description_ja コンピューターと卓球対決。先に5点取ったほうが勝ち。レベルごとにコンピューターが速くなるよ。
  * @categories Sports, Arcade, Retro
  */
 (function () {
@@ -16,6 +18,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'UP/DOWN: MOVE YOUR PADDLE': '上下: パドルを動かす',
+      'FIRST TO 5 WINS': '先に5点で勝ち',
+      'MATCH WON! {a}-{b}': '試合に勝った! {a}-{b}',
+      'MATCH LOST': '試合に負けた',
+    },
     title: 'Paddle Duel',
     pad: { dpad: 'v', a: false },
     help: ['UP/DOWN: MOVE YOUR PADDLE', 'FIRST TO 5 WINS'],

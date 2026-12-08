@@ -1,5 +1,7 @@
 /* @title Moon Lander
+ * @title_ja ムーンランダー
  * @description Land softly on the flat pads before the fuel runs out. Small pads score more. Gravity grows every level.
+ * @description_ja 燃料がなくなる前に、平らな着陸場所にそっと着陸しよう。小さな場所ほど高得点。レベルごとに重力が強くなるよ。
  * @categories Strategy, Casual, Retro
  */
 (function () {
@@ -62,6 +64,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'UP: MAIN ENGINE  LEFT/RIGHT: SIDE': '上: メインエンジン 左右: 横',
+      'LAND SLOW ON A FLAT PAD': '平らな場所にゆっくり着陸',
+      'NICE LANDING +{n}': 'ナイス着陸 +{n}',
+    },
     title: 'Moon Lander',
     pad: { dpad: 'all', a: false },
     help: ['UP: MAIN ENGINE  LEFT/RIGHT: SIDE', 'LAND SLOW ON A FLAT PAD'],

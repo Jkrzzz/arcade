@@ -1,5 +1,7 @@
 /* @title Number Merge
+ * @title_ja ナンバーマージ
  * @description Slide the tiles; two equal numbers merge into one. Reach 128 for level 2, then 256, 512 and beyond before the board fills up.
+ * @description_ja タイルをすべらせよう。同じ数字がぶつかると1つに合体。128でレベル2、次は256、512…盤がうまる前にめざせ！
  * @categories Puzzle, Brain Teaser, Casual
  */
 (function () {
@@ -69,6 +71,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'ARROWS SLIDE ALL TILES': '矢印でタイルをぜんぶ動かす',
+      'SAME NUMBERS MERGE': '同じ数字が合体する',
+      'NEXT GOAL {n}': '次の目標 {n}',
+      'NO MOVES LEFT': 'もう動かせない',
+    },
     title: 'Number Merge',
     pad: { dpad: 'all', a: false },
     help: ['ARROWS SLIDE ALL TILES', 'SAME NUMBERS MERGE'],

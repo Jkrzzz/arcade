@@ -1,5 +1,7 @@
 /* @title Deep Diver
+ * @title_ja ディープダイバー
  * @description Pilot a mini sub, collect pearls from the sea floor and fire torpedoes at sharks. Surface to refill your oxygen before it runs out.
+ * @description_ja 小さな潜水艦で海の底の真珠を集め、サメに魚雷を撃とう。酸素がなくなる前に海面にもどって補給しよう。
  * @categories Action, Arcade, Casual
  */
 (function () {
@@ -37,6 +39,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'COLLECT PEARLS, A: TORPEDO': '真珠を集めよう A: 魚雷',
+      'SURFACE FOR OXYGEN': '海面で酸素を補給',
+      'MORE SHARKS BELOW': 'サメがふえるぞ',
+    },
     title: 'Deep Diver',
     pad: { dpad: 'all', a: 'FIRE' },
     help: ['COLLECT PEARLS, A: TORPEDO', 'SURFACE FOR OXYGEN'],

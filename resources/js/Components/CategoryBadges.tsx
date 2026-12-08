@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import { Category } from '@/types';
 import { Link } from '@inertiajs/react';
 
@@ -14,6 +15,7 @@ export default function CategoryBadges({
     linked?: boolean;
     className?: string;
 }) {
+    const { t } = useTrans();
     if (categories.length === 0) {
         return null;
     }
@@ -30,11 +32,11 @@ export default function CategoryBadges({
                             href={route('games.index', { category: category.slug })}
                             className={badgeClass + ' block hover:border-nes-yellow hover:text-nes-yellow'}
                         >
-                            {category.name}
+                            {t(category.name)}
                         </Link>
                     ) : (
                         <span className={badgeClass + ' block'}>
-                            {category.name}
+                            {t(category.name)}
                         </span>
                     )}
                 </li>

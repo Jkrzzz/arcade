@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import ArcadeLayout from '@/Layouts/ArcadeLayout';
 import { Category } from '@/types';
 import { Head, Link, router } from '@inertiajs/react';
@@ -6,11 +7,12 @@ import { Head, Link, router } from '@inertiajs/react';
  * Admin list of categories with game counts, Edit and Delete.
  */
 export default function Index({ categories }: { categories: Category[] }) {
+    const { t } = useTrans();
     const destroy = (category: Category) => {
         const usedBy = category.games_count
-            ? ` ${category.games_count} game(s) will lose this category (the games are kept).`
+            ? ' ' + t(':count game(s) will lose this category (the games are kept).', { count: category.games_count })
             : '';
-        if (confirm(`Delete category "${category.name}"?${usedBy}`)) {
+        if (confirm(t('Delete category ":name"?', { name: category.name }) + usedBy)) {
             router.delete(route('admin.categories.destroy', category.id), {
                 preserveScroll: true,
             });
@@ -19,22 +21,22 @@ export default function Index({ categories }: { categories: Category[] }) {
 
     return (
         <ArcadeLayout>
-            <Head title="Admin - Categories" />
+            <Head title={t('Admin - Categories')} />
 
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-                <h1 className="font-pixel text-lg">ADMIN: CATEGORIES</h1>
+                <h1 className="font-pixel text-lg">{t('ADMIN: CATEGORIES')}</h1>
                 <Link
                     href={route('admin.categories.create')}
                     className="btn-primary"
                 >
-                    + New category
+                    + {t('New category')}
                 </Link>
             </div>
 
             {categories.length === 0 ? (
                 <div className="pixel-box p-10 text-center">
                     <p className="font-pixel text-sm text-nes-muted">
-                        No categories yet
+                        {t('No categories yet')}
                     </p>
                 </div>
             ) : (
@@ -50,7 +52,7 @@ export default function Index({ categories }: { categories: Category[] }) {
                                 </p>
                                 <p className="mt-1 text-xs text-nes-muted">
                                     /?category={category.slug} ·{' '}
-                                    {category.games_count ?? 0} game(s)
+                                    {t(':count game(s)', { count: category.games_count ?? 0 })}
                                 </p>
                             </div>
                             <div className="flex gap-2">
@@ -58,14 +60,14 @@ export default function Index({ categories }: { categories: Category[] }) {
                                     href={route('admin.categories.edit', category.id)}
                                     className="btn-blue"
                                 >
-                                    Edit
+                                    {t('Edit')}
                                 </Link>
                                 <button
                                     type="button"
                                     onClick={() => destroy(category)}
                                     className="btn-danger"
                                 >
-                                    Delete
+                                    {t('Delete')}
                                 </button>
                             </div>
                         </li>

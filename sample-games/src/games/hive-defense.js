@@ -1,5 +1,7 @@
 /* @title Hive Defense
+ * @title_ja ハイブディフェンス
  * @description A swarm of robo-bees marches down. Shoot them all before they land; watch out for divers that swoop at your cannon.
+ * @description_ja ロボバチの大群がせまってくる。着地する前にぜんぶ撃ちおとそう。急降下してくるハチに気をつけて！
  * @categories Shooter, Arcade, Retro
  */
 (function () {
@@ -38,6 +40,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'SHOOT EVERY BEE': 'ハチをぜんぶ撃とう',
+      'DIVERS SCORE DOUBLE': '急降下するハチは2倍の点',
+      'INVADED!': 'しんりゃくされた!',
+      'HIVE CLEARED +1000': 'ハチの巣クリア +1000',
+    },
     title: 'Hive Defense',
     pad: { dpad: 'h', a: 'FIRE' },
     help: ['SHOOT EVERY BEE', 'DIVERS SCORE DOUBLE'],

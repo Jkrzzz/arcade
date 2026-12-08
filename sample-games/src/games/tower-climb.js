@@ -1,5 +1,7 @@
 /* @title Tower Climb
+ * @title_ja タワークライム
  * @description Bounce higher and higher on floating platforms. Watch out for platforms that slide or crumble. Every 2000 metres is a new level.
+ * @description_ja うかぶ足場でどんどん高くはねよう。すべる足場やくずれる足場に気をつけて。2000メートルごとに次のレベルへ。
  * @categories Platformer, Casual, Arcade
  */
 (function () {
@@ -33,6 +35,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'LEFT/RIGHT: STEER': '左右: いどう',
+      'YOU BOUNCE BY YOURSELF': '自動でジャンプするよ',
+      'FELL!': '落ちた!',
+      'HIGHER AND HARDER': 'もっと高く もっと難しく',
+    },
     title: 'Tower Climb',
     pad: { dpad: 'h', a: false },
     help: ['LEFT/RIGHT: STEER', 'YOU BOUNCE BY YOURSELF'],

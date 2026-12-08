@@ -1,5 +1,7 @@
 /* @title Four in Row
+ * @title_ja よんもくならべ
  * @description Drop discs into the grid and connect four before the computer does. The computer thinks further ahead every level.
+ * @description_ja ディスクを落として、コンピューターより先に4つならべよう。レベルごとにコンピューターが先まで読むようになるよ。
  * @categories Strategy, Brain Teaser
  */
 (function () {
@@ -105,6 +107,16 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'COMPUTER WINS': 'コンピューターの勝ち',
+      'YOUR TURN': 'あなたの番',
+      'THINKING...': '考え中…',
+      'LEFT/RIGHT CHOOSE A COLUMN': '左右で列をえらぶ',
+      'A: DROP YOUR DISC': 'A: ディスクを落とす',
+      'COMPUTER THINKS DEEPER': 'コンピューターがもっと考える',
+      'DRAW': 'ひきわけ',
+    },
     title: 'Four in Row',
     pad: { dpad: 'h', a: 'DROP' },
     help: ['LEFT/RIGHT CHOOSE A COLUMN', 'A: DROP YOUR DISC'],
@@ -170,7 +182,7 @@
       }
       if (turn === 1 && !dropping && !result) { d.circle(OX + cursor * CELL + CELL / 2, OY - 16, 8, C.red); }
       const msg = result === 'win' ? 'YOU WIN!' : result === 'lose' ? 'COMPUTER WINS' : result === 'draw' ? 'DRAW' : turn === 1 ? 'YOUR TURN' : 'THINKING...';
-      d.textS(msg, 128, 222, result === 'win' ? C.lgreen : result === 'lose' ? C.red : C.white, 1, 'center');
+      d.textS(Arcade.tr(msg), 128, 222, result === 'win' ? C.lgreen : result === 'lose' ? C.red : C.white, 1, 'center');
       d.hud(g);
     },
   });

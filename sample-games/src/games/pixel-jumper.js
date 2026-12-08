@@ -1,5 +1,7 @@
 /* @title Pixel Jumper
+ * @title_ja ピクセルジャンパー
  * @description A classic platformer. Run, jump, stomp the beetles, dodge the spikes and reach the flag on six hand-made stages.
+ * @description_ja 王道のジャンプアクション。走って、ジャンプして、カブトムシをふみつけ、トゲをよけて、手作りの6ステージでゴールの旗をめざそう。
  * @categories Platformer, Action, Retro
  */
 (function () {
@@ -106,6 +108,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'A: JUMP (HOLD = HIGHER)': 'A: ジャンプ(長押しで高く)',
+      'STOMP BEETLES, REACH THE FLAG': 'カブトムシをふんで旗をめざせ',
+      'ALL COINS! +{n}': 'コインぜんぶ! +{n}',
+    },
     title: 'Pixel Jumper',
     pad: { dpad: 'h', a: 'JUMP' },
     help: ['A: JUMP (HOLD = HIGHER)', 'STOMP BEETLES, REACH THE FLAG'],

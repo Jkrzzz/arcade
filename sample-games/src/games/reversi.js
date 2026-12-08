@@ -1,5 +1,7 @@
 /* @title Reversi
+ * @title_ja リバーシ
  * @description Trap the computer's discs between yours to flip them. Own the most discs when the board is full. The computer gets smarter each level.
+ * @description_ja コンピューターの石を自分の石ではさんでひっくり返そう。盤がうまったとき、石が多いほうが勝ち。レベルごとにコンピューターがかしこくなるよ。
  * @categories Strategy, Brain Teaser
  */
 (function () {
@@ -103,6 +105,17 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'COMPUTER WINS': 'コンピューターの勝ち',
+      'YOUR TURN': 'あなたの番',
+      'THINKING...': '考え中…',
+      'YOU MUST PASS': 'あなたはパス',
+      'COMPUTER MUST PASS': 'コンピューターはパス',
+      'YOU ARE BLACK, A: PLACE': 'あなたは黒 A: 石をおく',
+      'DOTS SHOW LEGAL MOVES': '点はおける場所',
+      'DRAW': 'ひきわけ',
+    },
     title: 'Reversi',
     pad: { dpad: 'all', a: 'PLACE' },
     help: ['YOU ARE BLACK, A: PLACE', 'DOTS SHOW LEGAL MOVES'],
@@ -169,7 +182,7 @@
       d.text('YOU ' + count(1), 4, 14, C.white);
       d.text('CPU ' + count(2), 252, 14, C.white, 1, 'right');
       const msg = result === 'win' ? 'YOU WIN!' : result === 'lose' ? 'COMPUTER WINS' : result === 'draw' ? 'DRAW' : passNote || (turn === 1 ? 'YOUR TURN' : 'THINKING...');
-      d.textS(msg, 128, 232, result === 'win' ? C.lgreen : result === 'lose' ? C.red : C.white, 1, 'center');
+      d.textS(Arcade.tr(msg), 128, 232, result === 'win' ? C.lgreen : result === 'lose' ? C.red : C.white, 1, 'center');
       d.hud(g);
     },
   });

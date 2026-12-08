@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import { Link } from '@inertiajs/react';
 
 /**
@@ -15,9 +16,10 @@ export default function PlayButton({
     title: string;
     className?: string;
 }) {
+    const { t } = useTrans();
     return (
-        <Link href={href} className={'btn-primary ' + className} aria-label={'Play ' + title}>
-            ▶ Play
+        <Link href={href} className={'btn-primary ' + className} aria-label={t('Play :title', { title })}>
+            ▶ {t('Play')}
         </Link>
     );
 }

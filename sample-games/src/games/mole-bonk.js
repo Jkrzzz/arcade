@@ -1,5 +1,7 @@
 /* @title Mole Bonk
+ * @title_ja もぐらたたき
  * @description Moles pop out of nine holes. Move the hammer and bonk them before they hide. Gold moles score big; never hit the bombs!
+ * @description_ja 9つの穴からもぐらが顔を出すよ。ハンマーを動かして、かくれる前にたたこう。金のもぐらは高得点。ばくだんはたたかないで！
  * @categories Casual, Arcade
  */
 (function () {
@@ -11,6 +13,12 @@
   function upTime(g) { return Math.max(36, 100 - g.level * 8); }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'MOVE THE HAMMER, A: BONK': 'ハンマーを動かして A: たたく',
+      'GOLD = BONUS, DO NOT HIT BOMBS': '金はボーナス ばくだんはダメ',
+      'QUICKER MOLES': 'もぐらが速くなるぞ',
+    },
     title: 'Mole Bonk',
     pad: { dpad: 'all', a: 'BONK' },
     help: ['MOVE THE HAMMER, A: BONK', 'GOLD = BONUS, DO NOT HIT BOMBS'],

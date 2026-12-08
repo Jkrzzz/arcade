@@ -38,7 +38,7 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('admin.categories.index')
-            ->with('success', 'Category created.');
+            ->with('success', __('Category created.'));
     }
 
     public function edit(Category $category): Response
@@ -54,7 +54,7 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('admin.categories.index')
-            ->with('success', 'Category updated.');
+            ->with('success', __('Category updated.'));
     }
 
     /**
@@ -66,6 +66,6 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('admin.categories.index')
-            ->with('success', 'Category deleted.');
+            ->with('success', __('Category deleted.'));
     }
 }

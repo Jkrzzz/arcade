@@ -3,7 +3,9 @@
     "slug": "bomb-maze",
     "file": "bomb-maze.html",
     "title": "Bomb Maze",
+    "title_ja": "ボムメイズ",
     "description": "Drop bombs to blast crates and trap the blob monsters. Find power-ups for more bombs and bigger blasts, then take the exit.",
+    "description_ja": "ばくだんで木箱をこわして、ブロブモンスターをやっつけよう。パワーアップでばくだんを増やし、爆風を大きくしたら出口へ！",
     "categories": [
       "Action",
       "Strategy",
@@ -15,7 +17,9 @@
     "slug": "brick-blaster",
     "file": "brick-blaster.html",
     "title": "Brick Blaster",
+    "title_ja": "ブロックくずし",
     "description": "Bounce the ball and break every brick. Six hand-made stages that loop harder, steel walls and power capsules.",
+    "description_ja": "ボールをはね返して、ブロックをぜんぶこわそう。手作りの6ステージがだんだん難しくなってくり返し。鉄のかべとパワーカプセルもあるよ。",
     "categories": [
       "Arcade",
       "Action",
@@ -27,7 +31,9 @@
     "slug": "card-flip",
     "file": "card-flip.html",
     "title": "Card Flip",
+    "title_ja": "カードめくり",
     "description": "Memory game. Flip two cards at a time and find all matching pairs before the clock runs out. More cards every level.",
+    "description_ja": "神経衰弱ゲーム。カードを2枚ずつめくって、時間内に同じ絵のペアをぜんぶ見つけよう。レベルごとにカードが増えるよ。",
     "categories": [
       "Puzzle",
       "Brain Teaser",
@@ -39,7 +45,9 @@
     "slug": "catch-fruit",
     "file": "catch-fruit.html",
     "title": "Catch Fruit",
+    "title_ja": "フルーツキャッチ",
     "description": "Slide the basket to catch falling fruit, but never the bombs! Golden fruit is worth extra. Fruit falls faster each level.",
+    "description_ja": "かごを動かして落ちてくるフルーツをキャッチ。でも、ばくだんはダメ！金のフルーツは高得点。レベルごとに落ちるのが速くなるよ。",
     "categories": [
       "Casual",
       "Arcade"
@@ -50,7 +58,9 @@
     "slug": "cave-flyer",
     "file": "cave-flyer.html",
     "title": "Cave Flyer",
+    "title_ja": "どうくつフライヤー",
     "description": "Hold the button to climb, let go to drop. Steer your little copter through an endless twisting cave that keeps getting narrower.",
+    "description_ja": "ボタンを押すと上昇、はなすと下降。どんどんせまくなる、くねくねの洞窟を小さなヘリで進もう。",
     "categories": [
       "Action",
       "Casual",
@@ -62,7 +72,9 @@
     "slug": "city-shield",
     "file": "city-shield.html",
     "title": "City Shield",
+    "title_ja": "シティシールド",
     "description": "Missiles rain on your six cities. Aim the crosshair and fire interceptors to blow them up in the sky. Save cities for big bonuses.",
+    "description_ja": "6つの町にミサイルがふってくる。照準を合わせて迎撃ミサイルを撃ち、空中でこわそう。町をたくさん守るとボーナス！",
     "categories": [
       "Strategy",
       "Action",
@@ -74,7 +86,9 @@
     "slug": "color-echo",
     "file": "color-echo.html",
     "title": "Color Echo",
+    "title_ja": "カラーエコー",
     "description": "Watch the coloured pads light up, then repeat the pattern with the arrows. One more step every round, and faster every level.",
+    "description_ja": "光るパッドの順番をおぼえて、矢印キーで同じようにくり返そう。ラウンドごとに1つ増えて、レベルごとに速くなるよ。",
     "categories": [
       "Puzzle",
       "Brain Teaser",
@@ -86,7 +100,9 @@
     "slug": "crate-pusher",
     "file": "crate-pusher.html",
     "title": "Crate Pusher",
+    "title_ja": "倉庫番パズル",
     "description": "Warehouse puzzle. Push every crate onto a target spot. You can only push, never pull, so think before you move! Eight stages.",
+    "description_ja": "倉庫のパズル。木箱をぜんぶ目印の上に押そう。押すことはできても引けないので、よく考えて動こう！全8ステージ。",
     "categories": [
       "Puzzle",
       "Brain Teaser",
@@ -98,7 +114,9 @@
     "slug": "deep-diver",
     "file": "deep-diver.html",
     "title": "Deep Diver",
+    "title_ja": "ディープダイバー",
     "description": "Pilot a mini sub, collect pearls from the sea floor and fire torpedoes at sharks. Surface to refill your oxygen before it runs out.",
+    "description_ja": "小さな潜水艦で海の底の真珠を集め、サメに魚雷を撃とう。酸素がなくなる前に海面にもどって補給しよう。",
     "categories": [
       "Action",
       "Arcade",
@@ -110,7 +128,9 @@
     "slug": "desert-run",
     "file": "desert-run.html",
     "title": "Desert Run",
+    "title_ja": "さばくラン",
     "description": "Endless runner. Jump over cactus, duck under birds and grab coins as the desert speeds up level after level.",
+    "description_ja": "エンドレスランナー。サボテンをジャンプでこえ、鳥の下をくぐってコインを集めよう。レベルごとにスピードアップ！",
     "categories": [
       "Action",
       "Casual",
@@ -119,10 +139,26 @@
     "thumbnail": "desert-run.png"
   },
   {
+    "slug": "ember-keeper",
+    "file": "ember-keeper.html",
+    "title": "Ember Keeper",
+    "title_ja": "ともしびの番人",
+    "description": "Survive the night as a tiny lantern spirit. Your magic fires by itself: dodge, dash, gather embers and pick 1 of 3 upgrades at every level, then beat the Night Mother before dawn.",
+    "description_ja": "小さなランタンの精になって夜を生きのびよう。魔法は自動で発射！よけて、ダッシュして、ひばなを集め、レベルアップごとに3つから1つ強化をえらぼう。夜明け前に夜の女王をたおせ！",
+    "categories": [
+      "Action",
+      "Shooter",
+      "Arcade"
+    ],
+    "thumbnail": "ember-keeper.png"
+  },
+  {
     "slug": "four-in-row",
     "file": "four-in-row.html",
     "title": "Four in Row",
+    "title_ja": "よんもくならべ",
     "description": "Drop discs into the grid and connect four before the computer does. The computer thinks further ahead every level.",
+    "description_ja": "ディスクを落として、コンピューターより先に4つならべよう。レベルごとにコンピューターが先まで読むようになるよ。",
     "categories": [
       "Strategy",
       "Brain Teaser"
@@ -133,7 +169,9 @@
     "slug": "hive-defense",
     "file": "hive-defense.html",
     "title": "Hive Defense",
+    "title_ja": "ハイブディフェンス",
     "description": "A swarm of robo-bees marches down. Shoot them all before they land; watch out for divers that swoop at your cannon.",
+    "description_ja": "ロボバチの大群がせまってくる。着地する前にぜんぶ撃ちおとそう。急降下してくるハチに気をつけて！",
     "categories": [
       "Shooter",
       "Arcade",
@@ -145,7 +183,9 @@
     "slug": "jewel-fall",
     "file": "jewel-fall.html",
     "title": "Jewel Fall",
+    "title_ja": "ジュエルフォール",
     "description": "Falling-pair puzzle. Turn and drop pairs of jewels; connect four or more of the same colour to clear them and set off chains.",
+    "description_ja": "落ちものパズル。2つセットの宝石を回して落とそう。同じ色を4つ以上つなげると消えて、連鎖もおこるよ。",
     "categories": [
       "Puzzle",
       "Brain Teaser",
@@ -157,7 +197,9 @@
     "slug": "light-trails",
     "file": "light-trails.html",
     "title": "Light Trails",
+    "title_ja": "ライトトレイル",
     "description": "Neon bike duel. You leave a glowing wall behind you; make the computer riders crash first. More and faster rivals every level.",
+    "description_ja": "ネオンバイクの対決。走ったあとに光のかべができるよ。コンピューターのライダーを先にぶつけさせよう。レベルごとにライバルが増えて速くなる。",
     "categories": [
       "Action",
       "Strategy",
@@ -169,7 +211,9 @@
     "slug": "maze-muncher",
     "file": "maze-muncher.html",
     "title": "Maze Muncher",
+    "title_ja": "メイズマンチャー",
     "description": "Munch every dot in a new random maze each level while robots hunt you. Grab a power cell to turn the tables.",
+    "description_ja": "ロボットに追われながら、毎回ちがう迷路のドットをぜんぶ食べよう。パワーセルを取れば反撃のチャンス！",
     "categories": [
       "Arcade",
       "Action",
@@ -181,7 +225,9 @@
     "slug": "mine-field",
     "file": "mine-field.html",
     "title": "Mine Field",
+    "title_ja": "マインフィールド",
     "description": "Uncover every safe square without hitting a mine. Numbers tell how many mines touch a square. The fields grow each level.",
+    "description_ja": "地雷をふまずに、安全なマスをぜんぶ開けよう。数字はとなりにある地雷の数。レベルごとにフィールドが広くなるよ。",
     "categories": [
       "Puzzle",
       "Brain Teaser",
@@ -193,7 +239,9 @@
     "slug": "mole-bonk",
     "file": "mole-bonk.html",
     "title": "Mole Bonk",
+    "title_ja": "もぐらたたき",
     "description": "Moles pop out of nine holes. Move the hammer and bonk them before they hide. Gold moles score big; never hit the bombs!",
+    "description_ja": "9つの穴からもぐらが顔を出すよ。ハンマーを動かして、かくれる前にたたこう。金のもぐらは高得点。ばくだんはたたかないで！",
     "categories": [
       "Casual",
       "Arcade"
@@ -204,7 +252,9 @@
     "slug": "moon-lander",
     "file": "moon-lander.html",
     "title": "Moon Lander",
+    "title_ja": "ムーンランダー",
     "description": "Land softly on the flat pads before the fuel runs out. Small pads score more. Gravity grows every level.",
+    "description_ja": "燃料がなくなる前に、平らな着陸場所にそっと着陸しよう。小さな場所ほど高得点。レベルごとに重力が強くなるよ。",
     "categories": [
       "Strategy",
       "Casual",
@@ -216,7 +266,9 @@
     "slug": "number-merge",
     "file": "number-merge.html",
     "title": "Number Merge",
+    "title_ja": "ナンバーマージ",
     "description": "Slide the tiles; two equal numbers merge into one. Reach 128 for level 2, then 256, 512 and beyond before the board fills up.",
+    "description_ja": "タイルをすべらせよう。同じ数字がぶつかると1つに合体。128でレベル2、次は256、512…盤がうまる前にめざせ！",
     "categories": [
       "Puzzle",
       "Brain Teaser",
@@ -228,7 +280,9 @@
     "slug": "paddle-duel",
     "file": "paddle-duel.html",
     "title": "Paddle Duel",
+    "title_ja": "パドルデュエル",
     "description": "Table tennis against the computer. First to 5 points wins the match; every level the computer gets quicker.",
+    "description_ja": "コンピューターと卓球対決。先に5点取ったほうが勝ち。レベルごとにコンピューターが速くなるよ。",
     "categories": [
       "Sports",
       "Arcade",
@@ -240,7 +294,9 @@
     "slug": "pixel-chess",
     "file": "pixel-chess.html",
     "title": "Pixel Chess",
+    "title_ja": "ピクセルチェス",
     "description": "Full chess against the computer: castling, en passant, promotion, checkmate, stalemate and every draw rule. Five levels from Beginner to Expert, with undo.",
+    "description_ja": "コンピューターと本格チェス。キャスリング、アンパッサン、プロモーション、チェックメイト、ステイルメイト、すべての引き分けルールに対応。入門から達人まで5レベル、待ったもできます。",
     "categories": [
       "Strategy",
       "Brain Teaser"
@@ -252,7 +308,9 @@
     "slug": "pixel-drop-four",
     "file": "pixel-drop-four.html",
     "title": "Pixel Drop Four",
+    "title_ja": "ピクセル四目ならべ",
     "description": "Drop red discs into the 7x6 grid and connect four in any direction before the computer does. Five levels, undo, and a computer that looks up to 8 moves ahead.",
+    "description_ja": "7x6のわくに赤いディスクを落として、コンピューターより先にどの向きでも4つならべよう。5レベル、待ったあり。コンピューターは最大8手先まで読みます。",
     "categories": [
       "Strategy",
       "Brain Teaser"
@@ -264,7 +322,9 @@
     "slug": "pixel-golf",
     "file": "pixel-golf.html",
     "title": "Pixel Golf",
+    "title_ja": "ピクセルゴルフ",
     "description": "Nine holes of mini golf with walls, sand traps and water. Aim, time the power meter and sink the ball in as few strokes as you can.",
+    "description_ja": "かべ、バンカー、池のある9ホールのミニゴルフ。ねらいを決めて、パワーメーターのタイミングを合わせ、少ない打数でカップインしよう。",
     "categories": [
       "Sports",
       "Casual",
@@ -276,7 +336,9 @@
     "slug": "pixel-gomoku",
     "file": "pixel-gomoku.html",
     "title": "Pixel Gomoku",
+    "title_ja": "ピクセル五目ならべ",
     "description": "Five in a row on a 15x15 wooden board against the computer. Play black (first) or white, get five or more in a line to win. Five levels, from a careless Beginner to a sharp Expert.",
+    "description_ja": "15x15の木の盤でコンピューターと五目ならべ。黒（先手）か白をえらび、5つ以上ならべたら勝ち。うっかり者の入門から、するどい達人まで5レベル。",
     "categories": [
       "Strategy",
       "Brain Teaser"
@@ -288,7 +350,9 @@
     "slug": "pixel-jumper",
     "file": "pixel-jumper.html",
     "title": "Pixel Jumper",
+    "title_ja": "ピクセルジャンパー",
     "description": "A classic platformer. Run, jump, stomp the beetles, dodge the spikes and reach the flag on six hand-made stages.",
+    "description_ja": "王道のジャンプアクション。走って、ジャンプして、カブトムシをふみつけ、トゲをよけて、手作りの6ステージでゴールの旗をめざそう。",
     "categories": [
       "Platformer",
       "Action",
@@ -300,7 +364,9 @@
     "slug": "pixel-serpent",
     "file": "pixel-serpent.html",
     "title": "Pixel Serpent",
+    "title_ja": "ピクセルスネーク",
     "description": "Classic snake with levels. Eat the apples to grow; each level adds new walls and more speed.",
+    "description_ja": "レベルつきのヘビゲーム。リンゴを食べて長くなろう。レベルごとに新しいかべが増えて、スピードも上がるよ。",
     "categories": [
       "Arcade",
       "Retro",
@@ -312,7 +378,9 @@
     "slug": "pixel-shogi-mini",
     "file": "pixel-shogi-mini.html",
     "title": "Pixel Shogi Mini",
+    "title_ja": "ピクセル5五将棋",
     "description": "Minishogi (5x5 Japanese chess) against the computer. Capture pieces and drop them back as your own, promote on the last rank. Kanji or simple icons, five levels, undo.",
+    "description_ja": "コンピューターと5五将棋（5x5の将棋）。取った駒は自分の駒として打てて、最後の段で成れます。漢字かかんたんなアイコンで表示、5レベル、待ったあり。",
     "categories": [
       "Strategy",
       "Brain Teaser"
@@ -324,7 +392,9 @@
     "slug": "reversi",
     "file": "reversi.html",
     "title": "Reversi",
+    "title_ja": "リバーシ",
     "description": "Trap the computer's discs between yours to flip them. Own the most discs when the board is full. The computer gets smarter each level.",
+    "description_ja": "コンピューターの石を自分の石ではさんでひっくり返そう。盤がうまったとき、石が多いほうが勝ち。レベルごとにコンピューターがかしこくなるよ。",
     "categories": [
       "Strategy",
       "Brain Teaser"
@@ -335,7 +405,9 @@
     "slug": "road-hopper",
     "file": "road-hopper.html",
     "title": "Road Hopper",
+    "title_ja": "ロードホッパー",
     "description": "Help the chick cross a busy road and a rushing river, then hop into all five nests. Every level gets faster.",
+    "description_ja": "ヒヨコが車の多い道路と流れの速い川をわたるのを助けよう。5つの巣にぜんぶ入ればクリア。レベルごとに速くなるよ。",
     "categories": [
       "Arcade",
       "Casual",
@@ -347,7 +419,9 @@
     "slug": "road-racer",
     "file": "road-racer.html",
     "title": "Road Racer",
+    "title_ja": "ロードレーサー",
     "description": "Race against the clock on a busy highway. Weave through traffic and reach each checkpoint before time runs out.",
+    "description_ja": "車の多いハイウェイで時間との勝負。車のあいだをすりぬけて、時間内にチェックポイントへたどりつこう。",
     "categories": [
       "Racing",
       "Action",
@@ -359,7 +433,9 @@
     "slug": "rock-blaster",
     "file": "rock-blaster.html",
     "title": "Rock Blaster",
+    "title_ja": "ロックブラスター",
     "description": "Spin, thrust and shoot in deep space. Big rocks split into smaller ones; clear the field to warp to a harder level.",
+    "description_ja": "宇宙で回転、噴射、発射！大きな岩はわれて小さくなるよ。ぜんぶこわすと、もっと難しいエリアへワープ。",
     "categories": [
       "Shooter",
       "Arcade",
@@ -371,7 +447,9 @@
     "slug": "sky-raider",
     "file": "sky-raider.html",
     "title": "Sky Raider",
+    "title_ja": "スカイレイダー",
     "description": "Vertical shoot-em-up. Blast enemy waves, collect P to power up your guns and defeat a big boss at the end of every level.",
+    "description_ja": "たてスクロールシューティング。敵をうちおとし、Pを取って武器をパワーアップ。レベルの最後には大きなボスが待っているよ。",
     "categories": [
       "Shooter",
       "Action",
@@ -383,7 +461,9 @@
     "slug": "slide-puzzle",
     "file": "slide-puzzle.html",
     "title": "Slide Puzzle",
+    "title_ja": "スライドパズル",
     "description": "Slide the numbered tiles back into order. Starts with 3x3 and grows to a tough 5x5. Fewer moves means more points.",
+    "description_ja": "数字のタイルをすべらせて、順番どおりにならべよう。3x3から始まって、難しい5x5まで。少ない手数ほど高得点。",
     "categories": [
       "Puzzle",
       "Brain Teaser"
@@ -394,7 +474,9 @@
     "slug": "stacker",
     "file": "stacker.html",
     "title": "Stacker",
+    "title_ja": "スタッカー",
     "description": "Stop the sliding blocks right on top of the tower. Anything that hangs over falls off. Reach the top to win the level.",
+    "description_ja": "動くブロックをタワーの上でぴったり止めよう。はみ出した部分は落ちてしまうよ。てっぺんまで積めばレベルクリア。",
     "categories": [
       "Arcade",
       "Casual"
@@ -405,7 +487,9 @@
     "slug": "star-dodger",
     "file": "star-dodger.html",
     "title": "Star Dodger",
+    "title_ja": "スタードッジャー",
     "description": "Fly right through an asteroid belt. Steer up and down with W/S, grab blue orbs for a shield and survive 30 seconds per level.",
+    "description_ja": "小惑星帯をつき進め。W/Sで上下に動いて、青いオーブでシールドをはろう。1レベル30秒生きのこればクリア。",
     "categories": [
       "Action",
       "Arcade"
@@ -416,7 +500,9 @@
     "slug": "tank-patrol",
     "file": "tank-patrol.html",
     "title": "Tank Patrol",
+    "title_ja": "タンクパトロール",
     "description": "Top-down tank battle. Blast through brick walls, stop every enemy tank and protect your flag at the bottom of the map.",
+    "description_ja": "見下ろし型の戦車バトル。レンガのかべをこわし、敵の戦車をぜんぶ止めて、マップの下にある旗を守ろう。",
     "categories": [
       "Action",
       "Shooter",
@@ -428,7 +514,9 @@
     "slug": "target-range",
     "file": "target-range.html",
     "title": "Target Range",
+    "title_ja": "クレー射撃",
     "description": "Clay disc shooting. Move the crosshair and hit the flying discs with only three shots per round. Hit enough of the ten to pass the level.",
+    "description_ja": "クレー射撃ゲーム。照準を動かして、飛んでくるお皿を撃とう。1ラウンド3発まで。10枚のうち決まった数を当てればレベルクリア。",
     "categories": [
       "Shooter",
       "Sports",
@@ -440,7 +528,9 @@
     "slug": "tower-climb",
     "file": "tower-climb.html",
     "title": "Tower Climb",
+    "title_ja": "タワークライム",
     "description": "Bounce higher and higher on floating platforms. Watch out for platforms that slide or crumble. Every 2000 metres is a new level.",
+    "description_ja": "うかぶ足場でどんどん高くはねよう。すべる足場やくずれる足場に気をつけて。2000メートルごとに次のレベルへ。",
     "categories": [
       "Platformer",
       "Casual",
@@ -452,7 +542,9 @@
     "slug": "x-o-duel",
     "file": "x-o-duel.html",
     "title": "X-O Duel",
+    "title_ja": "まるばつ対決",
     "description": "Three in a row against the computer. Win a round to reach the next level, where the computer makes fewer mistakes.",
+    "description_ja": "コンピューターと三目ならべ。ラウンドに勝つと次のレベルへ。コンピューターのミスがどんどん少なくなるよ。",
     "categories": [
       "Strategy",
       "Brain Teaser",

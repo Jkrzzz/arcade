@@ -10,9 +10,12 @@
 //
 // Each game file starts with a comment block:
 //   /* @title Star Dodger
+//    * @title_ja スターよけ
 //    * @description Short text (max 300 chars)
+//    * @description_ja 日本語の説明 (max 300 chars)
 //    * @categories Action, Arcade
 //    */
+// The game page gets window.ARCADE_META = { title, title_ja } for its title screen.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -66,11 +69,17 @@ for (const [kind, shell] of Object.entries(KINDS)) {
     const source = readFileSync(join(shell.dir, file), 'utf8');
     const title = meta(source, 'title', file);
     const description = meta(source, 'description', file);
+    const titleJa = meta(source, 'title_ja', file);
+    const descriptionJa = meta(source, 'description_ja', file);
     const categories = meta(source, 'categories', file).split(',').map((c) => c.trim()).filter(Boolean);
 
     if (manifest.some((g) => g.slug === slug)) { throw new Error(`${file}: duplicate slug`); }
     if (title.length > 80) { throw new Error(`${file}: title longer than 80`); }
     if (description.length > 300) { throw new Error(`${file}: description longer than 300`); }
+    if (titleJa.length > 80) { throw new Error(`${file}: title_ja longer than 80`); }
+    if (descriptionJa.length > 300) { throw new Error(`${file}: description_ja longer than 300`); }
+    // "<" escaped so the JSON can never close the script tag
+    const metaJson = JSON.stringify({ title, title_ja: titleJa }).replace(/</g, '\\u003c');
     if (/<\/script/i.test(source) || /<\/script/i.test(shell.js)) { throw new Error(`${file}: contains </script`); }
 
     const html = `<!DOCTYPE html>
@@ -87,6 +96,9 @@ ${shell.css}
 <body>
 ${shell.body(title)}
 <script>
+window.ARCADE_META = ${metaJson};
+</script>
+<script>
 ${shell.js}
 </script>
 <script>
@@ -101,7 +113,7 @@ ${source}
     if (Buffer.byteLength(html) > MAX_BYTES) { throw new Error(`${file}: larger than 500 KB`); }
 
     writeFileSync(join(outDir, `${slug}.html`), html);
-    const entry = { slug, file: `${slug}.html`, title, description, categories };
+    const entry = { slug, file: `${slug}.html`, title, title_ja: titleJa, description, description_ja: descriptionJa, categories };
 
     if (kind === 'board') { entry.kind = 'board'; }
     writeFileSync(join(outDir, `${slug}.png`), renderThumbnail(html, kind));

@@ -23,6 +23,9 @@ function assert(condition, message) {
   if (!condition) { throw new Error('assertion failed: ' + message); }
 }
 
+// Every booted game window, to check for missing Japanese texts afterwards
+const booted = [];
+
 /** Boot a built game. Returns its window plus helpers to run timers and frames. */
 function boot(slug) {
   const html = readFileSync(join(distDir, slug + '.html'), 'utf8');
@@ -31,6 +34,7 @@ function boot(slug) {
   vm.createContext(win);
   scripts.forEach((code) => vm.runInContext(code, win));
   const shell = win.BoardShell.current();
+  booted.push(win);
   const { ctx } = createRasterContext(8, 8);
   let clock = 0;
   return {
@@ -432,7 +436,11 @@ for (const entry of manifest.filter((g) => g.kind === 'board' && (!only || g.slu
   const test = TESTS[entry.slug];
   try {
     if (!test) { throw new Error('no test for this game'); }
+    booted.length = 0;
     const note = test();
+    // The games run in Japanese (the default): every text shown must have a translation
+    const missing = [...new Set(booted.flatMap((w) => w.BoardShell.missing()))];
+    if (missing.length) { throw new Error('no Japanese for: ' + JSON.stringify(missing)); }
     console.log(`ok   ${entry.slug.padEnd(18)} ${note}`);
   } catch (e) {
     failed++;

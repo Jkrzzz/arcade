@@ -1,5 +1,7 @@
 /* @title City Shield
+ * @title_ja シティシールド
  * @description Missiles rain on your six cities. Aim the crosshair and fire interceptors to blow them up in the sky. Save cities for big bonuses.
+ * @description_ja 6つの町にミサイルがふってくる。照準を合わせて迎撃ミサイルを撃ち、空中でこわそう。町をたくさん守るとボーナス！
  * @categories Strategy, Action, Arcade
  */
 (function () {
@@ -30,6 +32,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'MOVE THE CROSSHAIR': '照準を動かそう',
+      'A: FIRE FROM NEAREST BASE': 'A: 近くの基地から発射',
+      'CITIES LOST': '町がぜんめつ',
+    },
     title: 'City Shield',
     pad: { dpad: 'all', a: 'FIRE' },
     help: ['MOVE THE CROSSHAIR', 'A: FIRE FROM NEAREST BASE'],

@@ -1,5 +1,7 @@
 /* @title Rock Blaster
+ * @title_ja ロックブラスター
  * @description Spin, thrust and shoot in deep space. Big rocks split into smaller ones; clear the field to warp to a harder level.
+ * @description_ja 宇宙で回転、噴射、発射！大きな岩はわれて小さくなるよ。ぜんぶこわすと、もっと難しいエリアへワープ。
  * @categories Shooter, Arcade, Retro
  */
 (function () {
@@ -41,6 +43,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'LEFT/RIGHT TURN  UP THRUST': '左右: 回転  上: 噴射',
+      'A: FIRE  B: HYPERSPACE': 'A: 発射  B: ハイパースペース',
+      'WARPING TO SECTOR {n}': 'エリア{n}へワープ',
+    },
     title: 'Rock Blaster',
     pad: { dpad: 'all', a: 'FIRE', b: 'WARP' },
     help: ['LEFT/RIGHT TURN  UP THRUST', 'A: FIRE  B: HYPERSPACE'],

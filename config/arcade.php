@@ -47,4 +47,19 @@ return [
     'max_upload_kb' => 500,
     'max_thumbnail_kb' => 500,
 
+    /*
+    |--------------------------------------------------------------------------
+    | Languages
+    |--------------------------------------------------------------------------
+    |
+    | Languages of the 日本語 / EN switch (code => label). The default is
+    | app.locale (APP_LOCALE, Japanese); English strings are the keys of
+    | lang/ja.json, so English needs no JSON file.
+    |
+    */
+    'locales' => [
+        'ja' => '日本語',
+        'en' => 'EN',
+    ],
+
 ];

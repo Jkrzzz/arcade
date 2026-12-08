@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import CategoryBadges from '@/Components/CategoryBadges';
 import GameThumbnail from '@/Components/GameThumbnail';
 import PlayButton from '@/Components/PlayButton';
@@ -33,6 +34,7 @@ export default function Index({
     const [search, setSearch] = useState(filters.q);
     const [loading, setLoading] = useState<'filter' | 'more' | null>(null);
     const firstRender = useRef(true);
+    const { t } = useTrans();
 
     // Reload the list (empty values are left out of the URL).
     // Only the game list is fetched again, not the whole page.
@@ -85,23 +87,23 @@ export default function Index({
 
     return (
         <ArcadeLayout>
-            <Head title="Games" />
+            <Head title={t('Games')} />
 
             <h1 className="mb-6 font-pixel text-lg text-nes-text sm:text-xl">
-                SELECT GAME
+                {t('SELECT GAME')}
             </h1>
 
             {/* Search */}
             <div className="mb-4">
                 <label htmlFor="search" className="sr-only">
-                    Search games
+                    {t('Search games')}
                 </label>
                 <input
                     id="search"
                     type="search"
                     value={search}
                     maxLength={80}
-                    placeholder="Search games…"
+                    placeholder={t('Search games…')}
                     className="pixel-input"
                     onChange={(e) => setSearch(e.target.value)}
                 />
@@ -112,7 +114,7 @@ export default function Index({
                 <div
                     className="mb-8 flex flex-wrap gap-2"
                     role="group"
-                    aria-label="Filter by category"
+                    aria-label={t('Filter by category')}
                 >
                     <button
                         type="button"
@@ -120,7 +122,7 @@ export default function Index({
                         aria-pressed={filters.category === ''}
                         onClick={() => chooseCategory('')}
                     >
-                        All
+                        {t('All')}
                     </button>
                     {categories.map((category) => (
                         <button
@@ -130,7 +132,7 @@ export default function Index({
                             aria-pressed={filters.category === category.slug}
                             onClick={() => chooseCategory(category.slug)}
                         >
-                            {category.name}
+                            {t(category.name)}
                             <span className="ml-1 opacity-60">
                                 {category.games_count}
                             </span>
@@ -145,7 +147,7 @@ export default function Index({
                     {isFiltered ? (
                         <>
                             <p className="font-pixel text-sm text-nes-muted">
-                                No games found
+                                {t('No games found')}
                             </p>
                             <button
                                 type="button"
@@ -155,16 +157,16 @@ export default function Index({
                                     applyFilters({ q: '', category: '' });
                                 }}
                             >
-                                Clear filters
+                                {t('Clear filters')}
                             </button>
                         </>
                     ) : (
                         <>
                             <p className="font-pixel text-sm text-nes-muted">
-                                No games yet
+                                {t('No games yet')}
                             </p>
                             <p className="mt-4 animate-pulse font-pixel text-[10px] text-nes-yellow">
-                                INSERT COIN
+                                {t('INSERT COIN')}
                             </p>
                         </>
                     )}
@@ -173,9 +175,9 @@ export default function Index({
                 <>
                 <p className="mb-4 text-xs text-nes-muted" aria-live="polite">
                     {loading === 'filter' ? (
-                        <span className="animate-pulse text-nes-yellow">LOADING…</span>
+                        <span className="animate-pulse text-nes-yellow">{t('LOADING…')}</span>
                     ) : (
-                        <>Showing {games.length} of {total} games</>
+                        t('Showing :shown of :total games', { shown: games.length, total })
                     )}
                 </p>
                 <ul
@@ -213,7 +215,7 @@ export default function Index({
                             />
 
                             <p className="mt-3 flex-1 break-words text-sm text-nes-muted">
-                                {game.description || 'No description.'}
+                                {game.description || t('No description.')}
                             </p>
 
                             <div className="mt-5 flex gap-3">
@@ -222,7 +224,7 @@ export default function Index({
                                     href={route('games.show', game.id)}
                                     className="btn-ghost"
                                 >
-                                    Info
+                                    {t('Info')}
                                 </Link>
                             </div>
                         </li>
@@ -254,13 +256,13 @@ export default function Index({
                             disabled={loading !== null}
                         >
                             {loading === 'more' ? (
-                                <span className="animate-pulse">LOADING…</span>
+                                <span className="animate-pulse">{t('LOADING…')}</span>
                             ) : (
-                                <>▼ Show more</>
+                                <>▼ {t('Show more')}</>
                             )}
                         </button>
                         <p className="text-xs text-nes-muted">
-                            {total - games.length} more game(s)
+                            {t(':count more game(s)', { count: total - games.length })}
                         </p>
                     </div>
                 )}

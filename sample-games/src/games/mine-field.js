@@ -1,5 +1,7 @@
 /* @title Mine Field
+ * @title_ja マインフィールド
  * @description Uncover every safe square without hitting a mine. Numbers tell how many mines touch a square. The fields grow each level.
+ * @description_ja 地雷をふまずに、安全なマスをぜんぶ開けよう。数字はとなりにある地雷の数。レベルごとにフィールドが広くなるよ。
  * @categories Puzzle, Brain Teaser, Strategy
  */
 (function () {
@@ -73,6 +75,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'A: OPEN  B: FLAG A MINE': 'A: 開ける  B: 旗を立てる',
+      'A ON A NUMBER: OPEN AROUND IT': '数字の上でA: まわりを開ける',
+      'NEW FIELD': '新しいフィールド',
+      'FIELD CLEARED +{n}': 'フィールドクリア +{n}',
+    },
     title: 'Mine Field',
     pad: { dpad: 'all', a: 'OPEN', b: 'FLAG' },
     help: ['A: OPEN  B: FLAG A MINE', 'A ON A NUMBER: OPEN AROUND IT'],

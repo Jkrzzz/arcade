@@ -1,5 +1,7 @@
 /* @title Light Trails
+ * @title_ja ライトトレイル
  * @description Neon bike duel. You leave a glowing wall behind you; make the computer riders crash first. More and faster rivals every level.
+ * @description_ja ネオンバイクの対決。走ったあとに光のかべができるよ。コンピューターのライダーを先にぶつけさせよう。レベルごとにライバルが増えて速くなる。
  * @categories Action, Strategy, Arcade
  */
 (function () {
@@ -64,6 +66,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'TURN WITH THE ARROWS': '矢印で曲がろう',
+      'LAST RIDER STANDING WINS': '最後まで残れば勝ち',
+      'YOU WIN THE ROUND!': 'ラウンドの勝ち!',
+    },
     title: 'Light Trails',
     pad: { dpad: 'all', a: false },
     help: ['TURN WITH THE ARROWS', 'LAST RIDER STANDING WINS'],

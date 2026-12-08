@@ -1,5 +1,7 @@
 /* @title Card Flip
+ * @title_ja カードめくり
  * @description Memory game. Flip two cards at a time and find all matching pairs before the clock runs out. More cards every level.
+ * @description_ja 神経衰弱ゲーム。カードを2枚ずつめくって、時間内に同じ絵のペアをぜんぶ見つけよう。レベルごとにカードが増えるよ。
  * @categories Puzzle, Brain Teaser, Casual
  */
 (function () {
@@ -34,6 +36,11 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'A: FLIP A CARD': 'A: カードをめくる',
+      'FIND ALL THE PAIRS IN TIME': '時間内にペアをぜんぶ見つけよう',
+    },
     title: 'Card Flip',
     pad: { dpad: 'all', a: 'FLIP' },
     help: ['A: FLIP A CARD', 'FIND ALL THE PAIRS IN TIME'],

@@ -1,3 +1,5 @@
+import { useTrans } from '@/lib/i18n';
+import LanguageSwitch from '@/Components/LanguageSwitch';
 import RiskConsentModal, { hasAgreedToRisk } from '@/Components/RiskConsentModal';
 import { Game } from '@/types';
 import { Head, Link, router } from '@inertiajs/react';
@@ -37,6 +39,7 @@ function saveMuted(value: boolean): void {
  * allows this site to frame it.
  */
 export default function Play({ game }: { game: Game }) {
+    const { t, locale } = useTrans();
     // null = not known yet (localStorage is only read in the browser)
     const [agreed, setAgreed] = useState<boolean | null>(null);
     const [fullscreen, setFullscreen] = useState(false);
@@ -140,7 +143,7 @@ export default function Play({ game }: { game: Game }) {
 
             <header className="flex items-center gap-2 border-b-4 border-black bg-nes-panel px-2 py-2">
                 <Link href={route('games.index')} className="btn-ghost shrink-0 !px-3">
-                    ◀ Home
+                    ◀ {t('Home')}
                 </Link>
                 <h1 className="min-w-0 flex-1 truncate font-pixel text-[10px] text-nes-yellow sm:text-xs">
                     {game.title}
@@ -149,20 +152,20 @@ export default function Play({ game }: { game: Game }) {
                     href={route('games.show', game.id)}
                     className="btn-ghost hidden shrink-0 !px-3 sm:inline-flex"
                 >
-                    Info
+                    {t('Info')}
                 </Link>
                 {agreed && (
                     <button
                         type="button"
                         onClick={restart}
                         className={(confirmRestart ? 'btn-danger' : 'btn-ghost') + ' shrink-0 !px-3'}
-                        title="Start the game over (progress is lost)"
+                        title={t('Start the game over (progress is lost)')}
                     >
                         {confirmRestart ? (
-                            'Sure?'
+                            t('Sure?')
                         ) : (
                             <>
-                                ↻<span className="hidden sm:inline"> Restart</span>
+                                ↻<span className="hidden sm:inline"> {t('Restart')}</span>
                             </>
                         )}
                     </button>
@@ -173,11 +176,12 @@ export default function Play({ game }: { game: Game }) {
                         onClick={toggleSound}
                         className={(muted ? 'btn-danger' : 'btn-ghost') + ' shrink-0 !px-3'}
                         aria-pressed={muted}
-                        title={muted ? 'Sound is off - turn it on' : 'Turn the sound off'}
+                        title={muted ? t('Sound is off - turn it on') : t('Turn the sound off')}
                     >
-                        {muted ? 'Muted' : 'Sound'}
+                        {muted ? t('Muted') : t('Sound')}
                     </button>
                 )}
+                <LanguageSwitch />
                 {canFullscreen && (
                     <button
                         type="button"
@@ -185,7 +189,7 @@ export default function Play({ game }: { game: Game }) {
                         className="btn-blue shrink-0 !px-3"
                         aria-pressed={fullscreen}
                     >
-                        {fullscreen ? 'Exit full' : 'Full'}
+                        {fullscreen ? t('Exit full') : t('Full')}
                     </button>
                 )}
             </header>
@@ -195,7 +199,9 @@ export default function Play({ game }: { game: Game }) {
                     <iframe
                         key={run}
                         ref={frameRef}
-                        src={game.play_url}
+                        // The game reads its language from the hash and follows
+                        // changes without reloading (built-in games)
+                        src={game.play_url + '#lang=' + locale}
                         title={game.title}
                         sandbox="allow-scripts"
                         allow="fullscreen; autoplay"

@@ -1,5 +1,7 @@
 /* @title X-O Duel
+ * @title_ja まるばつ対決
  * @description Three in a row against the computer. Win a round to reach the next level, where the computer makes fewer mistakes.
+ * @description_ja コンピューターと三目ならべ。ラウンドに勝つと次のレベルへ。コンピューターのミスがどんどん少なくなるよ。
  * @categories Strategy, Brain Teaser, Casual
  */
 (function () {
@@ -57,6 +59,16 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'COMPUTER WINS': 'コンピューターの勝ち',
+      'YOUR TURN': 'あなたの番',
+      'THINKING...': '考え中…',
+      'YOUR TURN (X)': 'あなたの番 (X)',
+      'MOVE AND PRESS A TO MARK': '動かして Aでマーク',
+      'GET THREE IN A ROW': '3つならべよう',
+      'DRAW': 'ひきわけ',
+    },
     title: 'X-O Duel',
     pad: { dpad: 'all', a: 'MARK' },
     help: ['MOVE AND PRESS A TO MARK', 'GET THREE IN A ROW'],
@@ -119,7 +131,7 @@
         d.box(OX + (cursor % 3) * CELL + 3, OY + Math.floor(cursor / 3) * CELL + 3, CELL - 6, CELL - 6, C.yellow);
       }
       const msg = result === 'win' ? 'YOU WIN!' : result === 'lose' ? 'COMPUTER WINS' : result === 'draw' ? 'DRAW' : turn === 1 ? 'YOUR TURN (X)' : 'THINKING...';
-      d.textS(msg, 128, 206, result === 'win' ? C.lgreen : result === 'lose' ? C.red : C.white, 2, 'center');
+      d.textS(Arcade.tr(msg), 128, 206, result === 'win' ? C.lgreen : result === 'lose' ? C.red : C.white, 2, 'center');
       d.hud(g);
     },
   });

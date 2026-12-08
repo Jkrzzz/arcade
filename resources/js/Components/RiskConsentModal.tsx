@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import { useEffect, useRef, useState } from 'react';
 
 const STORAGE_KEY = 'arcade_risk_agreed_v1';
@@ -46,6 +47,7 @@ export default function RiskConsentModal({
     const [checked, setChecked] = useState(false);
     const [remember, setRemember] = useState(false);
     const checkboxRef = useRef<HTMLInputElement>(null);
+    const { t } = useTrans();
 
     // Focus the checkbox and close with Escape
     useEffect(() => {
@@ -83,7 +85,7 @@ export default function RiskConsentModal({
                     id="risk-title"
                     className="font-pixel text-sm leading-relaxed text-nes-yellow"
                 >
-                    ⚠ BEFORE YOU PLAY
+                    ⚠ {t('BEFORE YOU PLAY')}
                 </h2>
 
                 <p className="mt-4 font-pixel text-[10px] leading-relaxed text-nes-blue">
@@ -92,20 +94,17 @@ export default function RiskConsentModal({
 
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-nes-text">
                     <li>
-                        This game was <strong>made with AI</strong>. It may
-                        have bugs, odd behaviour or content we did not check.
+                        <strong>{t('This game was made with AI.')}</strong>{' '}
+                        {t('It may have bugs, odd behaviour or content we did not check.')}
                     </li>
                     <li>
-                        It runs on a separate, locked-down page: it cannot see
-                        your account, cookies or other tabs, and it cannot
-                        load anything from the internet.
+                        {t('It runs on a separate, locked-down page: it cannot see your account, cookies or other tabs, and it cannot load anything from the internet.')}
                     </li>
                     <li>
-                        Flashing images or loud sounds are possible. Take a
-                        break if you feel unwell.
+                        {t('Flashing images or loud sounds are possible. Take a break if you feel unwell.')}
                     </li>
                     <li>
-                        <strong>Play at your own risk.</strong>
+                        <strong>{t('Play at your own risk.')}</strong>
                     </li>
                 </ul>
 
@@ -118,8 +117,7 @@ export default function RiskConsentModal({
                         className="mt-0.5 h-5 w-5 rounded-none border-2 border-nes-line bg-nes-bg text-nes-green focus:ring-nes-yellow focus:ring-offset-nes-bg"
                     />
                     <span className="text-sm text-nes-text">
-                        I understand the games are AI-generated and I agree
-                        to play at my own risk.
+                        {t('I understand the games are AI-generated and I agree to play at my own risk.')}
                     </span>
                 </label>
 
@@ -131,14 +129,13 @@ export default function RiskConsentModal({
                         className="h-4 w-4 rounded-none border-2 border-nes-line bg-nes-bg text-nes-green focus:ring-nes-yellow focus:ring-offset-nes-bg"
                     />
                     <span className="text-xs text-nes-muted">
-                        Remember my choice on this device (otherwise we ask
-                        again next visit)
+                        {t('Remember my choice on this device (otherwise we ask again next visit)')}
                     </span>
                 </label>
 
                 <div className="mt-6 flex flex-wrap justify-end gap-3">
                     <button type="button" onClick={onCancel} className="btn-ghost">
-                        Cancel
+                        {t('Cancel')}
                     </button>
                     <button
                         type="button"
@@ -146,7 +143,7 @@ export default function RiskConsentModal({
                         disabled={!checked}
                         className="btn-primary"
                     >
-                        ▶ Agree &amp; Play
+                        ▶ {t('Agree & Play')}
                     </button>
                 </div>
             </div>

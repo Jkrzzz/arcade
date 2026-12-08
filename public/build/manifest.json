@@ -1,53 +1,65 @@
 {
-  "_ArcadeLayout-D8rOedMQ.js": {
-    "file": "assets/ArcadeLayout-D8rOedMQ.js",
+  "_ArcadeLayout-Do8jLRtL.js": {
+    "file": "assets/ArcadeLayout-Do8jLRtL.js",
     "name": "ArcadeLayout",
     "imports": [
+      "_LanguageSwitch-B0G8wy0X.js",
       "resources/js/app.tsx"
     ]
   },
-  "_CategoryForm-BE9d9Cdg.js": {
-    "file": "assets/CategoryForm-BE9d9Cdg.js",
+  "_CategoryForm-i-OqjoRH.js": {
+    "file": "assets/CategoryForm-i-OqjoRH.js",
     "name": "CategoryForm",
     "imports": [
-      "_TextInput-B2EYqEPB.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_TextInput-Df57pNCn.js",
       "resources/js/app.tsx"
     ]
   },
-  "_Checkbox-iPRllTHk.js": {
-    "file": "assets/Checkbox-iPRllTHk.js",
+  "_Checkbox-Bt9WOU7I.js": {
+    "file": "assets/Checkbox-Bt9WOU7I.js",
     "name": "Checkbox",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_GameForm-Dn2UvInf.js": {
-    "file": "assets/GameForm-Dn2UvInf.js",
+  "_GameForm-KdnP2DQq.js": {
+    "file": "assets/GameForm-KdnP2DQq.js",
     "name": "GameForm",
     "imports": [
-      "_Checkbox-iPRllTHk.js",
-      "_GameThumbnail-kPlUBD5d.js",
-      "_TextInput-B2EYqEPB.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_Checkbox-Bt9WOU7I.js",
+      "_GameThumbnail-Pueb_m85.js",
+      "_TextInput-Df57pNCn.js",
       "_thumbnailCapture-_cC_d_B0.js",
       "resources/js/app.tsx"
     ]
   },
-  "_GameThumbnail-kPlUBD5d.js": {
-    "file": "assets/GameThumbnail-kPlUBD5d.js",
+  "_GameThumbnail-Pueb_m85.js": {
+    "file": "assets/GameThumbnail-Pueb_m85.js",
     "name": "GameThumbnail",
     "imports": [
+      "_LanguageSwitch-B0G8wy0X.js",
       "resources/js/app.tsx"
     ]
   },
-  "_PlayButton-Wago4FrK.js": {
-    "file": "assets/PlayButton-Wago4FrK.js",
-    "name": "PlayButton",
+  "_LanguageSwitch-B0G8wy0X.js": {
+    "file": "assets/LanguageSwitch-B0G8wy0X.js",
+    "name": "LanguageSwitch",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_TextInput-B2EYqEPB.js": {
-    "file": "assets/TextInput-B2EYqEPB.js",
+  "_PlayButton-DGdBep3s.js": {
+    "file": "assets/PlayButton-DGdBep3s.js",
+    "name": "PlayButton",
+    "imports": [
+      "resources/js/app.tsx",
+      "_LanguageSwitch-B0G8wy0X.js"
+    ]
+  },
+  "_TextInput-Df57pNCn.js": {
+    "file": "assets/TextInput-Df57pNCn.js",
     "name": "TextInput",
     "imports": [
       "resources/js/app.tsx"
@@ -58,119 +70,140 @@
     "name": "thumbnailCapture"
   },
   "resources/js/Pages/Admin/Categories/Create.tsx": {
-    "file": "assets/Create-DcJCpELl.js",
+    "file": "assets/Create-6BL1qz0I.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Categories/Create.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_CategoryForm-BE9d9Cdg.js",
-      "_ArcadeLayout-D8rOedMQ.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_CategoryForm-i-OqjoRH.js",
+      "_ArcadeLayout-Do8jLRtL.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/Pages/Admin/Categories/Edit.tsx": {
-    "file": "assets/Edit-gwrjLQMf.js",
+    "file": "assets/Edit-CCyxj7_e.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Categories/Edit.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_CategoryForm-BE9d9Cdg.js",
-      "_ArcadeLayout-D8rOedMQ.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_CategoryForm-i-OqjoRH.js",
+      "_ArcadeLayout-Do8jLRtL.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/Pages/Admin/Categories/Index.tsx": {
-    "file": "assets/Index-mHmB22Oy.js",
+    "file": "assets/Index-vxSU6OLb.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Categories/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_ArcadeLayout-D8rOedMQ.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_ArcadeLayout-Do8jLRtL.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/Pages/Admin/Games/Create.tsx": {
-    "file": "assets/Create-CrtzwmN8.js",
+    "file": "assets/Create-CRoGN-Or.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Games/Create.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_GameForm-Dn2UvInf.js",
-      "_ArcadeLayout-D8rOedMQ.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_GameForm-KdnP2DQq.js",
+      "_ArcadeLayout-Do8jLRtL.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/Pages/Admin/Games/Edit.tsx": {
-    "file": "assets/Edit-BXq0DCxJ.js",
+    "file": "assets/Edit-ByBQ34WO.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Games/Edit.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_GameForm-Dn2UvInf.js",
-      "_ArcadeLayout-D8rOedMQ.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_GameForm-KdnP2DQq.js",
+      "_ArcadeLayout-Do8jLRtL.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/Pages/Admin/Games/Index.tsx": {
-    "file": "assets/Index-Cl1rm4Nn.js",
+    "file": "assets/Index-CygkD9x7.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Games/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_PlayButton-Wago4FrK.js",
-      "_GameThumbnail-kPlUBD5d.js",
-      "_ArcadeLayout-D8rOedMQ.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_PlayButton-DGdBep3s.js",
+      "_GameThumbnail-Pueb_m85.js",
+      "_ArcadeLayout-Do8jLRtL.js",
       "resources/js/app.tsx",
       "_thumbnailCapture-_cC_d_B0.js"
     ]
   },
   "resources/js/Pages/Auth/Login.tsx": {
-    "file": "assets/Login-CP_D_8yo.js",
+    "file": "assets/Login-flZ5ITDR.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_Checkbox-iPRllTHk.js",
-      "_TextInput-B2EYqEPB.js",
-      "_ArcadeLayout-D8rOedMQ.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_Checkbox-Bt9WOU7I.js",
+      "_TextInput-Df57pNCn.js",
+      "_ArcadeLayout-Do8jLRtL.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Error.tsx": {
+    "file": "assets/Error-Cq4XNpGo.js",
+    "name": "Error",
+    "src": "resources/js/Pages/Error.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ArcadeLayout-Do8jLRtL.js",
+      "_LanguageSwitch-B0G8wy0X.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/Pages/Games/Index.tsx": {
-    "file": "assets/Index-BOAGBP-6.js",
+    "file": "assets/Index-C2FmvzfT.js",
     "name": "Index",
     "src": "resources/js/Pages/Games/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_PlayButton-Wago4FrK.js",
-      "_GameThumbnail-kPlUBD5d.js",
-      "_ArcadeLayout-D8rOedMQ.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_PlayButton-DGdBep3s.js",
+      "_GameThumbnail-Pueb_m85.js",
+      "_ArcadeLayout-Do8jLRtL.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/Pages/Games/Play.tsx": {
-    "file": "assets/Play-uurCGkG4.js",
+    "file": "assets/Play-D777kA9m.js",
     "name": "Play",
     "src": "resources/js/Pages/Games/Play.tsx",
     "isDynamicEntry": true,
     "imports": [
+      "_LanguageSwitch-B0G8wy0X.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/Pages/Games/Show.tsx": {
-    "file": "assets/Show-BheesLpZ.js",
+    "file": "assets/Show-CWQVp90q.js",
     "name": "Show",
     "src": "resources/js/Pages/Games/Show.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_PlayButton-Wago4FrK.js",
-      "_GameThumbnail-kPlUBD5d.js",
-      "_ArcadeLayout-D8rOedMQ.js",
+      "_LanguageSwitch-B0G8wy0X.js",
+      "_PlayButton-DGdBep3s.js",
+      "_GameThumbnail-Pueb_m85.js",
+      "_ArcadeLayout-Do8jLRtL.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-VP6zwjV-.js",
+    "file": "assets/app-C3lRq9Jh.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
@@ -182,12 +215,13 @@
       "resources/js/Pages/Admin/Games/Edit.tsx",
       "resources/js/Pages/Admin/Games/Index.tsx",
       "resources/js/Pages/Auth/Login.tsx",
+      "resources/js/Pages/Error.tsx",
       "resources/js/Pages/Games/Index.tsx",
       "resources/js/Pages/Games/Play.tsx",
       "resources/js/Pages/Games/Show.tsx"
     ],
     "css": [
-      "assets/app-BxwYRxsj.css"
+      "assets/app-ZAigRgmC.css"
     ]
   }
 }

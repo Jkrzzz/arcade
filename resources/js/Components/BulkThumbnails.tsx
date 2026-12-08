@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import { captureGameplay, loadGame } from '@/lib/thumbnailCapture';
 import { Game } from '@/types';
 import { router } from '@inertiajs/react';
@@ -36,6 +37,7 @@ export default function BulkThumbnails({
     const [running, setRunning] = useState(false);
     const [finished, setFinished] = useState(false);
     const [rows, setRows] = useState<Row[]>([]);
+    const { t } = useTrans();
 
     const queue = games.filter((g) => !onlyMissing || !g.thumbnail_url);
 
@@ -50,12 +52,12 @@ export default function BulkThumbnails({
                 headers: { Accept: 'text/plain' },
             });
             if (!source.ok) {
-                throw new Error('could not load the game');
+                throw new Error(t('could not load the game'));
             }
             await loadGame(frame, await source.text());
             const result = await captureGameplay(frame);
             if ('error' in result) {
-                update(game.id, { status: 'skipped', note: REASONS[result.error] });
+                update(game.id, { status: 'skipped', note: t(REASONS[result.error]) });
                 return;
             }
             const form = new FormData();
@@ -71,11 +73,11 @@ export default function BulkThumbnails({
                 },
             });
             if (!saved.ok) {
-                throw new Error('save failed (' + saved.status + ')');
+                throw new Error(t('save failed (:status)', { status: saved.status }));
             }
             update(game.id, { status: 'done' });
         } catch (e) {
-            update(game.id, { status: 'skipped', note: e instanceof Error ? e.message : 'error' });
+            update(game.id, { status: 'skipped', note: e instanceof Error ? e.message : t('error') });
         }
     }
 
@@ -113,12 +115,10 @@ export default function BulkThumbnails({
                 className="pixel-box flex max-h-full w-full max-w-2xl flex-col overflow-hidden p-5"
             >
                 <h2 id="bulk-title" className="font-pixel text-sm text-nes-yellow">
-                    AUTO THUMBNAILS
+                    {t('AUTO THUMBNAILS')}
                 </h2>
                 <p className="mt-3 text-sm text-nes-muted">
-                    Each game is started in the preview below, plays for about
-                    3 seconds and is snapshotted. Keep this window open and
-                    visible until it finishes (about 4 seconds per game).
+                    {t('Each game is started in the preview below, plays for about 3 seconds and is snapshotted. Keep this window open and visible until it finishes (about 4 seconds per game).')}
                 </p>
 
                 {!running && !finished && (
@@ -129,7 +129,7 @@ export default function BulkThumbnails({
                                 checked={onlyMissing}
                                 onChange={() => setOnlyMissing(true)}
                             />
-                            Only games without a thumbnail ({games.filter((g) => !g.thumbnail_url).length})
+                            {t('Only games without a thumbnail (:count)', { count: games.filter((g) => !g.thumbnail_url).length })}
                         </label>
                         <label className="flex items-center gap-2">
                             <input
@@ -137,7 +137,7 @@ export default function BulkThumbnails({
                                 checked={!onlyMissing}
                                 onChange={() => setOnlyMissing(false)}
                             />
-                            All games, replace existing thumbnails ({games.length})
+                            {t('All games, replace existing thumbnails (:count)', { count: games.length })}
                         </label>
                     </div>
                 )}
@@ -147,7 +147,7 @@ export default function BulkThumbnails({
                         ref={frameRef}
                         sandbox="allow-scripts"
                         referrerPolicy="no-referrer"
-                        title="Game preview for thumbnails"
+                        title={t('Game preview for thumbnails')}
                         className="h-full w-full"
                     />
                 </div>
@@ -155,7 +155,7 @@ export default function BulkThumbnails({
                 {rows.length > 0 && (
                     <>
                         <p className="mt-3 font-pixel text-[10px] text-nes-text">
-                            {handled}/{rows.length} DONE
+                            {t(':done/:total DONE', { done: handled, total: rows.length })}
                             {current ? ' · ' + current.title.toUpperCase() : ''}
                         </p>
                         <div className="mt-2 h-2 w-full bg-nes-bg">
@@ -179,7 +179,7 @@ export default function BulkThumbnails({
                                                     : 'text-nes-muted'
                                         }
                                     >
-                                        {r.status === 'done' ? '✔ saved' : r.status === 'skipped' ? '✖ ' + (r.note ?? 'skipped') : r.status === 'working' ? 'capturing…' : 'waiting'}
+                                        {r.status === 'done' ? '✔ ' + t('saved') : r.status === 'skipped' ? '✖ ' + (r.note ?? t('skipped')) : r.status === 'working' ? t('capturing…') : t('waiting')}
                                     </span>
                                 </li>
                             ))}
@@ -189,7 +189,7 @@ export default function BulkThumbnails({
 
                 {finished && (
                     <p className="mt-3 text-sm text-nes-green">
-                        Finished: {done} thumbnail(s) saved.
+                        {t('Finished: :count thumbnail(s) saved.', { count: done })}
                     </p>
                 )}
 
@@ -200,12 +200,12 @@ export default function BulkThumbnails({
                             className="btn-danger"
                             onClick={() => { stopRef.current = true; }}
                         >
-                            Stop after this game
+                            {t('Stop after this game')}
                         </button>
                     ) : (
                         <>
                             <button type="button" className="btn-ghost" onClick={onClose}>
-                                Close
+                                {t('Close')}
                             </button>
                             {!finished && (
                                 <button
@@ -214,7 +214,7 @@ export default function BulkThumbnails({
                                     disabled={!queue.length}
                                     onClick={start}
                                 >
-                                    ▶ Start ({queue.length})
+                                    ▶ {t('Start (:count)', { count: queue.length })}
                                 </button>
                             )}
                         </>

@@ -88,8 +88,20 @@
     ctx.fillRect(x + w - 1, y, 1, h);
   }
 
+  // Text the pixel font can't draw (Japanese, etc.) uses a system font:
+  // 10 px at scale 1, 8 px per scale above that, centred on the 5-pixel line.
+  const WIDE_FONT = '"Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","MS Gothic","Noto Sans JP",sans-serif';
+  const isWide = (str) => /[^\x00-\x7f]/.test(str);
+  const wideSize = (scale) => (scale === 1 ? 10 : scale * 8);
+
   function textWidth(str, scale) {
-    return String(str).length * 4 * (scale || 1) - (scale || 1);
+    str = String(str);
+    scale = scale || 1;
+    if (isWide(str)) {
+      ctx.font = 'bold ' + wideSize(scale) + 'px ' + WIDE_FONT;
+      return Math.ceil(Number(ctx.measureText(str).width)) || 0;
+    }
+    return str.length * 4 * scale - scale;
   }
 
   function text(str, x, y, color, scale, align) {
@@ -99,6 +111,12 @@
     if (align === 'center') { x -= Math.floor(width / 2); } else if (align === 'right') { x -= width; }
     x = Math.round(x); y = Math.round(y);
     ctx.fillStyle = color || C.white;
+    if (isWide(str)) {
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      ctx.fillText(str, x, y - Math.round((wideSize(scale) - 5 * scale) / 2));
+      return;
+    }
     for (let i = 0; i < str.length; i++) {
       const glyph = FONT[str[i]];
       if (!glyph) { continue; }
@@ -359,6 +377,10 @@
   window.addEventListener('keyup', (e) => { delete keysDown[e.code]; });
   window.addEventListener('blur', () => { for (const k in keysDown) { delete keysDown[k]; } });
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  }
+
   function buildPad(config) {
     const p = Object.assign({ dpad: 'all', a: 'A', b: false }, config.pad || {});
     padMode = p.dpad;
@@ -374,8 +396,8 @@
     html += '<div class="meta"><b class="small" data-btn="start" data-show="start">START</b>'
       + '<b class="small" data-btn="mute">SOUND</b></div>';
     html += '<div class="btns">'
-      + (p.b ? '<b class="btn" data-btn="b" data-show="b">' + p.b + '</b>' : '')
-      + (p.a ? '<b class="btn" data-btn="a" data-show="a">' + p.a + '</b>' : '')
+      + (p.b ? '<b class="btn" data-btn="b" data-show="b">' + escapeHtml(tr(p.b)) + '</b>' : '')
+      + (p.a ? '<b class="btn" data-btn="a" data-show="a">' + escapeHtml(tr(p.a)) + '</b>' : '')
       + '</div>';
     padEl.innerHTML = html;
     padButtons = Array.from(padEl.querySelectorAll('[data-show]'));
@@ -444,6 +466,110 @@
   document.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // ------------------------------------------------------------------
+  // Language. The arcade's play page opens the game as ...#lang=ja or
+  // #lang=en and changes the hash when the visitor switches language, so
+  // the game follows without reloading. Japanese is the default.
+  //
+  // Texts are English in the game code. In Japanese, tr() looks them up:
+  // engine phrases below + config.ja (the game's own phrases). A key may
+  // hold {placeholders}: 'BONUS +{n}' matches 'BONUS +500'; each matched
+  // part is translated too when it can be. A game can also override the
+  // engine texts with config.texts(lang).
+  // ------------------------------------------------------------------
+  const META = window.ARCADE_META || {};
+  let lang = langFromHash() || 'ja';
+  const missing = new Set(); // English texts without a Japanese version (tests)
+
+  function langFromHash() {
+    try {
+      const m = /(?:^#|[#&])lang=(ja|en)\b/.exec(window.location.hash || '');
+      return m ? m[1] : null;
+    } catch (e) { return null; }
+  }
+
+  const TEXTS = {
+    pushStart: 'PUSH START', tapStart: 'TAP START', best: 'BEST ', score: 'SCORE ',
+    paused: 'PAUSED', tapGoOn: 'TAP TO GO ON', gameOver: 'GAME OVER', tapAgain: 'TAP TO PLAY AGAIN',
+    level: 'LEVEL ', ready: 'READY!', getReady: 'GET READY',
+    moveAll: 'ARROWS/WASD: MOVE', moveH: 'LEFT/RIGHT OR A/D: MOVE', moveV: 'UP/DOWN OR W/S: MOVE',
+    keyA: 'Z/SPACE: ', keyB: 'X: ', pauseKeys: 'ENTER: PAUSE  M: SOUND',
+  };
+  const TEXTS_JA = {
+    pushStart: 'START をおしてね', tapStart: 'タップでスタート', best: 'ベスト ', score: 'スコア ',
+    paused: 'ポーズ', tapGoOn: 'タップでつづける', gameOver: 'ゲームオーバー', tapAgain: 'タップでもういちど',
+    level: 'レベル ', ready: 'じゅんびOK!', getReady: 'つぎへ!',
+    moveAll: '矢印/WASD: いどう', moveH: '左右/A・D: いどう', moveV: '上下/W・S: いどう',
+    keyA: 'Z/スペース: ', keyB: 'X: ', pauseKeys: 'ENTER: ポーズ  M: サウンド',
+  };
+
+  // Phrases many games share (button labels and messages)
+  const PHRASES_JA = {
+    'YOU WIN!': 'かち!', 'ALL CLEAR!': 'オールクリア!', 'STAGE CLEAR': 'ステージクリア', 'STAGE CLEAR +{n}': 'ステージクリア +{n}',
+    'BONUS +{n}': 'ボーナス +{n}', 'TIME BONUS +{n}': 'タイムボーナス +{n}', 'TIME UP': 'タイムアップ', 'FASTER!': 'スピードアップ!',
+    'LIVES LEFT {n}': 'のこり {n}', 'OUCH!': 'いたっ!', 'CRASH!': 'クラッシュ!', 'CRASHED!': 'クラッシュ!',
+    'SMARTER COMPUTER': 'コンピューターが強くなった', 'SOLVED IN {n} MOVES': '{n}手でクリア',
+    FIRE: 'うつ', JUMP: 'ジャンプ', DROP: 'おとす', TURN: 'まわす', UP: 'のぼる', STOP: 'ストップ', OPEN: 'ひらく',
+    FLAG: 'はた', PLACE: 'おく', MARK: 'マーク', FLIP: 'めくる', BOMB: 'ばくだん', GO: 'スタート', UNDO: 'もどす',
+    RESET: 'やりなおし', GAS: 'アクセル', BRAKE: 'ブレーキ', WARP: 'ワープ', SWING: 'うつ', BONK: 'たたく', DASH: 'ダッシュ',
+  };
+
+  let phrases = null; // exact phrases, then the ones with {placeholders}
+  function compilePhrases() {
+    const all = Object.assign({}, PHRASES_JA, (cfg && cfg.ja) || {});
+    const patterns = [];
+    for (const key in all) {
+      if (key.indexOf('{') < 0) { continue; }
+      const names = [];
+      const source = key.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\w+)\}/g, (m, name) => { names.push(name); return '(.+?)'; });
+      patterns.push({ re: new RegExp('^' + source + '$'), names, out: all[key] });
+    }
+    phrases = { all, patterns };
+  }
+
+  /** The text in the current language (English stays as it is). */
+  function tr(str) {
+    if (lang !== 'ja' || typeof str !== 'string' || str === '') { return str; }
+    if (!phrases) { compilePhrases(); }
+    if (Object.prototype.hasOwnProperty.call(phrases.all, str) && str.indexOf('{') < 0) { return phrases.all[str]; }
+    for (const p of phrases.patterns) {
+      const m = p.re.exec(str);
+      if (m) {
+        let out = p.out;
+        p.names.forEach((name, i) => { out = out.split('{' + name + '}').join(trPart(m[i + 1])); });
+        return out;
+      }
+    }
+    // (text that already holds Japanese, e.g. from config.texts, is fine)
+    if (/[A-Z]{2}/.test(str) && !/[^\x00-\x7f]/.test(str)) { missing.add(str); }
+    return str;
+  }
+
+  /** A matched part: a number stays, words are translated when possible. */
+  function trPart(part) {
+    if (!/[A-Z]{2}/.test(part)) { return part; }
+    if (!phrases) { compilePhrases(); }
+    return Object.prototype.hasOwnProperty.call(phrases.all, part) ? phrases.all[part] : tr(part);
+  }
+
+  function T(key) {
+    const own = cfg && cfg.texts ? cfg.texts(lang) : null;
+    if (own && own[key] !== undefined) { return own[key]; }
+    return lang === 'ja' && TEXTS_JA[key] !== undefined ? TEXTS_JA[key] : TEXTS[key];
+  }
+
+  /** Switch language (also from inside a game, e.g. Ember Keeper's B button). */
+  function setLang(value) {
+    if ((value !== 'ja' && value !== 'en') || value === lang) { return; }
+    lang = value;
+    if (cfg) { buildPad(cfg); refreshHint(); }
+  }
+
+  window.addEventListener('hashchange', () => { const l = langFromHash(); if (l) { setLang(l); } });
+  window.addEventListener('message', (e) => {
+    if (e.source === window.parent && e.data && e.data.arcade === 'lang') { setLang(e.data.lang); }
+  });
+
+  // ------------------------------------------------------------------
   // Game flow: title -> play (levels, banners) <-> pause -> over
   // ------------------------------------------------------------------
   let cfg = null;
@@ -465,8 +591,8 @@
   }
 
   function banner(title, sub, frames) {
-    bannerText = title;
-    bannerSub = sub || '';
+    bannerText = tr(title);
+    bannerSub = tr(sub || '');
     bannerTime = frames || 90;
   }
 
@@ -476,7 +602,7 @@
     if (cfg.startLevel) { cfg.startLevel(g); }
     state = 'play';
     overText = '';
-    if (cfg.startBanner !== false) { banner('LEVEL 1', cfg.readyText || 'READY!', 75); }
+    if (cfg.startBanner !== false) { banner(T('level') + '1', cfg.readyText || T('ready'), 75); }
     sfx('select');
   }
 
@@ -484,7 +610,7 @@
   function over(message, won) {
     if (state !== 'play') { return; }
     state = 'over';
-    overText = message || 'GAME OVER';
+    overText = tr(message || T('gameOver'));
     overWon = !!won;
     overTime = 0;
     if (g.score > best) { best = g.score; saveBest(); }
@@ -495,7 +621,7 @@
   function levelUp(sub) {
     g.level++;
     if (cfg.startLevel) { cfg.startLevel(g); }
-    banner('LEVEL ' + g.level, sub || 'GET READY', 100);
+    banner(T('level') + g.level, sub || T('getReady'), 100);
     sfx('level');
   }
 
@@ -503,6 +629,7 @@
     readInput();
     clock++;
     if (state === 'title') {
+      if (cfg.titleInput) { cfg.titleInput(input); }
       if (input.press.start || input.press.a) { newGame(); }
       return;
     }
@@ -532,28 +659,31 @@
   }
 
   function keyboardHelp() {
-    const move = { all: 'ARROWS/WASD: MOVE', h: 'LEFT/RIGHT OR A/D: MOVE', v: 'UP/DOWN OR W/S: MOVE' };
+    const move = { all: T('moveAll'), h: T('moveH'), v: T('moveV') };
     const p = Object.assign({ dpad: 'all', a: 'A', b: false }, cfg.pad || {});
     const lines = [];
     if (p.dpad) { lines.push(move[p.dpad]); }
     let keys = '';
-    if (p.a) { keys += 'Z/SPACE: ' + p.a; }
-    if (p.b) { keys += '  X: ' + p.b; }
+    if (p.a) { keys += T('keyA') + (T('btnA') || tr(p.a)); }
+    if (p.b) { keys += '  ' + T('keyB') + (T('btnB') || tr(p.b)); }
     if (keys) { lines.push(keys); }
-    lines.push('ENTER: PAUSE  M: SOUND');
+    lines.push(T('pauseKeys'));
     return lines;
   }
 
   function drawTitle() {
     clear(cfg.titleColor || C.navy);
     if (cfg.drawTitle) { cfg.drawTitle(D, clock); }
-    const title = cfg.title.toUpperCase();
+    const title = (T('title') || (lang === 'ja' && META.title_ja) || cfg.title).toUpperCase();
     const scale = textWidth(title, 3) <= 244 ? 3 : 2;
     textS(title, W / 2, 46, C.yellow, scale, 'center');
-    if (blink(30)) { textS(IS_TOUCH ? 'TAP START' : 'PUSH START', W / 2, 120, C.white, 1, 'center'); }
-    text('BEST ' + best, W / 2, 136, C.lgray, 1, 'center');
-    const lines = (cfg.help || []).concat(IS_TOUCH ? [] : keyboardHelp());
-    lines.forEach((l, i) => textS(l, W / 2, 166 + i * 9, C.lgray, 1, 'center'));
+    if (blink(30)) { textS(IS_TOUCH ? T('tapStart') : T('pushStart'), W / 2, 120, C.white, 1, 'center'); }
+    text(T('best') + best, W / 2, 136, C.lgray, 1, 'center');
+    const help = typeof cfg.help === 'function' ? cfg.help() : cfg.help;
+    const lines = (help || []).map(tr).concat(IS_TOUCH ? [] : keyboardHelp());
+    const gap = lines.some(isWide) ? 11 : 9;
+    const top = Math.min(166, 236 - lines.length * gap);
+    lines.forEach((l, i) => textS(l, W / 2, top + i * gap, C.lgray, 1, 'center'));
   }
 
   function render() {
@@ -568,15 +698,15 @@
     }
     if (state === 'pause') {
       overlay(0.6);
-      textS('PAUSED', W / 2, 100, C.yellow, 2, 'center');
-      if (blink(30)) { textS(IS_TOUCH ? 'TAP TO GO ON' : 'PUSH START', W / 2, 124, C.white, 1, 'center'); }
+      textS(T('paused'), W / 2, 100, C.yellow, 2, 'center');
+      if (blink(30)) { textS(IS_TOUCH ? T('tapGoOn') : T('pushStart'), W / 2, 124, C.white, 1, 'center'); }
     }
     if (state === 'over') {
       overlay(0.65);
       textS(overText, W / 2, 84, overWon ? C.lgreen : C.red, 2, 'center');
-      textS('SCORE ' + g.score, W / 2, 112, C.white, 1, 'center');
-      textS('BEST ' + best, W / 2, 124, C.lgray, 1, 'center');
-      if (overTime > 45 && blink(30)) { textS(IS_TOUCH ? 'TAP TO PLAY AGAIN' : 'PUSH START', W / 2, 148, C.white, 1, 'center'); }
+      textS(T('score') + g.score, W / 2, 112, C.white, 1, 'center');
+      textS(T('best') + best, W / 2, 124, C.lgray, 1, 'center');
+      if (overTime > 45 && blink(30)) { textS(IS_TOUCH ? T('tapAgain') : T('pushStart'), W / 2, 148, C.white, 1, 'center'); }
     }
   }
 
@@ -610,15 +740,22 @@
     storageKey = 'arcade_best_' + config.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     loadBest();
     buildPad(config);
-    if (hintEl) { hintEl.textContent = keyboardHelp().concat(config.help || []).join('  |  '); }
+    refreshHint();
     window.requestAnimationFrame(frame);
   }
 
+  // The line of help under the screen (call again after a language change)
+  function refreshHint() {
+    if (!hintEl || !cfg) { return; }
+    const help = typeof cfg.help === 'function' ? cfg.help() : cfg.help;
+    hintEl.textContent = keyboardHelp().concat((help || []).map(tr)).join('  |  ');
+  }
+
   window.Arcade = {
-    run, W, H, C, D, sfx, tone, noise, buzz, over, levelUp, banner,
+    run, refreshHint, tr, setLang, lang: () => lang, W, H, C, D, sfx, tone, noise, buzz, over, levelUp, banner,
     shake: (frames) => { shakeTime = frames; },
     rnd, irnd, pick, clamp, dist, hit, shuffle,
     touch: IS_TOUCH,
-    debug: () => ({ state, g, bannerTime, config: cfg }),
+    debug: () => ({ state, g, bannerTime, config: cfg, lang, missing: Array.from(missing) }),
   };
 })();

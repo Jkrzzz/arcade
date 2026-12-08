@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import {
     captureFrom,
     captureGameplay,
@@ -44,6 +45,7 @@ export default function ThumbnailCapture({
     const onCaptureRef = useRef(onCapture);
     const autoCaptureRef = useRef(autoCapture);
     const [status, setStatus] = useState<Status>('loading');
+    const { t } = useTrans();
 
     onCaptureRef.current = onCapture;
     autoCaptureRef.current = autoCapture;
@@ -102,7 +104,7 @@ export default function ThumbnailCapture({
                     ref={frameRef}
                     sandbox="allow-scripts"
                     referrerPolicy="no-referrer"
-                    title="Game preview for thumbnail capture"
+                    title={t('Game preview for thumbnail capture')}
                     className="h-full w-full"
                 />
             </div>
@@ -114,7 +116,7 @@ export default function ThumbnailCapture({
                     className="btn-blue"
                     disabled={status === 'loading' || status === 'capturing'}
                 >
-                    📸 Capture now
+                    📸 {t('Capture now')}
                 </button>
                 <p
                     className={
@@ -127,7 +129,7 @@ export default function ThumbnailCapture({
                     }
                     role="status"
                 >
-                    {STATUS_TEXT[status]}
+                    {t(STATUS_TEXT[status])}
                 </p>
             </div>
         </div>

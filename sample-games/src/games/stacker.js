@@ -1,5 +1,7 @@
 /* @title Stacker
+ * @title_ja スタッカー
  * @description Stop the sliding blocks right on top of the tower. Anything that hangs over falls off. Reach the top to win the level.
+ * @description_ja 動くブロックをタワーの上でぴったり止めよう。はみ出した部分は落ちてしまうよ。てっぺんまで積めばレベルクリア。
  * @categories Arcade, Casual
  */
 (function () {
@@ -13,6 +15,13 @@
   const screenY = (r) => OY + (ROWS - 1 - r) * CELL;
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'A: STOP THE BLOCKS': 'A: ブロックを止める',
+      'STACK UP TO THE TOP': 'てっぺんまで積み上げよう',
+      'MISSED!': 'はずれた!',
+      'FASTER BLOCKS': 'ブロックが速くなるぞ',
+    },
     title: 'Stacker',
     pad: { dpad: false, a: 'STOP' },
     help: ['A: STOP THE BLOCKS', 'STACK UP TO THE TOP'],

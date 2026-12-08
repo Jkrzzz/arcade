@@ -55,8 +55,7 @@ class GameController extends Controller
     public function store(StoreGameRequest $request): RedirectResponse
     {
         $game = Game::create([
-            'title' => $request->validated('title'),
-            'description' => $request->validated('description'),
+            ...self::texts($request->validated()),
             'file_path' => Game::storeGameFile($request->file('file')),
             'thumbnail_path' => $request->hasFile('thumbnail')
                 ? Game::storeThumbnail($request->file('thumbnail'))
@@ -67,7 +66,7 @@ class GameController extends Controller
 
         return redirect()
             ->route('admin.games.index')
-            ->with('success', 'Game uploaded.');
+            ->with('success', __('Game uploaded.'));
     }
 
     /**
@@ -77,6 +76,8 @@ class GameController extends Controller
     {
         return Inertia::render('Admin/Games/Edit', [
             'game' => PublicGameController::present($game),
+            // The form edits both languages, so it gets the stored texts as they are.
+            'texts' => $game->only(['title', 'title_ja', 'description', 'description_ja']),
             'sourceUrl' => route('admin.games.source', $game),
             ...self::limits(),
             'categories' => self::categoryOptions(),
@@ -92,10 +93,7 @@ class GameController extends Controller
     {
         $oldFiles = [];
 
-        $game->fill([
-            'title' => $request->validated('title'),
-            'description' => $request->validated('description'),
-        ]);
+        $game->fill(self::texts($request->validated()));
 
         if ($request->hasFile('file')) {
             $oldFiles[] = $game->file_path;
@@ -119,7 +117,7 @@ class GameController extends Controller
 
         return redirect()
             ->route('admin.games.index')
-            ->with('success', 'Game updated.');
+            ->with('success', __('Game updated.'));
     }
 
     /**
@@ -132,7 +130,7 @@ class GameController extends Controller
 
         return redirect()
             ->route('admin.games.index')
-            ->with('success', 'Game deleted.');
+            ->with('success', __('Game deleted.'));
     }
 
     /**
@@ -185,6 +183,23 @@ class GameController extends Controller
             ->get(['id', 'name', 'slug'])
             ->map(fn (Category $category) => $category->only(['id', 'name', 'slug']))
             ->all();
+    }
+
+    /**
+     * Title and description in both languages from the validated form
+     * (an empty Japanese field is stored as null).
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array{title: string, title_ja: string|null, description: string|null, description_ja: string|null}
+     */
+    private static function texts(array $validated): array
+    {
+        return [
+            'title' => $validated['title'],
+            'title_ja' => $validated['title_ja'] ?? null,
+            'description' => $validated['description'] ?? null,
+            'description_ja' => $validated['description_ja'] ?? null,
+        ];
     }
 
     /**

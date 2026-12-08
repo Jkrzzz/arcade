@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import GameForm, { GameFormData } from '@/Components/GameForm';
 import ArcadeLayout from '@/Layouts/ArcadeLayout';
 import { Category } from '@/types';
@@ -16,10 +17,13 @@ export default function Create({
     maxThumbnailKb: number;
     categories: Category[];
 }) {
+    const { t } = useTrans();
     const { data, setData, post, processing, errors, progress } =
         useForm<GameFormData>({
             title: '',
+            title_ja: '',
             description: '',
+            description_ja: '',
             file: null,
             thumbnail: null,
             remove_thumbnail: false,
@@ -35,9 +39,9 @@ export default function Create({
 
     return (
         <ArcadeLayout>
-            <Head title="Upload game" />
+            <Head title={t('Upload game')} />
 
-            <h1 className="mb-8 font-pixel text-lg">UPLOAD GAME</h1>
+            <h1 className="mb-8 font-pixel text-lg">{t('UPLOAD GAME')}</h1>
 
             <GameForm
                 data={data}
@@ -47,7 +51,7 @@ export default function Create({
                 processing={processing}
                 progress={progress}
                 onSubmit={submit}
-                submitLabel="Upload"
+                submitLabel={t('Upload')}
                 isEdit={false}
                 maxUploadKb={maxUploadKb}
                 maxThumbnailKb={maxThumbnailKb}

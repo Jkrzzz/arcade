@@ -1,5 +1,7 @@
 /* @title Maze Muncher
+ * @title_ja メイズマンチャー
  * @description Munch every dot in a new random maze each level while robots hunt you. Grab a power cell to turn the tables.
+ * @description_ja ロボットに追われながら、毎回ちがう迷路のドットをぜんぶ食べよう。パワーセルを取れば反撃のチャンス！
  * @categories Arcade, Action, Retro
  */
 (function () {
@@ -154,6 +156,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'EAT ALL DOTS': 'ドットをぜんぶ食べよう',
+      'POWER CELL = EAT ROBOTS': 'パワーセルでロボットを食べる',
+      'CAUGHT!': 'つかまった!',
+      'NEW MAZE, FASTER ROBOTS': '新しい迷路 ロボットも速いぞ',
+    },
     title: 'Maze Muncher',
     pad: { dpad: 'all', a: false },
     help: ['EAT ALL DOTS', 'POWER CELL = EAT ROBOTS'],

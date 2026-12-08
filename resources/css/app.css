@@ -42,3 +42,18 @@
             placeholder:text-nes-muted focus:border-nes-blue focus:ring-0;
     }
 }
+
+/*
+ * Japanese: the pixel font's Japanese glyphs (DotGothic16) are much smaller
+ * than Press Start 2P's, so the tiny pixel text is made a bit bigger.
+ * (Outside @layer so Tailwind always keeps it.)
+ */
+:lang(ja) .font-pixel.text-\[9px\],
+:lang(ja) .font-pixel.text-\[10px\],
+:lang(ja) :is(.btn, .btn-primary, .btn-blue, .btn-danger, .btn-ghost) {
+    font-size: 13px;
+}
+
+:lang(ja) .font-pixel.text-xs {
+    font-size: 14px;
+}

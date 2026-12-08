@@ -2,7 +2,7 @@
 
 A small, self-hosted web arcade for **single-file HTML games**. Visitors browse
 games by category and play them in the browser; one admin uploads, edits and
-organises them. It ships with **39 built-in games** (35 arcade games and 4
+organises them. It ships with **40 built-in games** (36 arcade games and 4
 board games against the computer), each one a single HTML file.
 
 Many of the games, and much of the code, were made with AI. Please read
@@ -19,7 +19,7 @@ This project was built with the help of an AI coding assistant
 build, gave the instructions, and chose what to keep; the AI wrote much of
 the actual code:
 
-- **All 39 built-in games** in `sample-games/`: the arcade engine, the board-game shell, the game rules and the computer opponents.
+- **All 40 built-in games** in `sample-games/`: the arcade engine, the board-game shell, the game rules and the computer opponents.
 - **Much of the Laravel / React app**: the play page, uploads, thumbnails, the deployment scripts and the tests.
 
 The site is also *meant* for AI-made games: the admin is expected to upload
@@ -75,6 +75,8 @@ when it's wrong. Nothing here is "finished because the AI wrote it".
   - **Pixel Shogi Mini:** 5×5 minishogi with drops, kanji or simple icons.
   - **Pixel Gomoku:** 15×15 five in a row; play black or white.
   - **Pixel Drop Four:** four in a row with gravity.
+- **Japanese and English:** the site is in Japanese by default; the 日本語 / EN switch in the header changes it (remembered for a year in a cookie, also on error pages). UI texts are English keys in the code, translated in `lang/ja.json`; validation and login messages are in `lang/ja/`. To add a text, write `t('English text')` in React (or `__()` in PHP) and add its Japanese to `lang/ja.json`.
+- **Error pages:** 403, 404, 419, 429, 503 (and 500 when `APP_DEBUG=false`) show an arcade-style page in the visitor's language.
 - **Small server footprint:** SQLite, PHP-FPM `ondemand`, no queue workers. Fits a 1 GB VPS.
 
 ## Tech stack
@@ -138,7 +140,7 @@ ADMIN_PASSWORD=choose-a-password
 Then:
 
 ```bash
-php artisan db:seed             # admin user, categories, the 39 built-in games
+php artisan db:seed             # admin user, categories, the 40 built-in games
 composer run dev                # app + Vite at http://localhost:8000
 ```
 
@@ -153,7 +155,7 @@ Log in at `/login` with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
 ```
 sample-games/
-├── src/engine.js, engine.css       shared engine of the 35 arcade games (256x240 screen, D-pad)
+├── src/engine.js, engine.css       shared engine of the 36 arcade games (256x240 screen, D-pad)
 ├── src/games/<slug>.js             one arcade game each
 ├── src/board/shell.js, shell.css   shared shell of the board games (levels, undo, game over, AI timer)
 ├── src/board/games/<slug>.js       Pixel Chess, Shogi Mini, Gomoku, Drop Four
@@ -170,6 +172,7 @@ php artisan db:seed --class=DefaultGamesSeeder --force   # install / update them
 ```
 
 - Each game file starts with `@title`, `@description` and `@categories` in a comment; the build reads them.
+- **Languages:** an arcade game can translate the engine's own texts with `texts: () => ({ pushStart: ..., gameOver: ... })`; text with Japanese (or any non-ASCII) characters is drawn with a system font. Ember Keeper starts in Japanese and switches to English with B (X key) on the title screen.
 - The build runs the same safety checks as the upload form and a 500 KB limit.
 - **Thumbnails** come from a tiny software canvas: arcade games are played for a few seconds with seeded random input, and board games draw a demo board. Builds are repeatable, so the PNGs only change when a game changes.
 - The **seeder** is safe to run again. It updates existing games by title, and only attaches a built thumbnail when a game has none, so thumbnails you chose are kept.
@@ -231,7 +234,7 @@ FPM and Let's Encrypt.
    touch database/database.sqlite
    mkdir -p storage/app/private/games storage/app/private/thumbnails
    ```
-5. **`.env`:** set `APP_URL=https://example.com` (it must be https and the main domain, because the play page's `frame-ancestors` is built from it), `APP_DOMAIN`, `PLAY_DOMAIN`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Then run:
+5. **`.env`:** set `APP_URL=https://example.com` (it must be https and the main domain, because the play page's `frame-ancestors` is built from it), `APP_DOMAIN`, `PLAY_DOMAIN`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Keep `APP_LOCALE=ja` for a Japanese site (`en` makes English the default). Then run:
    ```bash
    php artisan migrate --force && php artisan db:seed --force
    php artisan config:cache && php artisan route:cache && php artisan view:cache

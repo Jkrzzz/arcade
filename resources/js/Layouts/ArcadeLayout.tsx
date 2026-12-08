@@ -1,12 +1,16 @@
+import { useTrans } from '@/lib/i18n';
+import LanguageSwitch from '@/Components/LanguageSwitch';
 import { Link, usePage } from '@inertiajs/react';
 import { PropsWithChildren } from 'react';
 
 /**
- * Main layout for every page: header with navigation, flash message,
- * page content, and the "made with AI" note in the footer.
+ * Main layout for every page: header with navigation and the 日本語 / EN
+ * switch, flash message, page content, and the "made with AI" note in the
+ * footer.
  */
 export default function ArcadeLayout({ children }: PropsWithChildren) {
     const { auth, flash } = usePage().props;
+    const { t } = useTrans();
 
     return (
         <div className="flex min-h-screen flex-col">
@@ -29,22 +33,22 @@ export default function ArcadeLayout({ children }: PropsWithChildren) {
 
                     <nav className="flex flex-wrap items-center gap-3">
                         <Link href={route('games.index')} className="btn-ghost">
-                            Games
+                            {t('Games')}
                         </Link>
 
-                        {auth.user ? (
+                        {auth?.user ? (
                             <>
                                 <Link
                                     href={route('admin.games.index')}
                                     className="btn-blue"
                                 >
-                                    Admin
+                                    {t('Admin')}
                                 </Link>
                                 <Link
                                     href={route('admin.categories.index')}
                                     className="btn-blue"
                                 >
-                                    Categories
+                                    {t('Categories')}
                                 </Link>
                                 <Link
                                     href={route('logout')}
@@ -52,20 +56,22 @@ export default function ArcadeLayout({ children }: PropsWithChildren) {
                                     as="button"
                                     className="btn-ghost"
                                 >
-                                    Logout
+                                    {t('Logout')}
                                 </Link>
                             </>
                         ) : (
                             <Link href={route('login')} className="btn-ghost">
-                                Login
+                                {t('Login')}
                             </Link>
                         )}
+
+                        <LanguageSwitch />
                     </nav>
                 </div>
             </header>
 
             {/* Flash message after create / update / delete */}
-            {flash.success && (
+            {flash?.success && (
                 <div className="mx-auto mt-6 w-full max-w-5xl px-4">
                     <p className="border-4 border-black bg-nes-green px-4 py-3 font-pixel text-[10px] text-black shadow-pixel">
                         ▶ {flash.success}
@@ -81,7 +87,7 @@ export default function ArcadeLayout({ children }: PropsWithChildren) {
             {/* Footer with the safety note */}
             <footer className="border-t-4 border-black bg-nes-panel">
                 <p className="mx-auto max-w-5xl px-4 py-4 text-center text-xs text-nes-muted">
-                    ⚠ Games are made with AI. Play at your own risk.
+                    ⚠ {t('Games are made with AI. Play at your own risk.')}
                 </p>
             </footer>
         </div>

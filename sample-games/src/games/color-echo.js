@@ -1,5 +1,7 @@
 /* @title Color Echo
+ * @title_ja カラーエコー
  * @description Watch the coloured pads light up, then repeat the pattern with the arrows. One more step every round, and faster every level.
+ * @description_ja 光るパッドの順番をおぼえて、矢印キーで同じようにくり返そう。ラウンドごとに1つ増えて、レベルごとに速くなるよ。
  * @categories Puzzle, Brain Teaser, Casual
  */
 (function () {
@@ -30,6 +32,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'WATCH, THEN REPEAT': '見て、おぼえて',
+      'WITH THE ARROWS': '矢印でくり返そう',
+      'SEQUENCE {n}': '{n}こまでクリア',
+      'FASTER FLASHES': '光るのが速くなるぞ',
+    },
     title: 'Color Echo',
     pad: { dpad: 'all', a: false },
     help: ['WATCH, THEN REPEAT', 'WITH THE ARROWS'],

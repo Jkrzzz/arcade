@@ -1,5 +1,7 @@
 /* @title Star Dodger
+ * @title_ja スタードッジャー
  * @description Fly right through an asteroid belt. Steer up and down with W/S, grab blue orbs for a shield and survive 30 seconds per level.
+ * @description_ja 小惑星帯をつき進め。W/Sで上下に動いて、青いオーブでシールドをはろう。1レベル30秒生きのこればクリア。
  * @categories Action, Arcade
  */
 (function () {
@@ -55,6 +57,11 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'DODGE THE ROCKS': '岩をよけよう',
+      'BLUE ORB = SHIELD': '青いオーブはシールド',
+    },
     title: 'Star Dodger',
     pad: { dpad: 'v', a: false },
     help: ['DODGE THE ROCKS', 'BLUE ORB = SHIELD'],

@@ -1,5 +1,7 @@
 /* @title Sky Raider
+ * @title_ja スカイレイダー
  * @description Vertical shoot-em-up. Blast enemy waves, collect P to power up your guns and defeat a big boss at the end of every level.
+ * @description_ja たてスクロールシューティング。敵をうちおとし、Pを取って武器をパワーアップ。レベルの最後には大きなボスが待っているよ。
  * @categories Shooter, Action, Arcade
  */
 (function () {
@@ -68,6 +70,14 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'HOLD A TO FIRE': 'Aを押しつづけて発射',
+      'GET P TO POWER UP': 'Pでパワーアップ',
+      'WARNING': 'けいこく',
+      'BOSS APPROACHING': 'ボスが来るぞ!',
+      'BOSS DOWN! +{n}': 'ボスげきは! +{n}',
+    },
     title: 'Sky Raider',
     pad: { dpad: 'all', a: 'FIRE' },
     help: ['HOLD A TO FIRE', 'GET P TO POWER UP'],

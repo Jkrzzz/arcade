@@ -1,5 +1,7 @@
 /* @title Slide Puzzle
+ * @title_ja スライドパズル
  * @description Slide the numbered tiles back into order. Starts with 3x3 and grows to a tough 5x5. Fewer moves means more points.
+ * @description_ja 数字のタイルをすべらせて、順番どおりにならべよう。3x3から始まって、難しい5x5まで。少ない手数ほど高得点。
  * @categories Puzzle, Brain Teaser
  */
 (function () {
@@ -27,6 +29,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'ARROWS SLIDE A TILE': '矢印でタイルを',
+      'INTO THE EMPTY SPACE': '空いた場所へすべらせる',
+      'PUT 1, 2, 3... IN ORDER': '1、2、3…の順にならべよう',
+      'ALL SOLVED!': 'ぜんぶクリア!',
+    },
     title: 'Slide Puzzle',
     pad: { dpad: 'all', a: false },
     help: ['ARROWS SLIDE A TILE', 'INTO THE EMPTY SPACE', 'PUT 1, 2, 3... IN ORDER'],

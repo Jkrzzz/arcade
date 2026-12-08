@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import CategoryBadges from '@/Components/CategoryBadges';
 import GameThumbnail from '@/Components/GameThumbnail';
 import PlayButton from '@/Components/PlayButton';
@@ -9,6 +10,7 @@ import { Head, Link } from '@inertiajs/react';
  * Public game detail page with a big Play button.
  */
 export default function Show({ game }: { game: Game }) {
+    const { t } = useTrans();
     return (
         <ArcadeLayout>
             <Head title={game.title} />
@@ -17,7 +19,7 @@ export default function Show({ game }: { game: Game }) {
                 href={route('games.index')}
                 className="mb-6 inline-block font-pixel text-[10px] text-nes-muted hover:text-nes-yellow"
             >
-                ◀ BACK
+                ◀ {t('BACK')}
             </Link>
 
             <article className="pixel-box p-6 sm:p-10">
@@ -33,7 +35,7 @@ export default function Show({ game }: { game: Game }) {
 
                 {game.created_at && (
                     <p className="mt-2 text-xs text-nes-muted">
-                        Added {game.created_at}
+                        {t('Added :date', { date: game.created_at })}
                     </p>
                 )}
 
@@ -44,7 +46,7 @@ export default function Show({ game }: { game: Game }) {
                 />
 
                 <p className="mt-6 whitespace-pre-line break-words text-nes-text">
-                    {game.description || 'No description.'}
+                    {game.description || t('No description.')}
                 </p>
 
                 <div className="mt-8">
@@ -54,7 +56,7 @@ export default function Show({ game }: { game: Game }) {
                         className="text-xs"
                     />
                     <p className="mt-3 text-xs text-nes-muted">
-                        Tip: FULL gives a bigger screen, ◀ HOME brings you back.
+                        {t('Tip: FULL gives a bigger screen, ◀ HOME brings you back.')}
                     </p>
                 </div>
             </article>

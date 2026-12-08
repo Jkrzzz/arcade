@@ -1,5 +1,7 @@
 /* @title Bomb Maze
+ * @title_ja ボムメイズ
  * @description Drop bombs to blast crates and trap the blob monsters. Find power-ups for more bombs and bigger blasts, then take the exit.
+ * @description_ja ばくだんで木箱をこわして、ブロブモンスターをやっつけよう。パワーアップでばくだんを増やし、爆風を大きくしたら出口へ！
  * @categories Action, Strategy, Puzzle
  */
 (function () {
@@ -99,6 +101,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'A: DROP A BOMB': 'A: ばくだんをおく',
+      'BEAT ALL BLOBS, FIND THE EXIT': 'ブロブをたおして出口へ',
+      'BOOM!': 'ドカーン!',
+      'MORE BLOBS AHEAD': 'ブロブがふえるぞ',
+    },
     title: 'Bomb Maze',
     pad: { dpad: 'all', a: 'BOMB' },
     help: ['A: DROP A BOMB', 'BEAT ALL BLOBS, FIND THE EXIT'],

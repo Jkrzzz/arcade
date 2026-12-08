@@ -9,12 +9,86 @@
  *  - pixel drawing helpers (pixel disc, 3x5 font)
  *
  * A game calls BoardShell.create({ title, width, height, levels, options,
- *   tools, start, draw, pointer, key, undo, canUndo, animating, thumbnail }).
+ *   tools, start, draw, pointer, key, undo, canUndo, animating, thumbnail, ja }).
+ *
+ * Language: like the arcade engine, the page is opened as ...#lang=ja|en
+ * (Japanese by default) and follows hash changes. All UI text is English
+ * in the code; in Japanese, tr() looks it up in SHELL_JA + game.ja.
+ * Keys may hold {placeholders}: 'Promote {k}' matches 'Promote と'.
  * Drawing must stay on fillRect / fillStyle / globalAlpha / transforms
  * (plus fillText) so the build can render a thumbnail without a browser.
  * ===================================================================== */
 (function () {
   'use strict';
+
+  // ---------------- language -----------------------------------------
+  const META = window.ARCADE_META || {};
+  let lang = langFromHash() || 'ja';
+  let onLangChange = null;
+  const missing = new Set(); // English texts without a Japanese version (tests)
+
+  function langFromHash() {
+    try {
+      const m = /(?:^#|[#&])lang=(ja|en)\b/.exec(window.location.hash || '');
+      return m ? m[1] : null;
+    } catch (e) { return null; }
+  }
+
+  // Texts every board game shares
+  const SHELL_JA = {
+    'New Game': '新しいゲーム', Undo: '待った', 'Choose a level': 'レベルをえらぶ', Start: 'スタート',
+    'Back to game': 'ゲームにもどる', 'View board': '盤面を見る', Cancel: 'キャンセル',
+    'Computer is thinking': 'コンピューターが考え中…', 'YOU WIN!': 'あなたの勝ち!', 'YOU LOSE': 'あなたの負け', DRAW: '引き分け',
+    Beginner: '入門', Easy: 'やさしい', Normal: 'ふつう', Hard: 'むずかしい', Expert: '達人',
+    'Looks 2 moves ahead': '2手先まで読む', 'Looks 3 moves ahead': '3手先まで読む',
+    'Looks 1 move ahead, often careless': '1手先まで読む。よくミスする',
+    'Looks 2 moves ahead, no mistakes': '2手先まで読む。ミスしない',
+    'Looks 4 moves ahead, no mistakes': '4手先まで読む。ミスしない',
+    'The board is full.': '盤がうまりました。', 'The board is full: draw.': '盤がうまりました。引き分けです。',
+    'Check! Your move': '王手! あなたの番です', 'Your move': 'あなたの番です', Checkmate: '詰み',
+    '{reason}: you win!': '{reason}。あなたの勝ち!', '{reason}: computer wins': '{reason}。コンピューターの勝ち',
+    '{reason}: draw': '{reason}。引き分け', '{reason}.': '{reason}。',
+  };
+
+  let phrases = { all: SHELL_JA, patterns: [] };
+  function compilePhrases(extra) {
+    const all = Object.assign({}, SHELL_JA, extra || {});
+    const patterns = [];
+    for (const key in all) {
+      if (key.indexOf('{') < 0) { continue; }
+      const names = [];
+      const source = key.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\w+)\}/g, (m, name) => { names.push(name); return '(.+?)'; });
+      patterns.push({ re: new RegExp('^' + source + '$'), names, out: all[key] });
+    }
+    phrases = { all, patterns };
+  }
+
+  /** The text in the current language (English stays as it is). */
+  function tr(str) {
+    if (lang !== 'ja' || typeof str !== 'string' || str === '') { return str; }
+    if (Object.prototype.hasOwnProperty.call(phrases.all, str) && str.indexOf('{') < 0) { return phrases.all[str]; }
+    for (const p of phrases.patterns) {
+      const m = p.re.exec(str);
+      if (m) {
+        let out = p.out;
+        p.names.forEach((name, i) => { out = out.split('{' + name + '}').join(tr(m[i + 1])); });
+        return out;
+      }
+    }
+    if (/[A-Za-z]{2}/.test(str) && !/[^\x00-\x7f]/.test(str)) { missing.add(str); }
+    return str;
+  }
+
+  function setLang(value) {
+    if ((value !== 'ja' && value !== 'en') || value === lang) { return; }
+    lang = value;
+    if (onLangChange) { onLangChange(); }
+  }
+
+  window.addEventListener('hashchange', () => { const l = langFromHash(); if (l) { setLang(l); } });
+  window.addEventListener('message', (e) => {
+    if (e.source === window.parent && e.data && e.data.arcade === 'lang') { setLang(e.data.lang); }
+  });
 
   const now = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
 
@@ -137,10 +211,14 @@
   function create(game) {
     const W = game.width, H = game.height;
     const app = document.getElementById('app');
+    compilePhrases(game.ja);
+    const displayTitle = () => (lang === 'ja' && META.title_ja) || game.title;
+    const toolLabel = (tool) => tr(typeof tool.label === 'function' ? tool.label() : tool.label);
 
     const top = el('header', 'top');
-    const badge = el('span', 'badge', 'Choose a level');
-    top.append(el('h1', null, game.title), badge);
+    const badge = el('span', 'badge', tr('Choose a level'));
+    const titleEl = el('h1', null, displayTitle());
+    top.append(titleEl, badge);
     const stage = el('div', 'stage');
     const canvas = el('canvas', 'board');
     canvas.width = W;
@@ -153,13 +231,13 @@
     statusEl.setAttribute('aria-live', 'polite');
 
     const bar = el('nav', 'bar');
-    const newBtn = button('New Game', 'btn primary');
-    const undoBtn = button('Undo');
+    const newBtn = button(tr('New Game'), 'btn primary');
+    const undoBtn = button(tr('Undo'));
     bar.append(newBtn, undoBtn);
     const toolButtons = {};
     (game.tools || []).forEach((tool) => {
-      const b = button(tool.label);
-      b.addEventListener('click', () => { tool.onClick(b); invalidate(); });
+      const b = button(toolLabel(tool));
+      b.addEventListener('click', () => { tool.onClick(b); b.textContent = toolLabel(tool); invalidate(); });
       bar.append(b);
       toolButtons[tool.id] = b;
     });
@@ -175,6 +253,8 @@
     let token = 0; // bumped to cancel a pending AI move or game-over screen
     let started = false;
     let layerClosable = false;
+    let redrawLayer = null; // rebuilds the open card (after a language change)
+    let lastStatus = ['', ''];
     let levelIndex = game.defaultLevel === undefined ? 2 : game.defaultLevel;
     const options = {};
     (game.options || []).forEach((o) => { options[o.id] = o.value; });
@@ -215,7 +295,8 @@
 
     // ---------------- status line ---------------------------------------
     function status(message, kind) {
-      statusEl.textContent = message || '';
+      lastStatus = [message, kind];
+      statusEl.textContent = tr(message || '');
       statusEl.className = 'status' + (kind ? ' ' + kind : '');
     }
 
@@ -246,7 +327,8 @@
     }
 
     // ---------------- layers (setup, game over, questions) ----------------
-    function showLayer(card, closable) {
+    function showLayer(card, closable, redraw) {
+      redrawLayer = redraw || null;
       layer.textContent = '';
       layer.append(card);
       layer.hidden = false;
@@ -262,13 +344,13 @@
 
     function openSetup() {
       const card = el('div', 'card');
-      card.append(el('h2', null, game.title));
-      if (game.tagline) { card.append(el('p', null, game.tagline)); }
-      card.append(el('p', 'label', 'Choose a level'));
+      card.append(el('h2', null, displayTitle()));
+      if (game.tagline) { card.append(el('p', null, tr(game.tagline))); }
+      card.append(el('p', 'label', tr('Choose a level')));
       const list = el('div', 'levels');
       const levelButtons = game.levels.map((level, i) => {
         const b = button('', 'btn lvl');
-        b.append(el('b', null, i + 1 + '. ' + level.name), el('small', null, level.info || ''));
+        b.append(el('b', null, i + 1 + '. ' + tr(level.name)), el('small', null, tr(level.info || '')));
         b.addEventListener('click', () => { levelIndex = i; mark(); });
         list.append(b);
         return b;
@@ -279,10 +361,10 @@
 
       (game.options || []).forEach((option) => {
         const box = el('div', 'opt');
-        box.append(el('p', 'label', option.label));
+        box.append(el('p', 'label', tr(option.label)));
         const seg = el('div', 'seg');
         const choiceButtons = option.choices.map((choice) => {
-          const b = button(choice.label);
+          const b = button(tr(choice.label));
           b.addEventListener('click', () => {
             options[option.id] = choice.value;
             choiceButtons.forEach((x, j) => x.classList.toggle('on', option.choices[j].value === choice.value));
@@ -296,26 +378,29 @@
       });
 
       const row = el('div', 'row');
-      const startBtn = button('Start', 'btn primary');
+      const startBtn = button(tr('Start'), 'btn primary');
       startBtn.addEventListener('click', startGame);
       row.append(startBtn);
       if (started) {
-        const back = button('Back to game');
+        const back = button(tr('Back to game'));
         back.addEventListener('click', hideLayer);
         row.append(back);
       }
       card.append(row);
-      showLayer(card, started);
+      showLayer(card, started, openSetup);
     }
 
     function startGame() {
       hideLayer();
       cancel();
       started = true;
-      const level = game.levels[levelIndex];
-      badge.textContent = 'LV' + (levelIndex + 1) + ' ' + level.name;
+      badge.textContent = badgeText();
       game.start(levelIndex, Object.assign({}, options));
       invalidate();
+    }
+
+    function badgeText() {
+      return started ? 'LV' + (levelIndex + 1) + ' ' + tr(game.levels[levelIndex].name) : tr('Choose a level');
     }
 
     /** Game-over screen, shown after `delay` ms (so the final move is seen). */
@@ -323,24 +408,28 @@
       const mine = token;
       setTimeout(() => {
         if (mine !== token) { return; }
-        const card = el('div', 'card');
-        card.append(el('h2', 'big', title));
-        if (detail) { card.append(el('p', null, detail)); }
-        const row = el('div', 'row');
-        const again = button('New Game', 'btn primary');
-        again.addEventListener('click', openSetup);
-        row.append(again);
-        if (game.canUndo()) {
-          const undo = button('Undo');
-          undo.addEventListener('click', doUndo);
-          row.append(undo);
-        }
-        const view = button('View board');
-        view.addEventListener('click', hideLayer);
-        row.append(view);
-        card.append(row);
-        showLayer(card, true);
+        showGameOver(title, detail);
       }, delay === undefined ? 700 : delay);
+    }
+
+    function showGameOver(title, detail) {
+      const card = el('div', 'card');
+      card.append(el('h2', 'big', tr(title)));
+      if (detail) { card.append(el('p', null, tr(detail))); }
+      const row = el('div', 'row');
+      const again = button(tr('New Game'), 'btn primary');
+      again.addEventListener('click', openSetup);
+      row.append(again);
+      if (game.canUndo()) {
+        const undo = button(tr('Undo'));
+        undo.addEventListener('click', doUndo);
+        row.append(undo);
+      }
+      const view = button(tr('View board'));
+      view.addEventListener('click', hideLayer);
+      row.append(view);
+      card.append(row);
+      showLayer(card, true, () => showGameOver(title, detail));
     }
 
     /**
@@ -349,7 +438,7 @@
      */
     function ask(title, choices, done, cancellable) {
       const card = el('div', 'card');
-      card.append(el('h2', null, title));
+      card.append(el('h2', null, tr(title)));
       const box = el('div', 'choices');
       choices.forEach((choice) => {
         const b = button('');
@@ -365,19 +454,19 @@
           choice.icon(cx);
           b.append(c);
         }
-        b.append(el('span', null, choice.label));
+        b.append(el('span', null, tr(choice.label)));
         b.addEventListener('click', () => { hideLayer(); done(choice.value); invalidate(); });
         box.append(b);
       });
       card.append(box);
       if (cancellable) {
         const row = el('div', 'row');
-        const no = button('Cancel');
+        const no = button(tr('Cancel'));
         no.addEventListener('click', () => { hideLayer(); done(null); invalidate(); });
         row.append(no);
         card.append(row);
       }
-      showLayer(card, false);
+      showLayer(card, false, () => ask(title, choices, done, cancellable));
     }
 
     function doUndo() {
@@ -427,6 +516,17 @@
 
     window.addEventListener('resize', fit);
 
+    // Language changed: rewrite every label, and the open card if any
+    onLangChange = () => {
+      titleEl.textContent = displayTitle();
+      badge.textContent = badgeText();
+      newBtn.textContent = tr('New Game');
+      undoBtn.textContent = tr('Undo');
+      (game.tools || []).forEach((tool) => { toolButtons[tool.id].textContent = toolLabel(tool); });
+      status(lastStatus[0], lastStatus[1]);
+      if (!layer.hidden && redrawLayer) { redrawLayer(); }
+    };
+
     const api = {
       status,
       think,
@@ -438,6 +538,7 @@
       isThinking: () => thinking,
       isStarted: () => started,
       tool: (id) => toolButtons[id],
+      tr,
       // used by the build (thumbnail) and the node tests
       renderThumbnail: (target) => game.thumbnail(target),
       drawAt: (target, t) => game.draw(target, t),
@@ -454,7 +555,7 @@
   }
 
   window.BoardShell = {
-    create, history, text, textS, textWidth, disc, ring, frame, irnd, now,
+    create, history, tr, setLang, lang: () => lang, missing: () => Array.from(missing), text, textS, textWidth, disc, ring, frame, irnd, now,
     current: () => current,
   };
 })();

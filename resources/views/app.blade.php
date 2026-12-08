@@ -14,9 +14,9 @@
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link rel="manifest" href="/manifest.json">
 
-        <!-- Fonts: "Press Start 2P" pixel font -->
+        <!-- Fonts: "Press Start 2P" pixel font, "DotGothic16" for its Japanese text -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=press-start-2p:400&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=press-start-2p:400|dotgothic16:400&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         @routes

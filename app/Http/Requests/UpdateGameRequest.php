@@ -26,7 +26,9 @@ class UpdateGameRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:80'],
+            'title_ja' => ['nullable', 'string', 'max:80'],
             'description' => ['nullable', 'string', 'max:300'],
+            'description_ja' => ['nullable', 'string', 'max:300'],
             'file' => ['nullable', ...StoreGameRequest::fileRules()],
             'thumbnail' => ['nullable', ...StoreGameRequest::thumbnailRules()],
             'remove_thumbnail' => ['boolean'],

@@ -1,5 +1,7 @@
 /* @title Target Range
+ * @title_ja クレー射撃
  * @description Clay disc shooting. Move the crosshair and hit the flying discs with only three shots per round. Hit enough of the ten to pass the level.
+ * @description_ja クレー射撃ゲーム。照準を動かして、飛んでくるお皿を撃とう。1ラウンド3発まで。10枚のうち決まった数を当てればレベルクリア。
  * @categories Shooter, Sports, Casual
  */
 (function () {
@@ -27,6 +29,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'MOVE THE SIGHT, A: SHOOT': '照準を動かして A: 撃つ',
+      '3 SHOTS PER ROUND': '1ラウンド3発',
+      'HITS {a}/{b}  BONUS +{c}': '命中 {a}/{b}  ボーナス +{c}',
+      'ONLY {n} HITS': '命中 {n}まいだけ',
+    },
     title: 'Target Range',
     pad: { dpad: 'all', a: 'FIRE' },
     help: ['MOVE THE SIGHT, A: SHOOT', '3 SHOTS PER ROUND'],

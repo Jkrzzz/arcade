@@ -1,5 +1,7 @@
 /* @title Road Hopper
+ * @title_ja ロードホッパー
  * @description Help the chick cross a busy road and a rushing river, then hop into all five nests. Every level gets faster.
+ * @description_ja ヒヨコが車の多い道路と流れの速い川をわたるのを助けよう。5つの巣にぜんぶ入ればクリア。レベルごとに速くなるよ。
  * @categories Arcade, Casual, Retro
  */
 (function () {
@@ -61,6 +63,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'HOP ACROSS, FILL 5 NESTS': 'わたって 巣を5つうめよう',
+      'RIDE THE LOGS': '丸太に乗ろう',
+      'ALL NESTS +1000': '巣がぜんぶうまった +1000',
+    },
     title: 'Road Hopper',
     pad: { dpad: 'all', a: false },
     help: ['HOP ACROSS, FILL 5 NESTS', 'RIDE THE LOGS'],

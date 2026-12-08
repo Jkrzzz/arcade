@@ -32,10 +32,17 @@ export interface Game {
 export type PageProps<
     T extends Record<string, unknown> = Record<string, unknown>,
 > = T & {
-    auth: {
+    /** Missing on the error page when no route matched (no session ran) */
+    auth?: {
         user: User | null;
     };
-    flash: {
+    flash?: {
         success: string | null;
     };
+    /** Current language, e.g. "ja" */
+    locale: string;
+    /** Languages of the 日本語 / EN switch: code => label */
+    locales: Record<string, string>;
+    /** English UI text => text in the current language (empty for English) */
+    translations: Record<string, string>;
 };

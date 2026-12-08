@@ -19,7 +19,7 @@ use RuntimeException;
  * has none yet.
  *
  * Safe to run again: a game whose title already exists gets the newest
- * file and description, and keeps its thumbnail and extra categories.
+ * file, description and Japanese texts, and keeps its thumbnail and extra categories.
  *
  *   php artisan db:seed --class=DefaultGamesSeeder --force
  */
@@ -43,13 +43,13 @@ class DefaultGamesSeeder extends Seeder
             $game = Game::query()->firstWhere('title', $entry['title']);
             if ($game) {
                 $oldPath = $game->file_path;
-                $game->update(['description' => $entry['description'], 'file_path' => $path]);
+                $game->update([...$this->texts($entry), 'file_path' => $path]);
                 Game::deleteStoredFile($oldPath);
                 $updated++;
             } else {
                 $game = Game::create([
                     'title' => $entry['title'],
-                    'description' => $entry['description'],
+                    ...$this->texts($entry),
                     'file_path' => $path,
                 ]);
                 $created++;
@@ -63,6 +63,21 @@ class DefaultGamesSeeder extends Seeder
         }
 
         $this->command?->info("Default games: {$created} added, {$updated} updated.");
+    }
+
+    /**
+     * Description, and the Japanese title and description when the game has them.
+     *
+     * @param  array{description: string, title_ja?: string, description_ja?: string}  $entry
+     * @return array{description: string, title_ja: string|null, description_ja: string|null}
+     */
+    private function texts(array $entry): array
+    {
+        return [
+            'description' => $entry['description'],
+            'title_ja' => $entry['title_ja'] ?? null,
+            'description_ja' => $entry['description_ja'] ?? null,
+        ];
     }
 
     /**

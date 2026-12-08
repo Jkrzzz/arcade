@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\GameController as AdminGameController;
 use App\Http\Controllers\GameController;
+use App\Http\Controllers\LocaleController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -28,6 +29,9 @@ Route::get('/games/{game}/play', [GameController::class, 'play'])
 Route::get('/games/{game}/thumbnail', [GameController::class, 'thumbnail'])
     ->whereNumber('game')
     ->name('games.thumbnail');
+
+// 日本語 / EN switch in the header (remembered in the session)
+Route::post('/locale', LocaleController::class)->name('locale.update');
 
 // Admin pages (only the logged-in admin)
 Route::middleware('auth')

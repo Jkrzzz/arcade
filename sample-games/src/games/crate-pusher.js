@@ -1,5 +1,7 @@
 /* @title Crate Pusher
+ * @title_ja 倉庫番パズル
  * @description Warehouse puzzle. Push every crate onto a target spot. You can only push, never pull, so think before you move! Eight stages.
+ * @description_ja 倉庫のパズル。木箱をぜんぶ目印の上に押そう。押すことはできても引けないので、よく考えて動こう！全8ステージ。
  * @categories Puzzle, Brain Teaser, Strategy
  */
 (function () {
@@ -57,6 +59,11 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'PUSH ALL CRATES ONTO TARGETS': '木箱をぜんぶ目印へ押そう',
+      'A: UNDO  B: RESTART STAGE': 'A: もどす  B: やりなおし',
+    },
     title: 'Crate Pusher',
     pad: { dpad: 'all', a: 'UNDO', b: 'RESET' },
     help: ['PUSH ALL CRATES ONTO TARGETS', 'A: UNDO  B: RESTART STAGE'],

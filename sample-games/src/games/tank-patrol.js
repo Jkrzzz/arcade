@@ -1,5 +1,7 @@
 /* @title Tank Patrol
+ * @title_ja タンクパトロール
  * @description Top-down tank battle. Blast through brick walls, stop every enemy tank and protect your flag at the bottom of the map.
+ * @description_ja 見下ろし型の戦車バトル。レンガのかべをこわし、敵の戦車をぜんぶ止めて、マップの下にある旗を守ろう。
  * @categories Action, Shooter, Strategy
  */
 (function () {
@@ -113,6 +115,13 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'A: FIRE  PROTECT THE FLAG': 'A: 発射  旗を守ろう',
+      'DESTROY ALL ENEMY TANKS': '敵の戦車をぜんぶたおせ',
+      'FLAG LOST': '旗をうばわれた',
+      'AREA SECURED +1000': 'エリア確保 +1000',
+    },
     title: 'Tank Patrol',
     pad: { dpad: 'all', a: 'FIRE' },
     help: ['A: FIRE  PROTECT THE FLAG', 'DESTROY ALL ENEMY TANKS'],

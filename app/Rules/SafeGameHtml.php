@@ -45,12 +45,12 @@ class SafeGameHtml implements ValidationRule
     {
         // <iframe ...>, <object ...>, <embed ...> (any case)
         if (preg_match('/<\s*(iframe|object|embed)\b/i', $html, $match)) {
-            return 'The game must not contain <'.strtolower($match[1]).'> tags.';
+            return __('The game must not contain <:tag> tags.', ['tag' => strtolower($match[1])]);
         }
 
         // src="http..."  href='https...'  src=http...  (any case, any spacing)
         if (preg_match('/\b(src|href)\s*=\s*["\']?\s*https?:\/\//i', $html)) {
-            return 'The game must not load anything from http:// or https:// (src/href). Inline everything.';
+            return __('The game must not load anything from http:// or https:// (src/href). Inline everything.');
         }
 
         return null;

@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import { useMemo } from 'react';
 
 /**
@@ -60,6 +61,7 @@ export default function GameThumbnail({
     src?: string | null;
     className?: string;
 }) {
+    const { t } = useTrans();
     if (src) {
         return (
             <div
@@ -70,7 +72,7 @@ export default function GameThumbnail({
             >
                 <img
                     src={src}
-                    alt={`${title} screenshot`}
+                    alt={t(':title screenshot', { title })}
                     loading="lazy"
                     className="h-full w-full object-cover"
                 />

@@ -14,7 +14,8 @@ export default {
         extend: {
             fontFamily: {
                 // Blocky 8-bit font for headings and buttons
-                pixel: ['"Press Start 2P"', ...defaultTheme.fontFamily.mono],
+                // (Press Start 2P has no Japanese: DotGothic16 draws those glyphs)
+                pixel: ['"Press Start 2P"', '"DotGothic16"', ...defaultTheme.fontFamily.mono],
                 // Readable mono font for body text
                 sans: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
             },

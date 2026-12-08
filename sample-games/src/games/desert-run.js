@@ -1,5 +1,7 @@
 /* @title Desert Run
+ * @title_ja さばくラン
  * @description Endless runner. Jump over cactus, duck under birds and grab coins as the desert speeds up level after level.
+ * @description_ja エンドレスランナー。サボテンをジャンプでこえ、鳥の下をくぐってコインを集めよう。レベルごとにスピードアップ！
  * @categories Action, Casual, Platformer
  */
 (function () {
@@ -32,6 +34,11 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'A OR UP: JUMP (HOLD = HIGHER)': 'Aか上: ジャンプ(長押しで高く)',
+      'DOWN: DUCK UNDER BIRDS': '下: しゃがんで鳥をよける',
+    },
     title: 'Desert Run',
     pad: { dpad: 'v', a: 'JUMP' },
     help: ['A OR UP: JUMP (HOLD = HIGHER)', 'DOWN: DUCK UNDER BIRDS'],

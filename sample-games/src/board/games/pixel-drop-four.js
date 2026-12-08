@@ -1,5 +1,7 @@
 /* @title Pixel Drop Four
+ * @title_ja ピクセル四目ならべ
  * @description Drop red discs into the 7x6 grid and connect four in any direction before the computer does. Five levels, undo, and a computer that looks up to 8 moves ahead.
+ * @description_ja 7x6のわくに赤いディスクを落として、コンピューターより先にどの向きでも4つならべよう。5レベル、待ったあり。コンピューターは最大8手先まで読みます。
  * @categories Strategy, Brain Teaser
  */
 (function () {
@@ -405,6 +407,18 @@
   }
 
   shell = create({
+    // Japanese texts (see shell.js tr())
+    ja: {
+      'Looks 4 moves ahead': '4手先まで読む',
+      'Looks 6 moves ahead, no mistakes': '6手先まで読む。ミスしない',
+      'Looks 8 moves ahead, smart move order': '8手先まで読む。読む順番もかしこい',
+      'You are red and go first. Connect four in any direction!': 'あなたは赤で先手です。どの向きでも4つならべよう！',
+      'Your turn: tap a column': 'あなたの番です: 列をタップ',
+      'You connected four!': '4つならびました！',
+      'The computer connected four.': 'コンピューターが4つならべました。',
+      'Four in a row - well played.': '4つならび。おみごと！',
+      'That column is full.': 'その列はいっぱいです。',
+    },
     title: 'Pixel Drop Four',
     tagline: 'You are red and go first. Connect four in any direction!',
     width: W,

@@ -1,5 +1,7 @@
 /* @title Catch Fruit
+ * @title_ja フルーツキャッチ
  * @description Slide the basket to catch falling fruit, but never the bombs! Golden fruit is worth extra. Fruit falls faster each level.
+ * @description_ja かごを動かして落ちてくるフルーツをキャッチ。でも、ばくだんはダメ！金のフルーツは高得点。レベルごとに落ちるのが速くなるよ。
  * @categories Casual, Arcade
  */
 (function () {
@@ -37,6 +39,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'CATCH FRUIT, DODGE BOMBS': 'フルーツを取って ばくだんをよけよう',
+      'DROPPED FRUIT COSTS A LIFE': 'フルーツを落とすとライフがへる',
+      'FRUIT FALLS FASTER': 'フルーツが速くなるぞ',
+    },
     title: 'Catch Fruit',
     pad: { dpad: 'h', a: false },
     help: ['CATCH FRUIT, DODGE BOMBS', 'DROPPED FRUIT COSTS A LIFE'],

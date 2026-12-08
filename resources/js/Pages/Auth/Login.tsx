@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import Checkbox from '@/Components/Checkbox';
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
@@ -12,6 +13,7 @@ import { FormEventHandler } from 'react';
  * the only account is created by the seeder.
  */
 export default function Login() {
+    const { t } = useTrans();
     const { data, setData, post, processing, errors, reset } = useForm({
         email: '',
         password: '',
@@ -28,15 +30,15 @@ export default function Login() {
 
     return (
         <GuestLayout>
-            <Head title="Admin login" />
+            <Head title={t('Admin login')} />
 
             <h1 className="mb-6 text-center font-pixel text-sm text-nes-yellow">
-                PLAYER 1 LOGIN
+                {t('PLAYER 1 LOGIN')}
             </h1>
 
             <form onSubmit={submit} className="space-y-5">
                 <div>
-                    <InputLabel htmlFor="email" value="Email" />
+                    <InputLabel htmlFor="email" value={t('Email')} />
                     <TextInput
                         id="email"
                         type="email"
@@ -50,7 +52,7 @@ export default function Login() {
                 </div>
 
                 <div>
-                    <InputLabel htmlFor="password" value="Password" />
+                    <InputLabel htmlFor="password" value={t('Password')} />
                     <TextInput
                         id="password"
                         type="password"
@@ -73,11 +75,11 @@ export default function Login() {
                             )
                         }
                     />
-                    <span className="text-sm text-nes-muted">Remember me</span>
+                    <span className="text-sm text-nes-muted">{t('Remember me')}</span>
                 </label>
 
                 <PrimaryButton className="w-full" disabled={processing}>
-                    Log in
+                    {t('Log in')}
                 </PrimaryButton>
             </form>
         </GuestLayout>

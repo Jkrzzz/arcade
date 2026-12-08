@@ -1,3 +1,4 @@
+import { useTrans } from '@/lib/i18n';
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
@@ -23,17 +24,18 @@ export default function CategoryForm({
     onSubmit: FormEventHandler;
     submitLabel: string;
 }) {
+    const { t } = useTrans();
     return (
         <form onSubmit={onSubmit} className="pixel-box max-w-lg space-y-6 p-6">
             <div>
-                <InputLabel htmlFor="name" value="Name" />
+                <InputLabel htmlFor="name" value={t('Name')} />
                 <TextInput
                     id="name"
                     value={name}
                     maxLength={40}
                     required
                     isFocused
-                    placeholder="e.g. Puzzle"
+                    placeholder={t('e.g. Puzzle')}
                     onChange={(e) => onNameChange(e.target.value)}
                 />
                 <InputError message={error} className="mt-2" />
@@ -42,7 +44,7 @@ export default function CategoryForm({
             <div className="flex items-center gap-3">
                 <PrimaryButton disabled={processing}>{submitLabel}</PrimaryButton>
                 <Link href={route('admin.categories.index')} className="btn-ghost">
-                    Cancel
+                    {t('Cancel')}
                 </Link>
             </div>
         </form>

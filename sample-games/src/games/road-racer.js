@@ -1,5 +1,7 @@
 /* @title Road Racer
+ * @title_ja ロードレーサー
  * @description Race against the clock on a busy highway. Weave through traffic and reach each checkpoint before time runs out.
+ * @description_ja 車の多いハイウェイで時間との勝負。車のあいだをすりぬけて、時間内にチェックポイントへたどりつこう。
  * @categories Racing, Action, Arcade
  */
 (function () {
@@ -21,6 +23,12 @@
   }
 
   Arcade.run({
+    // Japanese texts (title screen, banners, messages); see engine.js tr()
+    ja: {
+      'A OR UP: GAS  B OR DOWN: BRAKE': 'Aか上: アクセル  Bか下: ブレーキ',
+      'REACH THE CHECKPOINT IN TIME': '時間内にチェックポイントへ',
+      'CHECKPOINT! TIME +35': 'チェックポイント! +35秒',
+    },
     title: 'Road Racer',
     pad: { dpad: 'all', a: 'GAS', b: 'BRAKE' },
     help: ['A OR UP: GAS  B OR DOWN: BRAKE', 'REACH THE CHECKPOINT IN TIME'],

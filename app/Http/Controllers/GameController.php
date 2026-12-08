@@ -45,7 +45,9 @@ class GameController extends Controller
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $query->where(function (Builder $query) use ($search): void {
                     $query->where('title', 'like', "%{$search}%")
-                        ->orWhere('description', 'like', "%{$search}%");
+                        ->orWhere('title_ja', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%")
+                        ->orWhere('description_ja', 'like', "%{$search}%");
                 });
             })
             ->when($categorySlug !== '', function (Builder $query) use ($categorySlug): void {
@@ -132,6 +134,7 @@ class GameController extends Controller
      * The fields the frontend needs. page_url is our play page (top bar +
      * iframe); play_url is the raw game on the play subdomain, e.g.
      * https://play.example.com/12, loaded inside that iframe. File paths are never sent.
+     * Title and description are in the current language.
      *
      * @return array{id: int, title: string, description: string|null, categories: array<int, array{id: int, name: string, slug: string}>, page_url: string, play_url: string, thumbnail_url: string|null, created_at: string|null}
      */
@@ -139,8 +142,8 @@ class GameController extends Controller
     {
         return [
             'id' => $game->id,
-            'title' => $game->title,
-            'description' => $game->description,
+            'title' => $game->localizedTitle(),
+            'description' => $game->localizedDescription(),
             'categories' => $game->categories
                 ->map(fn (Category $category) => $category->only(['id', 'name', 'slug']))
                 ->values()

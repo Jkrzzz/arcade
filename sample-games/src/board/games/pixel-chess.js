@@ -1,5 +1,7 @@
 /* @title Pixel Chess
+ * @title_ja ピクセルチェス
  * @description Full chess against the computer: castling, en passant, promotion, checkmate, stalemate and every draw rule. Five levels from Beginner to Expert, with undo.
+ * @description_ja コンピューターと本格チェス。キャスリング、アンパッサン、プロモーション、チェックメイト、ステイルメイト、すべての引き分けルールに対応。入門から達人まで5レベル、待ったもできます。
  * @categories Strategy, Brain Teaser
  */
 (function () {
@@ -758,6 +760,23 @@
   }
 
   shell = create({
+    // Japanese texts (see shell.js tr())
+    ja: {
+      'You play white. Tap a piece, then tap where it should go.': 'あなたは白です。駒をタップしてから、動かす先をタップします。',
+      'Looks 1 move ahead, often blunders': '1手先まで読む。よく悪手を指す',
+      '3 moves ahead + follows every capture': '3手先＋駒の取り合いを最後まで読む',
+      '4 moves ahead + captures, 1.5 s per move': '4手先＋取り合いを読む。1手1.5秒',
+      'Your move (white)': 'あなたの番です（白）',
+      'Stalemate': 'ステイルメイト',
+      '50-move rule': '50手ルール',
+      'Threefold repetition': '同じ局面が3回',
+      'Insufficient material': '駒が足りない',
+      'Promote to': '昇格する駒',
+      'Knight': 'ナイト',
+      'Bishop': 'ビショップ',
+      'Rook': 'ルーク',
+      'Queen': 'クイーン',
+    },
     title: 'Pixel Chess',
     tagline: 'You play white. Tap a piece, then tap where it should go.',
     width: W,
