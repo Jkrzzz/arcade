@@ -274,6 +274,10 @@ VPS_SSH=deploy@1.2.3.4 VPS_PATH=/var/www/game-arcade ./deploy.sh
 build, pushes, then on the VPS runs `git pull`, `composer install`, migrations,
 caches and the games seeder.
 
+**Upgrading a server set up before the Japanese version:** `deploy.sh` does not
+touch `.env`, so add `APP_LOCALE=ja` to the server's `.env` once (otherwise
+English stays the default), then run `php artisan config:cache`.
+
 **If the game area stays empty in production,** `APP_URL` or `APP_DOMAIN` is
 wrong: the browser blocks the iframe because of `frame-ancestors`. Check them,
 then run `php artisan config:cache`.
